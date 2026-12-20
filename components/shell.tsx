@@ -59,8 +59,8 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
         <SideNav nav={nav} pathname={pathname} collapsed={collapsed} counts={counts} />
         <div className={cx("border-t border-line p-2", collapsed && "flex justify-center")}>
           <button onClick={() => setSidebar(collapsed ? "open" : "collapsed")} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : undefined}
-            className={cx("flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] text-ink-3 hover:bg-surface-2 hover:text-ink", !collapsed && "w-full")}>
-            {collapsed ? <PanelLeftOpen className="size-4" /> : <><PanelLeftClose className="size-4" /><span className="flex-1 text-left">Collapse</span><span className="text-[11px] text-ink-4">Synthetic data</span></>}
+            className={cx("flex h-8 items-center gap-2.5 rounded-md px-2 text-[14px] text-ink-3 hover:bg-surface-2 hover:text-ink", !collapsed && "w-full")}>
+            {collapsed ? <PanelLeftOpen className="size-4" /> : <><PanelLeftClose className="size-4" /><span className="flex-1 text-left">Collapse</span><span className="text-[12px] text-ink-4">Synthetic data</span></>}
           </button>
         </div>
       </aside>
@@ -75,10 +75,10 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
           <span className="lg:hidden"><Mark /></span>
           <Breadcrumbs nav={nav} pathname={pathname} />
           <div className="ml-auto flex items-center gap-1">
-            <button onClick={() => setPaletteOpen(true)} className="flex h-8 items-center gap-2 rounded-md border border-line bg-bg px-2.5 text-[13px] text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2 sm:w-56 lg:w-72" aria-label="Search (Control K)">
+            <button onClick={() => setPaletteOpen(true)} className="flex h-8 items-center gap-2 rounded-md border border-line bg-bg px-2.5 text-[14px] text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2 sm:w-56 lg:w-72" aria-label="Search (Control K)">
               <Search className="size-3.5" aria-hidden />
               <span className="hidden flex-1 text-left sm:inline">Search MIHE ONE</span>
-              <kbd className="hidden rounded border border-line bg-surface px-1 font-sans text-[10.5px] text-ink-3 sm:inline">⌘K</kbd>
+              <kbd className="hidden rounded border border-line bg-surface px-1 font-sans text-[11.5px] text-ink-3 sm:inline">⌘K</kbd>
             </button>
             <QuickCreate user={user} />
             <span className="mx-1 hidden h-5 w-px bg-line sm:block" aria-hidden />
@@ -128,8 +128,8 @@ function Brand({ collapsed, workspace, onNavy }: { collapsed: boolean; workspace
       <Mark onNavy={onNavy} />
       {!collapsed && (
         <span className="min-w-0 leading-tight">
-          <span className="block text-[13.5px] font-semibold tracking-[0.01em] text-ink">MIHE ONE</span>
-          <span className="block truncate text-[11.5px] text-ink-3">{workspace}</span>
+          <span className="block text-[14.5px] font-semibold tracking-[0.01em] text-ink">MIHE ONE</span>
+          <span className="block truncate text-[12.5px] text-ink-3">{workspace}</span>
         </span>
       )}
     </Link>
@@ -158,7 +158,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
           <div key={g.label} className={cx(gi > 0 && (collapsed ? "mt-2 border-t border-line pt-2" : "mt-3"))}>
             {!collapsed && (
               <button type="button" onClick={() => toggle(g.label)} aria-expanded={open} aria-controls={id} disabled={hasActive}
-                className="group flex h-7 w-full items-center gap-1 rounded-md px-2 text-left text-[11.5px] font-medium text-ink-3 hover:text-ink-2 disabled:cursor-default">
+                className="group flex h-7 w-full items-center gap-1 rounded-md px-2 text-left text-[12.5px] font-medium text-ink-3 hover:text-ink-2 disabled:cursor-default">
                 <span className="flex-1 truncate">{g.label}</span>
                 {!hasActive && <ChevronDown className={cx("size-3.5 text-ink-5 opacity-0 transition-[transform,opacity] duration-150 group-hover:opacity-100 group-focus-visible:opacity-100", !open && "-rotate-90 opacity-100")} aria-hidden />}
               </button>
@@ -172,7 +172,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
                   return (
                     <li key={i.href}>
                       <Link href={i.href} title={collapsed ? i.label : undefined} aria-current={active ? "page" : undefined} aria-label={collapsed ? i.label : undefined}
-                        className={cx("relative flex h-8 items-center gap-2.5 rounded-md text-[13.5px] transition-colors duration-150",
+                        className={cx("relative flex h-8 items-center gap-2.5 rounded-md text-[14.5px] transition-colors duration-150",
                           collapsed ? "justify-center px-0" : "px-2",
                           active ? "bg-surface-2 font-medium text-ink" : "text-ink-2 hover:bg-surface-2/70 hover:text-ink")}>
                         {active && <span className="absolute -left-2 top-1.5 bottom-1.5 w-[2px] rounded-r bg-teal" aria-hidden />}
@@ -207,7 +207,7 @@ function Breadcrumbs({ nav, pathname }: { nav: NavGroup[]; pathname: string }) {
   else if (pathname.startsWith("/connect/")) crumbs.push({ label: "My MIHE", href: "/me" }, { label: "Request" });
   return (
     <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
-      <ol className="flex items-center gap-1.5 text-[13px]">
+      <ol className="flex items-center gap-1.5 text-[14px]">
         {crumbs.map((c, i) => (
           <Fragment key={i}>
             {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-ink-5" aria-hidden />}
@@ -227,7 +227,7 @@ function HeaderIcon({ href, label, count, icon: Icon, dot, className }: { href: 
       <Icon className="size-4" strokeWidth={1.75} />
       {count > 0 && (dot
         ? <span className="absolute right-[7px] top-[7px] size-[7px] rounded-full bg-teal ring-2 ring-surface" aria-hidden />
-        : <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-ink px-1 text-center text-[10px] font-semibold leading-4 text-surface tabular" aria-hidden><BumpCount value={count} /></span>)}
+        : <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-ink px-1 text-center text-[11px] font-semibold leading-4 text-surface tabular" aria-hidden><BumpCount value={count} /></span>)}
     </Link>
   );
 }
@@ -268,14 +268,14 @@ function AccountMenu({ user }: { user: ShellUser }) {
     <>
       <form ref={form} action={signOut} className="hidden" />
       <Menu label="Account" width="w-64"
-        triggerClassName="ml-1 grid size-8 place-items-center rounded-full bg-navy text-[11px] font-semibold text-white ring-offset-2 ring-offset-surface hover:ring-2 hover:ring-line-strong dark:bg-surface-3 dark:text-ink"
+        triggerClassName="ml-1 grid size-8 place-items-center rounded-full bg-navy text-[12px] font-semibold text-white ring-offset-2 ring-offset-surface hover:ring-2 hover:ring-line-strong dark:bg-surface-3 dark:text-ink"
         trigger={<span aria-hidden>{initials}</span>}
         entries={[
           { kind: "custom", node: (
             <div className="px-2 pb-2 pt-1.5">
-              <p className="truncate text-[13px] font-medium text-ink">{user.full_name}</p>
+              <p className="truncate text-[14px] font-medium text-ink">{user.full_name}</p>
               <p className="truncate text-xs text-ink-3">{user.title}</p>
-              <p className="mt-1 text-[11px] text-ink-4">{user.roleLabel} · synthetic demonstration data</p>
+              <p className="mt-1 text-[12px] text-ink-4">{user.roleLabel} · synthetic demonstration data</p>
             </div>
           ) },
           { kind: "separator" },
@@ -333,7 +333,7 @@ function CommandPalette({ nav, onClose }: { nav: NavGroup[]; onClose: () => void
         <div className="flex items-center gap-2.5 border-b border-line px-4">
           <Search className="size-4 text-ink-3" aria-hidden />
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} placeholder="Search students, cases, tasks, obligations, or go to a page"
-            className="h-12 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-ink-4 focus-visible:outline-none" aria-label="Search" role="combobox" aria-expanded aria-controls="palette-results" aria-activedescendant={all[active] ? `hit-${active}` : undefined}
+            className="h-12 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-4 focus-visible:outline-none" aria-label="Search" role="combobox" aria-expanded aria-controls="palette-results" aria-activedescendant={all[active] ? `hit-${active}` : undefined}
             onKeyDown={(e) => {
               if (e.key === "Escape") onClose();
               if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, all.length - 1)); }
@@ -341,17 +341,17 @@ function CommandPalette({ nav, onClose }: { nav: NavGroup[]; onClose: () => void
               if (e.key === "Enter" && all[active]) go(all[active]);
             }} />
           {pending && <span className="text-xs text-ink-3">Searching…</span>}
-          <kbd className="rounded border border-line px-1 text-[10.5px] text-ink-3">Esc</kbd>
+          <kbd className="rounded border border-line px-1 text-[11.5px] text-ink-3">Esc</kbd>
         </div>
         <ul id="palette-results" className="max-h-[52vh] overflow-y-auto p-1.5" role="listbox">
-          {all.length === 0 && <li className="px-3 py-8 text-center text-[13px] text-ink-3">{q.length < 2 ? "Type at least two characters. Results respect your permissions." : "No matches you can see."}</li>}
+          {all.length === 0 && <li className="px-3 py-8 text-center text-[14px] text-ink-3">{q.length < 2 ? "Type at least two characters. Results respect your permissions." : "No matches you can see."}</li>}
           {groups.map((g) => (
             <Fragment key={g}>
-              <li role="presentation" className="px-2.5 pb-1 pt-2 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">{g}</li>
+              <li role="presentation" className="px-2.5 pb-1 pt-2 text-[12px] font-medium uppercase tracking-[0.06em] text-ink-3">{g}</li>
               {all.map((h, i) => h.kind !== g ? null : (
                 <li key={`${h.kind}-${h.href}-${h.title}`} id={`hit-${i}`} role="option" aria-selected={i === active}>
                   <button onMouseMove={() => setActive(i)} onClick={() => go(h)} className={cx("flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left", i === active && "bg-surface-2")}>
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-ink">{h.kind} · {h.title}</span>
+                    <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{h.kind} · {h.title}</span>
                     {h.sub && <span className="shrink-0 text-xs text-ink-3">{h.sub}</span>}
                     {i === active && <CornerDownLeft className="size-3.5 shrink-0 text-ink-5" aria-hidden />}
                   </button>
@@ -360,7 +360,7 @@ function CommandPalette({ nav, onClose }: { nav: NavGroup[]; onClose: () => void
             </Fragment>
           ))}
         </ul>
-        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-[11px] text-ink-3">
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-[12px] text-ink-3">
           <span><kbd className="font-sans">↑↓</kbd> move</span><span><kbd className="font-sans">↵</kbd> open</span>
           <span className="ml-auto flex items-center gap-1"><Check className="size-3" /> Permission-checked on the server</span>
         </div>

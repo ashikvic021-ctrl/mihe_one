@@ -20,8 +20,8 @@ export default async function NotificationsPage() {
             <li key={n.id} className={cx("flex items-start gap-3 py-3.5", !n.read_at && "")}>
               <span className={cx("mt-[7px] size-1.5 shrink-0 rounded-full", n.read_at ? "bg-transparent" : "bg-teal")} aria-hidden />
               <div className="min-w-0 flex-1">
-                <p className={cx("text-[13.5px] text-ink", !n.read_at && "font-medium")}>{n.title}<span className="sr-only">{n.read_at ? " (read)" : " (unread)"}</span></p>
-                <p className="mt-0.5 text-[13px] text-ink-3">{n.body}</p>
+                <p className={cx("text-[14.5px] text-ink", !n.read_at && "font-medium")}>{n.title}<span className="sr-only">{n.read_at ? " (read)" : " (unread)"}</span></p>
+                <p className="mt-0.5 text-[14px] text-ink-3">{n.body}</p>
               </div>
               <div className="shrink-0 text-right text-xs text-ink-3">
                 <p title={when(n.created_at)}>{relative(n.created_at)}</p>

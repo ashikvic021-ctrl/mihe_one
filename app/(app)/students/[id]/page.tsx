@@ -32,7 +32,7 @@ export default async function StudentPage({ params, searchParams }: { params: Pr
       )}
       {has(user, "finance.request_refund") && (
         <ActionForm action={requestRefundAction} resetOnSuccess className="space-y-3">
-          <p className="text-[13px] font-medium text-ink">Request a refund</p>
+          <p className="text-[14px] font-medium text-ink">Request a refund</p>
           <Field label="Amount in AUD" htmlFor="amount" required error="Enter an amount above zero.">
             <input id="amount" name="amount" type="number" inputMode="decimal" step="0.01" min="0.01" required placeholder="0.00" className={`${inputClass} tabular`} />
           </Field>

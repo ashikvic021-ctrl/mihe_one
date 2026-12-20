@@ -58,10 +58,10 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
 
       {failing.length > 0 && tab !== "runs" && (
         <div className="mb-6 rounded-lg border border-bad/25 bg-bad-bg/50" role="region" aria-label="Runs that need attention">
-          <p className="px-4 pb-1 pt-3 text-[13px] font-medium text-bad">{failing.length} run{failing.length === 1 ? " needs" : "s need"} attention</p>
+          <p className="px-4 pb-1 pt-3 text-[14px] font-medium text-bad">{failing.length} run{failing.length === 1 ? " needs" : "s need"} attention</p>
           <ul className="divide-y divide-bad/10">
             {failing.map((e) => (
-              <li key={e.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-[13px]">
+              <li key={e.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-[14px]">
                 <Link href={`/automate?run=${e.id}`} className="min-w-0 flex-1">
                   <span className="font-medium text-ink hover:text-teal-strong">{e.workflow}</span>
                   {e.last_error && <span className="block text-xs text-bad">{e.last_error}</span>}
@@ -83,8 +83,8 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
                 return (
                   <li key={w.id}>
                     <Link href={`/automate?wf=${w.id}`} aria-current={on ? "page" : undefined} className={cx("block rounded-md px-3 py-2", on ? "bg-surface-2" : "hover:bg-surface-2/60")}>
-                      <span className="flex items-center gap-2 text-[13px] font-medium text-ink"><span className={cx("size-1.5 shrink-0 rounded-full", !w.enabled ? "bg-ink-4" : w.failed ? "bg-bad" : "bg-good")} aria-hidden /><span className="truncate">{w.name}</span></span>
-                      <span className="mt-0.5 block truncate pl-3.5 font-mono text-[11px] text-ink-3">{w.trigger_event}</span>
+                      <span className="flex items-center gap-2 text-[14px] font-medium text-ink"><span className={cx("size-1.5 shrink-0 rounded-full", !w.enabled ? "bg-ink-4" : w.failed ? "bg-bad" : "bg-good")} aria-hidden /><span className="truncate">{w.name}</span></span>
+                      <span className="mt-0.5 block truncate pl-3.5 font-mono text-[12px] text-ink-3">{w.trigger_event}</span>
                     </Link>
                   </li>
                 );
@@ -95,8 +95,8 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
           <div className="min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-4 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
               <div className="min-w-0">
-                <h2 className="text-[19px] font-semibold tracking-[-0.01em] text-ink">{selected.name}</h2>
-                <p className="mt-1 max-w-2xl text-[13px] text-ink-3">{selected.description}</p>
+                <h2 className="text-[20px] font-semibold tracking-[-0.01em] text-ink">{selected.name}</h2>
+                <p className="mt-1 max-w-2xl text-[14px] text-ink-3">{selected.description}</p>
               </div>
               {manage && (
                 <ActionForm action={toggleWorkflowAction}>
@@ -118,7 +118,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
                         <>
                           <div className="mx-auto flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1 text-xs text-ink-2">
                             <GitBranch className="size-3.5 text-ink-3" aria-hidden />
-                            Only if <code className="font-mono text-[11px]">{s.when.path.replace(/^payload\./, "")} = {String(s.when.equals)}</code>
+                            Only if <code className="font-mono text-[12px]">{s.when.path.replace(/^payload\./, "")} = {String(s.when.equals)}</code>
                             <span className="text-ink-4">· else skip</span>
                           </div>
                           <Connector />
@@ -126,7 +126,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
                       )}
                       <Node icon={STEP_ICON[s.type]} kind={`Step ${i + 1}`} title={STEP_LABELS[s.type]} detail={stepSummary(s)} tone={s.type === "request_approval" ? "approval" : "default"} />
                       {s.type === "request_approval" && (
-                        <div className="mt-2 grid grid-cols-2 gap-2 text-center text-[11px]">
+                        <div className="mt-2 grid grid-cols-2 gap-2 text-center text-[12px]">
                           <span className="inline-flex items-center justify-center gap-1 rounded-md bg-good-bg px-2 py-1 text-good"><CircleCheck className="size-3" aria-hidden />Approved: continue</span>
                           <span className="inline-flex items-center justify-center gap-1 rounded-md bg-surface-2 px-2 py-1 text-ink-3"><CircleSlash className="size-3" aria-hidden />Rejected: stop</span>
                         </div>
@@ -141,7 +141,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
               <aside className="space-y-6 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-label="Workflow configuration">
                 <div>
                   <Eyebrow className="mb-2">Configuration</Eyebrow>
-                  <dl className="space-y-2 text-[13px]">
+                  <dl className="space-y-2 text-[14px]">
                     <div className="flex justify-between gap-3"><dt className="text-ink-3">State</dt><dd><Status status={selected.enabled ? "active" : "paused"} tone={selected.enabled ? "good" : "neutral"} label={selected.enabled ? "Published" : "Paused"} /></dd></div>
                     <div className="flex justify-between gap-3"><dt className="text-ink-3">Version</dt><dd className="text-ink tabular">v{selected.version}</dd></div>
                     <div className="flex justify-between gap-3"><dt className="text-ink-3">Owner</dt><dd className="text-right text-ink">{selected.owner ?? "—"}</dd></div>
@@ -197,11 +197,11 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
             {detail ? (
               <>
                 <Eyebrow>Run log</Eyebrow>
-                <h2 className="mt-1 text-[15px] font-semibold text-ink">{detail.workflow}</h2>
+                <h2 className="mt-1 text-[16px] font-semibold text-ink">{detail.workflow}</h2>
                 <p className="mb-4 mt-0.5 text-xs text-ink-3"><code className="font-mono">{detail.event_type}</code> · {fmtWhen(detail.started_at)} · {detail.attempts} attempt{detail.attempts === 1 ? "" : "s"}</p>
                 <Timeline items={detail.logs.map((l) => ({ id: l.id, tone: l.status === "ok" ? "good" : l.status === "failed" ? "bad" : "warn", title: l.message, meta: `${fmtWhen(l.occurred_at)} · ${l.status}` }))} />
               </>
-            ) : <p className="py-6 text-[13px] text-ink-3">Select a run to see its step-by-step log.</p>}
+            ) : <p className="py-6 text-[14px] text-ink-3">Select a run to see its step-by-step log.</p>}
           </aside>
         </div>
       )}
@@ -211,7 +211,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
           <ul className="divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
             {ints.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
-                <span className="min-w-0 flex-1"><span className="block text-[13.5px] font-medium text-ink">{i.name}</span><span className="text-xs text-ink-3">{i.mode === "mock" ? "Mock adapter" : i.mode} · checked {relative(i.last_checked_at)}</span></span>
+                <span className="min-w-0 flex-1"><span className="block text-[14.5px] font-medium text-ink">{i.name}</span><span className="text-xs text-ink-3">{i.mode === "mock" ? "Mock adapter" : i.mode} · checked {relative(i.last_checked_at)}</span></span>
                 <Status status={i.healthy ? "ok" : "fault"} label={i.healthy ? "Healthy" : "Down"} />
                 {manage && (
                   <ActionForm action={toggleIntegrationAction}><input type="hidden" name="id" value={i.id} /><input type="hidden" name="healthy" value={String(!i.healthy)} /><Submit size="sm" variant="ghost">{i.healthy ? "Simulate outage" : "Restore"}</Submit></ActionForm>
@@ -237,8 +237,8 @@ function Node({ icon: Icon, kind, title, detail, tone = "default", mono }: { ico
         <Icon className="size-3.5" />
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] text-ink-3">{kind}{tone === "approval" && " · human decision"}</p>
-        <p className="text-[13px] font-medium text-ink">{title}</p>
+        <p className="text-[12px] text-ink-3">{kind}{tone === "approval" && " · human decision"}</p>
+        <p className="text-[14px] font-medium text-ink">{title}</p>
         <p className={cx("mt-0.5 text-xs text-ink-3", mono && "font-mono")}>{detail}</p>
       </div>
     </div>

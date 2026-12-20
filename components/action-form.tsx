@@ -59,7 +59,7 @@ export function Toaster() {
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" aria-live="polite">
       {items.map((t) => (
-        <div key={t.id} role={t.ok ? "status" : "alert"} className="animate-pop pointer-events-auto flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-3 text-[13px] text-ink shadow-pop">
+        <div key={t.id} role={t.ok ? "status" : "alert"} className="animate-pop pointer-events-auto flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-3 text-[14px] text-ink shadow-pop">
           {t.ok ? <CircleCheck className="mt-px size-4 shrink-0 text-good" aria-hidden /> : <CircleAlert className="mt-px size-4 shrink-0 text-bad" aria-hidden />}
           <span className="flex-1">{t.message}</span>
           <button onClick={() => setItems((xs) => xs.filter((x) => x.id !== t.id))} className="-mr-1 grid size-5 place-items-center rounded text-ink-3 hover:bg-surface-2 hover:text-ink" aria-label="Dismiss"><X className="size-3.5" /></button>

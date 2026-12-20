@@ -20,9 +20,9 @@ export function PageHeader({ title, description, meta, actions }: { title: React
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0">
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink md:text-[28px]">{title}</h1>
+        <h1 className="text-[30px] font-bold leading-tight tracking-[-0.025em] text-ink md:text-[32px]">{title}</h1>
         {(description || meta) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-3">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink-3">
             {meta}
             {description && <p className="max-w-3xl">{description}</p>}
           </div>
@@ -43,8 +43,8 @@ export function Section({ title, description, action, children, className, id, p
       {title && (
         <div className="mb-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
-            {description && <p className="mt-0.5 text-[13px] text-ink-3">{description}</p>}
+            <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+            {description && <p className="mt-0.5 text-[14px] text-ink-3">{description}</p>}
           </div>
           {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
         </div>
@@ -69,7 +69,7 @@ export function CardHeader({ title, description, action }: { title: ReactNode; d
   return (
     <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
       <div className="min-w-0">
-        <h2 className="text-[14px] font-medium text-ink">{title}</h2>
+        <h2 className="text-[15px] font-medium text-ink">{title}</h2>
         {description && <p className="mt-0.5 text-xs text-ink-3">{description}</p>}
       </div>
       {action}
@@ -80,7 +80,7 @@ export const PanelHeader = CardHeader;
 
 /** Small uppercase label for groups inside a side panel. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx("text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3", className)}>{children}</p>;
+  return <p className={cx("text-[12px] font-medium uppercase tracking-[0.06em] text-ink-3", className)}>{children}</p>;
 }
 
 // ───────────────────────── Status ─────────────────────────
@@ -98,7 +98,7 @@ export type Tone = keyof typeof TONES;
 
 /** Quiet tag for categories and counts. Use Status for state. */
 export function Badge({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  return <span className={cx("inline-flex h-5 items-center gap-1 whitespace-nowrap rounded px-1.5 text-[11.5px] font-medium leading-none", TONES[tone], className)}>{children}</span>;
+  return <span className={cx("inline-flex h-5 items-center gap-1 whitespace-nowrap rounded px-1.5 text-[12.5px] font-medium leading-none", TONES[tone], className)}>{children}</span>;
 }
 
 const DOT = { neutral: "bg-ink-4", good: "bg-good", warn: "bg-warn", bad: "bg-bad", info: "bg-info", navy: "bg-navy", outline: "bg-ink-4" } as const;
@@ -117,7 +117,7 @@ export const statusLabel = (status: string) => STATUS_LABEL[status] ?? status.ch
 export function Status({ status, tone, label, className }: { status: string; tone?: Tone; label?: string; className?: string }) {
   const t = tone ?? STATUS_TONE[status] ?? "neutral";
   return (
-    <span className={cx("inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] text-ink-2", className)}>
+    <span className={cx("inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] text-ink-2", className)}>
       <span className={cx("size-1.5 shrink-0 rounded-full", DOT[t])} aria-hidden />
       {label ?? statusLabel(status)}
     </span>
@@ -127,16 +127,16 @@ export const StatusBadge = Status;
 
 /** Priority is only emphasised when it matters. */
 export function Priority({ value }: { value: string }) {
-  if (value === "urgent") return <span className="text-[13px] font-medium text-bad">Urgent</span>;
-  if (value === "high") return <span className="text-[13px] font-medium text-warn-ink">High</span>;
-  return <span className="text-[13px] text-ink-3">{statusLabel(value)}</span>;
+  if (value === "urgent") return <span className="text-[14px] font-medium text-bad">Urgent</span>;
+  if (value === "high") return <span className="text-[14px] font-medium text-warn-ink">High</span>;
+  return <span className="text-[14px] text-ink-3">{statusLabel(value)}</span>;
 }
 
 // ───────────────────────── Buttons ─────────────────────────
 
 const BTN = {
   primary: "bg-primary text-on-primary hover:bg-primary-hover shadow-[inset_0_-1px_0_rgb(0_0_0/0.12)]",
-  accent: "bg-teal text-white hover:bg-teal-strong dark:text-[#06201f]",
+  accent: "bg-teal text-white hover:bg-teal-strong dark:text-[#06142c]",
   secondary: "border border-line-strong bg-surface text-ink hover:bg-surface-2 hover:border-ink-4/50",
   ghost: "text-ink-2 hover:bg-surface-2 hover:text-ink",
   danger: "border border-line-strong bg-surface text-bad hover:border-bad/50 hover:bg-bad-bg",
@@ -145,7 +145,7 @@ export type ButtonVariant = keyof typeof BTN;
 export const buttonClass = (variant: ButtonVariant = "primary", size: "sm" | "md" = "md") =>
   cx(
     "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
-    size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[13px]",
+    size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[14px]",
     BTN[variant],
   );
 
@@ -167,11 +167,11 @@ export function TextLink({ className, ...rest }: ComponentProps<typeof Link>) {
 const CONTROL = "field-input rounded-md border border-line-strong bg-surface text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] duration-150 hover:border-ink-4/60 focus:border-teal focus:outline-none focus:ring-3 focus:ring-teal/15 disabled:bg-surface-2 disabled:text-ink-3";
 /** Class for an input/select. Width defaults to full; pass e.g. "w-auto" or "w-64" for inline toolbars. */
 export const control = ({ size = "md", width = "w-full" }: { size?: "sm" | "md"; width?: string } = {}) =>
-  cx(CONTROL, width, size === "sm" ? "h-7 px-2 text-xs" : "h-8 px-2.5 text-[13px]");
+  cx(CONTROL, width, size === "sm" ? "h-7 px-2 text-xs" : "h-8 px-2.5 text-[14px]");
 export const inputClass = control();
-export const textareaClass = cx(CONTROL, "w-full min-h-20 px-2.5 py-1.5 text-[13px] leading-relaxed");
+export const textareaClass = cx(CONTROL, "w-full min-h-20 px-2.5 py-1.5 text-[14px] leading-relaxed");
 export const selectClass = inputClass;
-export const labelClass = "mb-1 block text-[12.5px] font-medium text-ink-2";
+export const labelClass = "mb-1 block text-[13.5px] font-medium text-ink-2";
 export const checkboxClass = "size-3.5 rounded-[3px] border-line-strong accent-teal";
 
 /** Label + control + hint + inline error (shown by CSS once the control is invalid after interaction). */
@@ -193,7 +193,7 @@ export function Field({ label, htmlFor, required, hint, error, children, classNa
 export function Fieldset({ legend, children, className }: { legend: string; children: ReactNode; className?: string }) {
   return (
     <fieldset className={cx("space-y-3", className)}>
-      <legend className="mb-2 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">{legend}</legend>
+      <legend className="mb-2 text-[12px] font-medium uppercase tracking-[0.06em] text-ink-3">{legend}</legend>
       {children}
     </fieldset>
   );
@@ -205,8 +205,8 @@ export function Empty({ title, children, action, compact }: { title: string; chi
   return (
     <div className={cx("flex flex-col items-center text-center", compact ? "px-4 py-6" : "px-6 py-12")}>
       {!compact && <Inbox className="mb-3 size-5 text-ink-5" aria-hidden strokeWidth={1.5} />}
-      <p className="text-[13px] font-medium text-ink">{title}</p>
-      {children && <p className="mt-1 max-w-sm text-[13px] text-ink-3">{children}</p>}
+      <p className="text-[14px] font-medium text-ink">{title}</p>
+      {children && <p className="mt-1 max-w-sm text-[14px] text-ink-3">{children}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -216,8 +216,8 @@ export function ErrorState({ title, children, action }: { title: string; childre
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center" role="alert">
       <CircleAlert className="mb-3 size-5 text-bad" aria-hidden strokeWidth={1.5} />
-      <p className="text-[13px] font-medium text-ink">{title}</p>
-      {children && <p className="mt-1 max-w-sm text-[13px] text-ink-3">{children}</p>}
+      <p className="text-[14px] font-medium text-ink">{title}</p>
+      {children && <p className="mt-1 max-w-sm text-[14px] text-ink-3">{children}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -246,7 +246,7 @@ export function Tabs({ items, current, className }: { items: { href: string; lab
         const on = i.key === current;
         return (
           <Link key={i.key} href={i.href} aria-current={on ? "page" : undefined}
-            className={cx("-mb-px flex items-center gap-1.5 whitespace-nowrap border-b-2 pb-2.5 pt-1 text-[13px] transition-colors", on ? "border-teal font-medium text-ink" : "border-transparent text-ink-3 hover:text-ink")}>
+            className={cx("-mb-px flex items-center gap-1.5 whitespace-nowrap border-b-2 pb-2.5 pt-1 text-[14px] transition-colors", on ? "border-teal font-medium text-ink" : "border-transparent text-ink-3 hover:text-ink")}>
             {i.label}
             {i.count !== undefined && <span className={cx("tabular text-xs", on ? "text-ink-2" : "text-ink-4")}>{i.count}</span>}
           </Link>
@@ -288,7 +288,7 @@ export function Pagination({ page, pages, total, noun = "records", href }: { pag
 export function Table({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cx("relative overflow-x-auto", className)}>
-      <table className="w-full border-collapse text-left text-[13px] [&_td]:px-4 [&_td]:py-2.5 [&_td]:align-middle [&_th]:h-9 [&_th]:whitespace-nowrap [&_th]:px-4 [&_th]:text-xs [&_th]:font-medium [&_th]:text-ink-3 [&_thead]:border-b [&_thead]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line [&_tbody_tr:last-child]:border-0 [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-surface-2/60">
+      <table className="w-full border-collapse text-left text-[14px] [&_td]:px-4 [&_td]:py-2.5 [&_td]:align-middle [&_th]:h-9 [&_th]:whitespace-nowrap [&_th]:px-4 [&_th]:text-xs [&_th]:font-medium [&_th]:text-ink-3 [&_thead]:border-b [&_thead]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line [&_tbody_tr:last-child]:border-0 [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-surface-2/60">
         {children}
       </table>
     </div>
@@ -311,8 +311,8 @@ export function Tooltip({ content, children, side = "top", className }: { conten
 export function Metric({ label, value, sub, tone, href, definition, source, size = "md" }: { label: string; value: string; sub?: ReactNode; tone?: "good" | "warn" | "bad"; href?: string; definition?: string; source?: string; size?: "lg" | "md" }) {
   const body = (
     <>
-      <span className="flex items-center gap-1.5 text-[12.5px] text-ink-3">{label}</span>
-      <span className={cx("mt-1 block font-semibold tracking-[-0.025em] text-ink tabular", size === "lg" ? "text-[24px] leading-8 sm:text-[32px] sm:leading-10" : "text-[20px] leading-7 sm:text-[22px] sm:leading-8")}><CountUp value={value} /></span>
+      <span className="flex items-center gap-1.5 text-[13.5px] text-ink-3">{label}</span>
+      <span className={cx("mt-1 block font-semibold tracking-[-0.025em] text-ink tabular", size === "lg" ? "text-[26px] leading-8 sm:text-[36px] sm:leading-10" : "text-[21px] leading-7 sm:text-[24px] sm:leading-8")}><CountUp value={value} /></span>
       {sub && <span className={cx("mt-0.5 block text-xs", tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn-ink" : "text-ink-3")}>{sub}</span>}
     </>
   );
@@ -331,7 +331,7 @@ export function Metric({ label, value, sub, tone, href, definition, source, size
 /** Label/value pairs for record metadata. */
 export function DescriptionList({ items, className, cols = 1 }: { items: [string, ReactNode][]; className?: string; cols?: 1 | 2 }) {
   return (
-    <dl className={cx("grid gap-x-6 gap-y-3 text-[13px]", cols === 2 && "sm:grid-cols-2", className)}>
+    <dl className={cx("grid gap-x-6 gap-y-3 text-[14px]", cols === 2 && "sm:grid-cols-2", className)}>
       {items.map(([k, v]) => (
         <div key={k} className="min-w-0">
           <dt className="text-xs text-ink-3">{k}</dt>
@@ -348,10 +348,10 @@ export function RecordHeader({ title, identifier, status, meta, actions, avatar,
     <header className="mb-4 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
-          {avatar && <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-[15px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}
+          {avatar && <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-[16px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}
           <div className="min-w-0">
             {kicker && <p className="mb-0.5 text-xs text-ink-3">{kicker}</p>}
-            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ink">
               <span className="min-w-0">{title}</span>
               {status && <span className="text-base font-normal tracking-normal">{status}</span>}
             </h1>
@@ -365,7 +365,7 @@ export function RecordHeader({ title, identifier, status, meta, actions, avatar,
           {meta.map((m) => (
             <div key={m.label} className="min-w-0">
               <dt className="text-xs text-ink-3">{m.label}</dt>
-              <dd className="mt-0.5 text-[13px] text-ink">{m.value}</dd>
+              <dd className="mt-0.5 text-[14px] text-ink">{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -376,7 +376,7 @@ export function RecordHeader({ title, identifier, status, meta, actions, avatar,
 
 /** Vertical activity timeline. */
 export function Timeline({ items, empty = "No activity yet." }: { items: { id: string; title: ReactNode; meta?: ReactNode; tone?: Tone; body?: ReactNode }[]; empty?: string }) {
-  if (items.length === 0) return <p className="py-4 text-[13px] text-ink-3">{empty}</p>;
+  if (items.length === 0) return <p className="py-4 text-[14px] text-ink-3">{empty}</p>;
   return (
     <ol className="relative">
       {items.map((t, i) => (
@@ -384,7 +384,7 @@ export function Timeline({ items, empty = "No activity yet." }: { items: { id: s
           {i < items.length - 1 && <span className="absolute left-[3.5px] top-3 h-full w-px bg-line" aria-hidden />}
           <span className={cx("relative z-10 mt-[7px] size-2 shrink-0 rounded-full ring-4 ring-bg", DOT[t.tone ?? "neutral"])} aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] text-ink">{t.title}</p>
+            <p className="text-[14px] text-ink">{t.title}</p>
             {t.meta && <p className="text-xs text-ink-3">{t.meta}</p>}
             {t.body && <div className="mt-1.5">{t.body}</div>}
           </div>

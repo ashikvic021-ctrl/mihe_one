@@ -50,7 +50,7 @@ export default async function CommandCentre() {
         <div className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {headline.map((m, i) => (
             <div key={m.key} className={cx("lift relative overflow-hidden rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]")}>
-              <span className={cx("absolute inset-x-0 top-0 h-[3px]", ["bg-navy", "bg-teal", "bg-[#3267b2]", m.tone === "bad" ? "bg-bad" : m.tone === "warn" ? "bg-warn" : "bg-good"][i])} aria-hidden />
+              <span className={cx("absolute inset-x-0 top-0 h-[3px]", ["bg-navy dark:bg-chart-2", "bg-teal", "bg-[#4f8ff7]", m.tone === "bad" ? "bg-bad" : m.tone === "warn" ? "bg-warn" : "bg-good"][i])} aria-hidden />
               <Metric size="lg" label={m.label} value={m.value} sub={m.sub} tone={m.tone === "good" ? undefined : m.tone} href={link(m.href)} definition={m.definition} source={m.source} />
             </div>
           ))}
@@ -63,7 +63,7 @@ export default async function CommandCentre() {
       {/* C. Analysis */}
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Section panel title="Enrolments confirmed" description="Applications reaching Enrolled, last six months"
-          action={link("/admissions") && <Link href="/admissions" className="text-[13px] font-medium text-teal-strong hover:underline">Admissions</Link>}>
+          action={link("/admissions") && <Link href="/admissions" className="text-[14px] font-medium text-teal-strong hover:underline">Admissions</Link>}>
           <BarChart data={cc.monthly.map((m) => ({ label: m.month, value: m.n }))} label="Enrolments confirmed by month" height={260} />
         </Section>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
@@ -76,7 +76,7 @@ export default async function CommandCentre() {
               <span className="border-l-2 border-surface bg-warn" style={{ width: `${(r.monitoring / Math.max(r.active, 1)) * 100}%` }} />
               <span className="border-l-2 border-surface bg-bad" style={{ width: `${(r.at_risk / Math.max(r.active, 1)) * 100}%` }} />
             </div>
-            <dl className="mt-3 grid grid-cols-3 gap-3 text-[13px]">
+            <dl className="mt-3 grid grid-cols-3 gap-3 text-[14px]">
               {([["Satisfactory", satisfactory, "bg-chart-3", "satisfactory"], ["Monitoring", r.monitoring, "bg-warn", "monitoring"], ["At risk", r.at_risk, "bg-bad", "at_risk"]] as const).map(([l, n, c, q]) => (
                 <div key={l}>
                   <dt className="flex items-center gap-1.5 text-xs text-ink-3"><span className={cx("size-1.5 rounded-full", c)} aria-hidden />{l}</dt>
@@ -91,15 +91,15 @@ export default async function CommandCentre() {
       {/* D. Action centre */}
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Section panel title="Needs attention" description="Exceptions that need a person, with owner and next step">
-          {exceptions.length === 0 ? <p className="py-6 text-[13px] text-ink-3">Nothing needs attention right now.</p> : (
+          {exceptions.length === 0 ? <p className="py-6 text-[14px] text-ink-3">Nothing needs attention right now.</p> : (
             <ul className="-mx-5 divide-y divide-line border-t border-line">
               {exceptions.map((e) => {
                 const href = link(e.href);
                 const inner = (
                   <>
-                    <span className={cx("w-10 shrink-0 text-right text-[20px] font-semibold tracking-tight tabular", e.severity === "high" ? "text-bad" : e.severity === "medium" ? "text-warn-ink" : "text-ink-2")}>{e.count}</span>
+                    <span className={cx("w-10 shrink-0 text-right text-[21px] font-semibold tracking-tight tabular", e.severity === "high" ? "text-bad" : e.severity === "medium" ? "text-warn-ink" : "text-ink-2")}>{e.count}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[13.5px] font-medium text-ink">{e.label}</span>
+                      <span className="block text-[14.5px] font-medium text-ink">{e.label}</span>
                       <span className="block truncate text-xs text-ink-3">{e.owner} · {e.next}</span>
                     </span>
                     <span className="sr-only">Severity {e.severity}</span>
@@ -111,15 +111,15 @@ export default async function CommandCentre() {
             </ul>
           )}
         </Section>
-        <Section panel title="Compliance deadlines" description="Next obligations not yet complete" action={has(user, "governance.view") && <Link href="/governance" className="text-[13px] font-medium text-teal-strong hover:underline">Register</Link>}>
-          {deadlines.length === 0 ? <p className="py-6 text-[13px] text-ink-3">No open obligations.</p> : (
+        <Section panel title="Compliance deadlines" description="Next obligations not yet complete" action={has(user, "governance.view") && <Link href="/governance" className="text-[14px] font-medium text-teal-strong hover:underline">Register</Link>}>
+          {deadlines.length === 0 ? <p className="py-6 text-[14px] text-ink-3">No open obligations.</p> : (
             <ul className="-mx-5 divide-y divide-line border-t border-line">
               {deadlines.map((o) => (
                 <li key={o.id}>
                   <Link href={`/governance#${o.id}`} className="flex items-start gap-4 px-5 py-3 hover:bg-surface-2/50">
                     <span className="w-14 shrink-0 text-xs leading-5 text-ink-3 tabular">{day(o.due_on).replace(/ \d{4}$/, "")}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] text-ink">{o.title}</span>
+                      <span className="block truncate text-[14.5px] text-ink">{o.title}</span>
                       <span className="block text-xs text-ink-3">{o.source} · {o.owner ?? "Unassigned"}</span>
                     </span>
                     <span className={cx("shrink-0 text-xs tabular", o.days_left < 0 ? "font-medium text-bad" : o.days_left <= 30 ? "font-medium text-warn-ink" : "text-ink-3")}>
@@ -136,8 +136,8 @@ export default async function CommandCentre() {
       {/* E. Institutional activity */}
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Section panel title="Department workload" description="Open tasks, overdue, and completed in the last 7 days"
-          action={<Link href="/tasks?view=all" className="text-[13px] font-medium text-teal-strong hover:underline">All tasks</Link>}>
-          <table className="w-full text-[13px]">
+          action={<Link href="/tasks?view=all" className="text-[14px] font-medium text-teal-strong hover:underline">All tasks</Link>}>
+          <table className="w-full text-[14px]">
             <thead><tr className="border-b border-line text-xs text-ink-3"><th className="py-2 text-left font-medium">Team</th><th className="py-2 text-right font-medium">Open</th><th className="py-2 text-right font-medium">Overdue</th><th className="py-2 text-right font-medium">Done 7d</th><th className="w-[28%] py-2 pl-6 text-left font-medium"><span className="sr-only">Load</span></th></tr></thead>
             <tbody>
               {cc.teams.slice(0, 8).map((t) => {
@@ -155,7 +155,7 @@ export default async function CommandCentre() {
             </tbody>
           </table>
         </Section>
-        <Section panel title="Recent activity" action={has(user, "audit.view") && <Link href="/audit" className="inline-flex items-center gap-1 text-[13px] font-medium text-teal-strong hover:underline">Audit trail <ArrowRight className="size-3.5" /></Link>}>
+        <Section panel title="Recent activity" action={has(user, "audit.view") && <Link href="/audit" className="inline-flex items-center gap-1 text-[14px] font-medium text-teal-strong hover:underline">Audit trail <ArrowRight className="size-3.5" /></Link>}>
           <Timeline items={cc.recent.map((a) => ({ id: a.id, title: humanize(a.action), meta: `${a.actor_label} · ${relative(a.occurred_at)}` }))} />
         </Section>
       </div>

@@ -46,7 +46,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         <select name="campus" defaultValue={sp.campus ?? ""} className={control({ width: "w-auto" })} aria-label="Campus"><option value="">All campuses</option><option value="city">City</option><option value="preston">Preston</option></select>
         <select name="standing" defaultValue={sp.standing ?? ""} className={control({ width: "w-auto" })} aria-label="Academic standing"><option value="">Any standing</option><option value="satisfactory">Satisfactory</option><option value="monitoring">Monitoring</option><option value="at_risk">At risk</option></select>
         <Button variant="secondary">Apply</Button>
-        {filtered && <Link href="/students" className="px-1 text-[13px] text-ink-3 hover:text-ink">Reset</Link>}
+        {filtered && <Link href="/students" className="px-1 text-[14px] text-ink-3 hover:text-ink">Reset</Link>}
       </form>
       <DataTable id="students" label="Students" columns={[
         { key: "name", label: "Student", hideable: false },

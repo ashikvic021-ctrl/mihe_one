@@ -62,7 +62,7 @@ export function Menu({ trigger, label, entries, align = "end", width = "w-56", t
     if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
     if (e.key === "Tab") setOpen(false);
   };
-  const item = "flex w-full items-center gap-2.5 rounded-[5px] px-2 py-1.5 text-left text-[13px] text-ink outline-none hover:bg-surface-2 focus:bg-surface-2 [&_svg]:size-4 [&_svg]:text-ink-3";
+  const item = "flex w-full items-center gap-2.5 rounded-[5px] px-2 py-1.5 text-left text-[14px] text-ink outline-none hover:bg-surface-2 focus:bg-surface-2 [&_svg]:size-4 [&_svg]:text-ink-3";
   return (
     <div className="relative" ref={ref}>
       <button type="button" aria-haspopup="menu" aria-expanded={open} aria-controls={id} aria-label={label} onClick={() => setOpen((o) => !o)} className={triggerClassName}>
@@ -73,7 +73,7 @@ export function Menu({ trigger, label, entries, align = "end", width = "w-56", t
           className={cx("animate-pop absolute top-full z-50 mt-1.5 rounded-lg border border-line bg-surface p-1 shadow-pop", width, align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left")}>
           {entries.map((e, i) => {
             if (e.kind === "separator") return <div key={i} className="my-1 h-px bg-line" role="separator" />;
-            if (e.kind === "label") return <p key={i} className="px-2 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">{e.label}</p>;
+            if (e.kind === "label") return <p key={i} className="px-2 pb-1 pt-1.5 text-[12px] font-medium uppercase tracking-[0.06em] text-ink-3">{e.label}</p>;
             if (e.kind === "custom") return <div key={i}>{e.node}</div>;
             const inner = <>{e.icon}<span className="flex-1">{e.label}</span>{e.hint && <span className="text-xs text-ink-4">{e.hint}</span>}</>;
             return e.kind === "link"
@@ -105,7 +105,7 @@ export function Drawer({ open, onClose, side = "right", title, children, width =
       <div ref={ref} role="dialog" aria-modal={modal} aria-label={typeof title === "string" ? title : undefined}
         className={cx("pointer-events-auto absolute inset-y-0 flex flex-col bg-surface", width, side === "right" ? "animate-panel right-0 shadow-panel" : "animate-drawer left-0 border-r border-line")}>
         <div className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-line px-4">
-          <div className="min-w-0 text-[14px] font-medium text-ink">{title}</div>
+          <div className="min-w-0 text-[15px] font-medium text-ink">{title}</div>
           <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-ink-3 hover:bg-surface-2 hover:text-ink" aria-label="Close panel"><X className="size-4" /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
@@ -132,8 +132,8 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
       <div className="animate-fade absolute inset-0 bg-[var(--overlay)]" onClick={onClose} aria-hidden />
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={id} className="animate-pop relative w-full max-w-md rounded-lg border border-line bg-surface shadow-pop">
         <div className="px-5 pb-2 pt-4">
-          <h2 id={id} className="text-[15px] font-semibold text-ink">{title}</h2>
-          {description && <p className="mt-1 text-[13px] text-ink-3">{description}</p>}
+          <h2 id={id} className="text-[16px] font-semibold text-ink">{title}</h2>
+          {description && <p className="mt-1 text-[14px] text-ink-3">{description}</p>}
         </div>
         {children && <div className="px-5 py-2">{children}</div>}
         {footer && <div className="flex justify-end gap-2 px-5 pb-4 pt-3">{footer}</div>}

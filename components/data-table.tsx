@@ -110,7 +110,7 @@ export function DataTable({ id, columns, rows, label, search = "Search", filters
           <label className="relative flex min-w-0 flex-1 items-center sm:max-w-64">
             <Search className="pointer-events-none absolute left-2.5 size-3.5 text-ink-5" aria-hidden />
             <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder={search} aria-label={`${search} in ${label}`}
-              className="h-8 w-full rounded-md border border-transparent bg-surface-2 pl-8 pr-2 text-[13px] text-ink placeholder:text-ink-4 focus:border-teal focus:bg-surface focus:outline-none" />
+              className="h-8 w-full rounded-md border border-transparent bg-surface-2 pl-8 pr-2 text-[14px] text-ink placeholder:text-ink-4 focus:border-teal focus:bg-surface focus:outline-none" />
           </label>
         )}
         {filters.map((f) => (
@@ -131,7 +131,7 @@ export function DataTable({ id, columns, rows, label, search = "Search", filters
       </div>
 
       {selectable && selected.size > 0 && (
-        <div className="flex items-center gap-3 border-b border-line bg-teal-soft/60 px-4 py-1.5 text-[13px]" role="region" aria-label="Bulk actions">
+        <div className="flex items-center gap-3 border-b border-line bg-teal-soft/60 px-4 py-1.5 text-[14px]" role="region" aria-label="Bulk actions">
           <span className="font-medium text-ink tabular">{selected.size} selected</span>
           {exportName && <button type="button" onClick={() => exportCsv(rows.filter((r) => selected.has(r.id)))} className={buttonClass("secondary", "sm")}><Download /> Export selected</button>}
           <button type="button" onClick={() => setSelected(new Set())} className={cx(buttonClass("ghost", "sm"), "ml-auto")}>Clear selection</button>
@@ -140,7 +140,7 @@ export function DataTable({ id, columns, rows, label, search = "Search", filters
 
       {filtered.length === 0 ? (empty ?? <Empty title={activeFilters ? "No records match these filters" : "No records"} compact={false}>{activeFilters ? "Clear the filters to see everything you have access to." : undefined}</Empty>) : (
         <div className={cx("relative overflow-x-auto", stickyHeader && "max-h-[70vh] overflow-y-auto")}>
-          <table className="w-full border-collapse text-left text-[13px]" aria-label={label}>
+          <table className="w-full border-collapse text-left text-[14px]" aria-label={label}>
             <thead className={cx("bg-surface", stickyHeader && "sticky top-0 z-10 shadow-[0_1px_0_var(--line)]")}>
               <tr className="border-b border-line">
                 {selectable && (

@@ -21,7 +21,7 @@ export default async function FinancePage() {
         <Metric size="lg" label="Outstanding" value={aud(billed - paid)} />
         <Metric size="lg" label="Overdue" value={aud(overdue)} sub={`${f.totals.overdue_n} invoices past due`} tone={f.totals.overdue_n ? "warn" : undefined} />
       </section>
-      <h2 className="mb-3 text-[17px] font-semibold text-ink">Overdue invoices</h2>
+      <h2 className="mb-3 text-[18px] font-semibold text-ink">Overdue invoices</h2>
       <DataTable id="overdue-invoices" label="Overdue invoices" exportName="overdue-invoices" selectable
         columns={[
           { key: "student", label: "Student", hideable: false },

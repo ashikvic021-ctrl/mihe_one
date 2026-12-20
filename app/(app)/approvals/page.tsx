@@ -31,13 +31,13 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
                     <Status status={a.status} className="text-xs" />
                     <span>{relative(a.created_at)}</span>
                   </p>
-                  <h2 className="mt-1.5 flex flex-wrap items-baseline gap-x-3 text-[15px] font-medium text-ink">
+                  <h2 className="mt-1.5 flex flex-wrap items-baseline gap-x-3 text-[16px] font-medium text-ink">
                     {a.title}
-                    {a.amount_cents && <span className="text-[15px] font-semibold tabular">{aud(Number(a.amount_cents))}</span>}
+                    {a.amount_cents && <span className="text-[16px] font-semibold tabular">{aud(Number(a.amount_cents))}</span>}
                   </h2>
-                  {a.detail && <p className="mt-1 max-w-2xl text-[13px] text-ink-2">{a.detail}</p>}
+                  {a.detail && <p className="mt-1 max-w-2xl text-[14px] text-ink-2">{a.detail}</p>}
                   <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">
-                    <span className="inline-flex items-center gap-1.5"><span className="grid size-5 place-items-center rounded-full bg-surface-3 text-[9px] font-semibold text-ink-2" aria-hidden>{initials(a.requester_name ?? "?")}</span>Requested by {a.requester_name}</span>
+                    <span className="inline-flex items-center gap-1.5"><span className="grid size-5 place-items-center rounded-full bg-surface-3 text-[10px] font-semibold text-ink-2" aria-hidden>{initials(a.requester_name ?? "?")}</span>Requested by {a.requester_name}</span>
                     <span>Needs: {PERMISSIONS[a.required_permission as keyof typeof PERMISSIONS] ?? a.required_permission}</span>
                   </p>
                   {a.decided_at && <p className="mt-2 text-xs text-ink-2">{humanize(a.status)} by {a.decider_name} {relative(a.decided_at)}{a.decision_note ? ` · “${a.decision_note}”` : ""}</p>}

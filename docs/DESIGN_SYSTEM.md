@@ -8,25 +8,27 @@ Code: tokens in `app/globals.css`; primitives in `components/ui.tsx`; interactiv
 
 ### Colour
 
+Look: **Royal blue** (chosen by riad, 20 Dec 2026): navy sidebar, bright blue actions and charts, Figtree type, text one step larger than before. The token names `teal*` are kept in code for stability; they now hold the blue accent.
+
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `navy` | `#102740` | `#102740` | Brand mark, avatar, primary chart series (light) |
-| `primary` / `on-primary` | `#102740` / `#FFFFFF` | `#E6ECF3` / `#0C1622` | Primary buttons only |
-| `teal` / `teal-strong` | `#0D8B8B` / `#0A7373` | `#35B3AE` / `#5CC9C4` | Focus, active indicator, interactive marks. **Text links use `teal-strong`** (teal on canvas is below 4.5:1) |
-| `bg` (canvas) | `#F7F8FA` | `#0C1622` | Page background |
+| `navy` | `#0E2140` | `#0E2140` | Sidebar, avatar, secondary chart series |
+| `primary` / `on-primary` | `#1F5FD6` / `#FFFFFF` | `#5B97F8` / `#06142C` | Primary buttons, active sidebar item |
+| `teal` / `teal-strong` (blue accent) | `#1F5FD6` / `#174FB5` | `#6EA0F5` / `#8FB6F8` | Focus, interactive marks. **Text links use `teal-strong`** |
+| `bg` (canvas) | `#F4F7FC` | `#0C1622` | Page background |
 | `surface` / `surface-2` / `surface-3` | `#FFFFFF` / `#F2F4F7` / `#EAEDF1` | `#111D2B` / `#172535` / `#1D2D40` | Panels, hover rows, selected nav, tracks |
-| `line` / `line-strong` | `#E4E8ED` / `#CFD6DE` | `#22344A` / `#30465F` | Hairlines; input borders |
+| `line` / `line-strong` | `#E2E8F2` / `#CFD6DE` | `#22344A` / `#30465F` | Hairlines; input borders |
 | `ink` / `ink-2` | `#17212E` / `#3C4859` | `#E6ECF3` / `#C2CDD9` | Primary and body text |
 | `ink-3` / `ink-4` | `#556579` / `#627287` | `#8E9DB0` / `#7D8CA0` | Secondary text, metadata. Both pass 4.5:1 on canvas |
 | `ink-5` | `#94A3B8` | `#4D5E73` | Decorative only (icons, chevrons). Never text |
 | `good` / `warn` / `bad` / `info` (+ `-bg`) | `#16835D` / `#B7791F` / `#C53D4B` / `#3267B2` | tuned lighter | State only, always with a text label. Amber text uses `warn-ink` `#8A5A12` |
-| `chart-1/2/3` | navy / teal / `#9FB3C8` | `#8FB0D6` / teal / `#3A516B` | One series = one hue; context bars in `chart-3`, focus bar in `chart-1` |
+| `chart-1/2/3` | `#1F5FD6` / navy / `#BFD2F3` | `#6EA0F5` / `#B8CFF7` / `#2A4366` | One series = one hue; context bars in `chart-3`, focus bar in `chart-1` |
 
 Deviation from the supplied palette: secondary text was `#64748B` and muted text `#94A3B8`. On the `#F7F8FA` canvas these measure 4.48:1 and 2.41:1, below WCAG AA for 13 px text, so text uses the slightly deeper `ink-3`/`ink-4` and `#94A3B8` is kept for decorative icons.
 
 ### Type
 
-Geist (UI) and Geist Mono (identifiers, event names). Tabular numerals (`.tabular`) for every figure.
+Figtree (UI) and Geist Mono (identifiers, event names). Body 15 px; `text-xs` 13 px, `text-sm` 15 px; page titles 30–32 px bold. Tabular numerals (`.tabular`) for every figure.
 
 | Role | Size / weight |
 |---|---|
@@ -75,7 +77,7 @@ Geist (UI) and Geist Mono (identifiers, event names). Tabular numerals (`.tabula
 
 ## Shell
 
-Light sidebar 248 px / 64 px collapsed (`lg` and up), institutional groups that collapse and remember state, 2 px teal indicator on the active item. Below `lg` the same navigation opens as a drawer. Header 52 px: breadcrumbs, search (⌘K), quick-create, tasks, approvals, notifications, MIHE Intelligence panel (Ctrl + .), account menu with theme (Light / Dark / Auto) and sign-out. Synthetic data is flagged once, in the sidebar footer and the account menu.
+Navy sidebar 248 px / 64 px collapsed (`lg` and up), institutional groups that collapse and remember state, active item filled in primary blue. Below `lg` the same navigation opens as a drawer. Header 52 px: breadcrumbs, search (⌘K), quick-create, tasks, approvals, notifications, MIHE Intelligence panel (Ctrl + .), account menu with theme (Light / Dark / Auto) and sign-out. Synthetic data is flagged once, in the sidebar footer and the account menu.
 
 ## Rules
 

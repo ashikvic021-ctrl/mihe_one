@@ -8,23 +8,23 @@
  * Semantic colours are for state only and always travel with a text label.
  */
 :root {
-  --navy: #102740;
-  --navy-2: #1a3756;
-  --primary: #102740;
-  --primary-hover: #1a3756;
+  --navy: #0e2140;
+  --navy-2: #17305a;
+  --primary: #1f5fd6;
+  --primary-hover: #174fb5;
   --on-primary: #ffffff;
-  --chart-1: #102740;
-  --chart-2: #0d8b8b;
-  --chart-3: #9fb3c8;
-  --teal: #0d8b8b;
-  --teal-strong: #0a7373;
-  --teal-soft: #e7f3f3;
+  --chart-1: #1f5fd6;
+  --chart-2: #0e2140;
+  --chart-3: #bfd2f3;
+  --teal: #1f5fd6;
+  --teal-strong: #174fb5;
+  --teal-soft: #e8effc;
 
-  --bg: #f1f4f8;
+  --bg: #f4f7fc;
   --surface: #ffffff;
   --surface-2: #f2f4f7;
   --surface-3: #eaedf1;
-  --line: #e4e8ed;
+  --line: #e2e8f2;
   --line-strong: #cfd6de;
 
   --ink: #17212e;
@@ -43,7 +43,7 @@
   --info: #3267b2;
   --info-bg: #ebf1fa;
 
-  --focus: #0d8b8b;
+  --focus: #1f5fd6;
   --overlay: rgb(16 39 64 / 0.28);
   --shadow-pop: 0 1px 2px rgb(16 39 64 / 0.06), 0 8px 24px -6px rgb(16 39 64 / 0.16);
   --shadow-panel: -1px 0 0 var(--line), -16px 0 40px -24px rgb(16 39 64 / 0.25);
@@ -51,15 +51,15 @@
 }
 
 .dark {
-  --primary: #e6ecf3;
-  --primary-hover: #ffffff;
-  --on-primary: #0c1622;
-  --chart-1: #8fb0d6;
-  --chart-2: #35b3ae;
-  --chart-3: #3a516b;
-  --teal: #35b3ae;
-  --teal-strong: #5cc9c4;
-  --teal-soft: #11302f;
+  --primary: #5b97f8;
+  --primary-hover: #7aabfa;
+  --on-primary: #06142c;
+  --chart-1: #6ea0f5;
+  --chart-2: #b8cff7;
+  --chart-3: #2a4366;
+  --teal: #6ea0f5;
+  --teal-strong: #8fb6f8;
+  --teal-soft: #14254a;
 
   --bg: #0c1622;
   --surface: #111d2b;
@@ -84,7 +84,7 @@
   --info: #7fa7e3;
   --info-bg: #15243a;
 
-  --focus: #5cc9c4;
+  --focus: #8fb6f8;
   --overlay: rgb(3 8 14 / 0.6);
   --shadow-pop: 0 0 0 1px var(--line), 0 12px 32px -8px rgb(0 0 0 / 0.6);
   --shadow-panel: -1px 0 0 var(--line), -20px 0 40px -20px rgb(0 0 0 / 0.6);
@@ -123,28 +123,35 @@
   --color-bad-bg: var(--bad-bg);
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --shadow-pop: var(--shadow-pop);
   --shadow-panel: var(--shadow-panel);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
 }
 
 html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
-body { font-size: 14px; line-height: 1.5; letter-spacing: -0.003em; }
+body { font-size: 15px; line-height: 1.5; letter-spacing: 0; }
 *:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .tabular { font-variant-numeric: tabular-nums; }
 ::selection { background: color-mix(in srgb, var(--teal) 22%, transparent); }
 
 /* Navy sidebar: the shell's identity surface. Tokens are re-scoped so every component inside adapts. */
 .sidebar-navy {
-  background: #102740; border-color: #102740;
-  --surface: #102740; --surface-2: rgb(255 255 255 / 0.08); --surface-3: rgb(255 255 255 / 0.12);
+  background: #0e2140; border-color: #0e2140;
+  --surface: #0e2140; --surface-2: rgb(255 255 255 / 0.08); --surface-3: rgb(255 255 255 / 0.12);
   --ink: #ffffff; --ink-2: rgb(255 255 255 / 0.8); --ink-3: rgb(255 255 255 / 0.62); --ink-4: rgb(255 255 255 / 0.55); --ink-5: rgb(255 255 255 / 0.4);
-  --line: rgb(255 255 255 / 0.09); --teal: #3fc1bd; --teal-strong: #5fd0cc;
+  --line: rgb(255 255 255 / 0.09); --teal: #7fb0ff; --teal-strong: #a3c6ff;
   color-scheme: dark;
 }
-.dark .sidebar-navy { background: #0a1520; border-color: var(--line); }
+.dark .sidebar-navy { background: #08111f; border-color: var(--line); }
+.sidebar-navy a[aria-current="page"] { background: #1f5fd6; color: #fff; }
+.sidebar-navy a[aria-current="page"] svg { color: #fff; }
+.sidebar-navy a[aria-current="page"] > span[aria-hidden].absolute { display: none; }
 
 /* Native validation, shown only after the person has interacted with the field. */
 .field-input:user-invalid { border-color: var(--bad); }

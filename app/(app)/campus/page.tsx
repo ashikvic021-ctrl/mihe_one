@@ -37,7 +37,7 @@ export default async function CampusPage() {
             sort: { orders: a.open_orders },
             facets: { campus: a.campus, status: a.status },
             cells: {
-              name: <div><p className="font-medium text-ink">{a.name}</p><p className="font-mono text-[11px] text-ink-3">{a.id}</p></div>,
+              name: <div><p className="font-medium text-ink">{a.name}</p><p className="font-mono text-[12px] text-ink-3">{a.id}</p></div>,
               category: <span className="text-ink-2">{a.category}</span>,
               location: <span className="text-ink-2">{a.room} · {a.campus}</span>,
               orders: <span className={a.open_orders ? "font-medium text-ink" : "text-ink-4"}>{a.open_orders}</span>,
@@ -47,8 +47,8 @@ export default async function CampusPage() {
           }))} />
         {has(user, "campus.report_fault") && (
           <aside id="report-fault" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-fault">
-            <h2 id="h-fault" className="text-[15px] font-semibold text-ink">Report a fault</h2>
-            <p className="mb-4 mt-0.5 text-[13px] text-ink-3">Marks the asset and opens a work order.</p>
+            <h2 id="h-fault" className="text-[16px] font-semibold text-ink">Report a fault</h2>
+            <p className="mb-4 mt-0.5 text-[14px] text-ink-3">Marks the asset and opens a work order.</p>
             <ActionForm action={reportFaultAction} resetOnSuccess className="space-y-3.5">
               <Field label="Asset" htmlFor="asset_id" required>
                 <select id="asset_id" name="asset_id" className={selectClass}>{assets.map((a) => <option key={a.id} value={a.id}>{a.name} · {a.room}</option>)}</select>
