@@ -18,12 +18,12 @@ export function cx(...c: (string | false | null | undefined)[]) {
 /** Compact page header: title, one optional line of context, actions on the right. */
 export function PageHeader({ title, description, meta, actions, eyebrow }: { title: ReactNode; description?: ReactNode; meta?: ReactNode; eyebrow?: string; actions?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-5">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-line pb-7">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1 text-[12.5px] text-ink-4">{eyebrow}</p>}
-        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</h1>
+        {eyebrow && <p className="eyebrow mb-3 text-ink-4">{eyebrow}</p>}
+        <h1 className="display text-[34px] text-ink md:text-[40px]">{title}</h1>
         {(description || meta) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-ink-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14.5px] text-ink-3">
             {meta}
             {description && <p className="max-w-3xl">{description}</p>}
           </div>
@@ -40,12 +40,12 @@ export const panelClass = "rounded-2xl border border-line bg-surface shadow-quie
 
 export function Section({ title, description, action, children, className, id, panel }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string; panel?: boolean }) {
   return (
-    <div className={cx("min-w-0", panel && "rounded-md border border-line bg-surface px-5 pb-5 pt-4", className)} id={id}>
+    <div className={cx("min-w-0", panel && "rounded-2xl border border-line bg-surface p-6 shadow-quiet", className)} id={id}>
       {title && (
-        <div className={cx("mb-4 flex items-baseline justify-between gap-3", panel && "-mx-5 border-b border-line px-5 pb-3")}>
+        <div className="mb-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
-            {description && <p className="mt-0.5 text-[12.5px] text-ink-3">{description}</p>}
+            <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+            {description && <p className="mt-0.5 text-[14px] text-ink-3">{description}</p>}
           </div>
           {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
         </div>
@@ -136,7 +136,7 @@ export function Priority({ value }: { value: string }) {
 // ───────────────────────── Buttons ─────────────────────────
 
 const BTN = {
-  primary: "bg-primary text-on-primary hover:bg-primary-hover",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover shadow-[inset_0_-1px_0_rgb(0_0_0/0.12)]",
   accent: "bg-teal text-white hover:bg-teal-strong dark:text-[#06142c]",
   secondary: "border border-line-strong bg-surface text-ink hover:bg-surface-2 hover:border-ink-4/50",
   ghost: "text-ink-2 hover:bg-surface-2 hover:text-ink",
@@ -146,7 +146,7 @@ export type ButtonVariant = keyof typeof BTN;
 export const buttonClass = (variant: ButtonVariant = "primary", size: "sm" | "md" = "md") =>
   cx(
     "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
-    size === "sm" ? "h-7 px-2.5 text-[12.5px]" : "h-8 px-3 text-[13px]",
+    size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[14px]",
     BTN[variant],
   );
 
@@ -165,10 +165,10 @@ export function TextLink({ className, ...rest }: ComponentProps<typeof Link>) {
 
 // ───────────────────────── Forms ─────────────────────────
 
-const CONTROL = "field-input rounded-md border border-line-strong bg-surface text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] duration-150 hover:border-ink-4/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15 disabled:bg-surface-2 disabled:text-ink-3";
+const CONTROL = "field-input rounded-md border border-line-strong bg-surface text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] duration-150 hover:border-ink-4/60 focus:border-teal focus:outline-none focus:ring-3 focus:ring-teal/15 disabled:bg-surface-2 disabled:text-ink-3";
 /** Class for an input/select. Width defaults to full; pass e.g. "w-auto" or "w-64" for inline toolbars. */
 export const control = ({ size = "md", width = "w-full" }: { size?: "sm" | "md"; width?: string } = {}) =>
-  cx(CONTROL, width, size === "sm" ? "h-7 px-2 text-[12.5px]" : "h-8 px-2.5 text-[13px]");
+  cx(CONTROL, width, size === "sm" ? "h-7 px-2 text-xs" : "h-8 px-2.5 text-[14px]");
 export const inputClass = control();
 export const textareaClass = cx(CONTROL, "w-full min-h-20 px-2.5 py-1.5 text-[14px] leading-relaxed");
 export const selectClass = inputClass;
@@ -312,9 +312,9 @@ export function Tooltip({ content, children, side = "top", className }: { conten
 export function Metric({ label, value, sub, tone, href, definition, source, size = "md" }: { label: string; value: string; sub?: ReactNode; tone?: "good" | "warn" | "bad"; href?: string; definition?: string; source?: string; size?: "lg" | "md" }) {
   const body = (
     <>
-      <span className="flex items-center gap-1.5 text-[12.5px] text-ink-3">{label}</span>
-      <span className={cx("block text-ink tabular", size === "lg" ? "mt-1.5 text-[26px] font-semibold leading-8 tracking-[-0.025em]" : "mt-1 text-[19px] font-semibold leading-7 tracking-[-0.02em]")}><CountUp value={value} /></span>
-      {sub && <span className={cx("mt-1 block text-[12.5px]", tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn-ink" : "text-ink-3")}>{sub}</span>}
+      <span className="eyebrow flex items-center gap-1.5 text-ink-4">{label}</span>
+      <span className={cx("block text-ink tabular", size === "lg" ? "mt-3 text-[30px] font-light leading-9 tracking-[-0.04em] sm:text-[38px] sm:leading-[44px]" : "mt-2 text-[24px] font-normal leading-8 tracking-[-0.03em] sm:text-[27px]")}><CountUp value={value} /></span>
+      {sub && <span className={cx("mt-0.5 block text-xs", tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn-ink" : "text-ink-3")}>{sub}</span>}
     </>
   );
   return (

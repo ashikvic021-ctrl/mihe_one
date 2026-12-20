@@ -1,5 +1,6 @@
 "use client";
 
+import { requestTime } from "@/lib/format";
 import { BumpCount } from "@/components/motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -56,22 +57,22 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop">Skip to content</a>
 
       <aside aria-label="Main navigation"
-        className={cx("sidebar-navy sticky top-0 hidden h-screen shrink-0 flex-col border-r transition-[width] duration-200 ease-out lg:flex", collapsed ? "w-14" : "w-[232px]")}>
+        className={cx("sidebar-navy sticky top-0 hidden h-screen shrink-0 flex-col border-r transition-[width] duration-200 ease-out lg:flex", collapsed ? "w-16" : "w-[248px]")}>
         <Brand collapsed={collapsed} workspace={user.workspace} onNavy />
         <SideNav nav={nav} pathname={pathname} collapsed={collapsed} counts={counts} />
-        <div className={cx("relative border-t border-line px-3 py-2.5", collapsed && "flex justify-center px-0")}>
+        <div className={cx("relative border-t border-line p-3", collapsed && "flex justify-center px-0")}>
           <div className={cx("flex items-center gap-3", collapsed && "flex-col")}>
             {!collapsed && (
               <>
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-3 text-[11px] font-semibold text-ink" aria-hidden>{user.full_name.replace(/^(Dr|Prof) /, "").split(" ").map((p) => p[0]).join("").slice(0, 2)}</span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-[12px] font-semibold text-ink ring-1 ring-inset ring-white/15" aria-hidden>{user.full_name.replace(/^(Dr|Prof) /, "").split(" ").map((p) => p[0]).join("").slice(0, 2)}</span>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-[13px] font-medium text-ink">{user.full_name}</span>
-                  <span className="block truncate text-[11.5px] text-ink-4">{user.roleLabel}</span>
+                  <span className="block truncate text-[13.5px] font-medium text-ink">{user.full_name}</span>
+                  <span className="block truncate text-[12px] text-ink-4">{user.roleLabel} · synthetic data</span>
                 </span>
               </>
             )}
             <button onClick={() => setSidebar(collapsed ? "open" : "collapsed")} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="grid size-7 shrink-0 place-items-center rounded-md text-ink-3 hover:bg-surface-2 hover:text-ink">
+              className="grid size-8 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-surface-2 hover:text-ink">
               {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
             </button>
           </div>
@@ -83,12 +84,13 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
       </Drawer>
 
       <div className={cx("flex min-w-0 flex-1 flex-col transition-[padding] duration-200", assistantOpen && "xl:pr-[400px]")}>
-        <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b border-line bg-surface px-3 lg:px-6">
+        <header className="sticky top-0 z-30 flex h-[60px] items-center gap-2 border-b border-line bg-surface/90 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/75 lg:px-6">
           <button onClick={() => setMobileOpen(true)} className="grid size-8 place-items-center rounded-md text-ink-2 hover:bg-surface-2 lg:hidden" aria-label="Open navigation"><MenuIcon className="size-4" /></button>
           <span className="lg:hidden"><Mark /></span>
           <Breadcrumbs nav={nav} pathname={pathname} />
           <div className="ml-auto flex items-center gap-1">
-            <button onClick={() => setPaletteOpen(true)} className="flex h-8 items-center gap-2 rounded-md border border-line bg-surface-2/60 px-2.5 text-[14px] text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2 sm:w-56 lg:w-72" aria-label="Search (Control K)">
+            <span className="mr-2 hidden items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-ink-3 2xl:inline-flex" suppressHydrationWarning><CalendarDays className="size-3.5 text-teal-strong" aria-hidden />{new Date(requestTime()).toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Melbourne" })}</span>
+            <button onClick={() => setPaletteOpen(true)} className="flex h-9 items-center gap-2 rounded-lg border border-line bg-bg px-3 text-[14px] text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2 sm:w-56 lg:w-72" aria-label="Search (Control K)">
               <Search className="size-3.5" aria-hidden />
               <span className="hidden flex-1 text-left sm:inline">Search MIHE ONE</span>
               <kbd className="hidden rounded border border-line bg-surface px-1 font-sans text-[11.5px] text-ink-3 sm:inline">⌘K</kbd>
@@ -107,7 +109,7 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
             <AccountMenu user={user} />
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1360px] flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-7"><div key={pathname} className="animate-page">{children}</div></main>
+        <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8"><div key={pathname} className="animate-page">{children}</div></main>
       </div>
 
       {staff && (
@@ -137,12 +139,12 @@ export const Logo = Mark;
 
 function Brand({ collapsed, workspace, onNavy }: { collapsed: boolean; workspace: string; onNavy?: boolean }) {
   return (
-    <Link href="/" className={cx("relative flex h-12 shrink-0 items-center gap-2.5 border-b border-line", collapsed ? "justify-center px-0" : "px-4")} aria-label="MIHE ONE home">
-      <Mark onNavy={onNavy} size={24} />
+    <Link href="/" className={cx("relative flex h-[60px] shrink-0 items-center gap-3 border-b border-line", collapsed ? "justify-center px-0" : "px-4")} aria-label="MIHE ONE home">
+      <Mark onNavy={onNavy} size={32} />
       {!collapsed && (
         <span className="min-w-0 leading-tight">
-          <span className="block text-[13.5px] font-semibold tracking-[-0.01em] text-ink">MIHE ONE</span>
-          <span className="block truncate text-[12px] text-ink-4">{workspace}</span>
+          <span className="block text-[15.5px] font-semibold tracking-[-0.02em] text-ink">MIHE <span className="font-light opacity-70">ONE</span></span>
+          <span className="eyebrow mt-0.5 block truncate text-[10px] text-ink-4">{workspace}</span>
         </span>
       )}
     </Link>
@@ -162,7 +164,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
   const badge = (href: string) => (href === "/tasks" ? counts.tasks : href === "/approvals" ? counts.approvals : 0);
 
   return (
-    <nav className="relative flex-1 overflow-y-auto overscroll-contain px-2 py-3">
+    <nav className="relative flex-1 overflow-y-auto overscroll-contain px-3 py-4">
       {nav.map((g, gi) => {
         const hasActive = g.items.some((i) => isActive(i.href, pathname));
         const open = collapsed || hasActive || !closed.has(g.label);
@@ -171,7 +173,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
           <div key={g.label} className={cx(gi > 0 && (collapsed ? "mt-2 border-t border-line pt-2" : "mt-3"))}>
             {!collapsed && (
               <button type="button" onClick={() => toggle(g.label)} aria-expanded={open} aria-controls={id} disabled={hasActive}
-                className="group flex h-7 w-full items-center gap-1 rounded-md px-2 text-left text-[12px] font-medium text-ink-4 hover:text-ink-2 disabled:cursor-default">
+                className="eyebrow group flex h-7 w-full items-center gap-1 rounded-md px-3 text-left !text-[10.5px] text-ink-4 hover:text-ink-2 disabled:cursor-default">
                 <span className="flex-1 truncate">{g.label}</span>
                 {!hasActive && <ChevronDown className={cx("size-3.5 text-ink-5 opacity-0 transition-[transform,opacity] duration-150 group-hover:opacity-100 group-focus-visible:opacity-100", !open && "-rotate-90 opacity-100")} aria-hidden />}
               </button>
@@ -185,7 +187,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
                   return (
                     <li key={i.href}>
                       <Link href={i.href} title={collapsed ? i.label : undefined} aria-current={active ? "page" : undefined} aria-label={collapsed ? i.label : undefined}
-                        className={cx("relative flex h-[30px] items-center gap-2.5 rounded-[5px] text-[13.5px] transition-colors duration-150",
+                        className={cx("relative flex h-9 items-center gap-3 rounded-lg text-[14.5px] transition-colors duration-200",
                           collapsed ? "justify-center px-0" : "px-2",
                           active ? "bg-surface-2 font-medium text-ink" : "text-ink-2 hover:bg-surface-2/70 hover:text-ink")}>
                         {active && <span className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-teal" aria-hidden />}
