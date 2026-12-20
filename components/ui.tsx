@@ -1,3 +1,4 @@
+import { CountUp } from "./motion";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronLeft, ChevronRight, CircleAlert, Info, Inbox } from "lucide-react";
@@ -33,6 +34,9 @@ export function PageHeader({ title, description, meta, actions }: { title: React
 }
 
 /** A titled region separated by whitespace and a hairline, not a box. */
+/** Card surface used across the app (look A). */
+export const panelClass = "rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)]";
+
 export function Section({ title, description, action, children, className, id, panel }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string; panel?: boolean }) {
   return (
     <div className={cx("min-w-0", panel && "rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]", className)} id={id}>
@@ -308,7 +312,7 @@ export function Metric({ label, value, sub, tone, href, definition, source, size
   const body = (
     <>
       <span className="flex items-center gap-1.5 text-[12.5px] text-ink-3">{label}</span>
-      <span className={cx("mt-1 block font-semibold tracking-[-0.025em] text-ink tabular", size === "lg" ? "text-[24px] leading-8 sm:text-[32px] sm:leading-10" : "text-[20px] leading-7 sm:text-[22px] sm:leading-8")}>{value}</span>
+      <span className={cx("mt-1 block font-semibold tracking-[-0.025em] text-ink tabular", size === "lg" ? "text-[24px] leading-8 sm:text-[32px] sm:leading-10" : "text-[20px] leading-7 sm:text-[22px] sm:leading-8")}><CountUp value={value} /></span>
       {sub && <span className={cx("mt-0.5 block text-xs", tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn-ink" : "text-ink-3")}>{sub}</span>}
     </>
   );
@@ -341,7 +345,7 @@ export function DescriptionList({ items, className, cols = 1 }: { items: [string
 /** Consistent identity header for any record: students, cases, workflows, assets. */
 export function RecordHeader({ title, identifier, status, meta, actions, avatar, kicker }: { title: string; identifier?: string; status?: ReactNode; meta?: { label: string; value: ReactNode }[]; actions?: ReactNode; avatar?: string; kicker?: ReactNode }) {
   return (
-    <header className="mb-6 border-b border-line pb-5">
+    <header className="mb-4 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           {avatar && <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-[15px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}

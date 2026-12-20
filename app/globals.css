@@ -20,7 +20,7 @@
   --teal-strong: #0a7373;
   --teal-soft: #e7f3f3;
 
-  --bg: #f7f8fa;
+  --bg: #f1f4f8;
   --surface: #ffffff;
   --surface-2: #f2f4f7;
   --surface-3: #eaedf1;
@@ -173,6 +173,25 @@ summary::-webkit-details-marker { display: none; }
   animation: shimmer 1.2s linear infinite;
   border-radius: 4px;
 }
+
+/* ── Motion (look A). Everything below is switched off by prefers-reduced-motion. ── */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.animate-page { animation: rise 360ms var(--ease-out-quint) backwards; }
+.animate-rise { animation: rise 420ms var(--ease-out-quint) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+.stagger > * { animation: rise 420ms var(--ease-out-quint) backwards; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; } .stagger > *:nth-child(3) { animation-delay: 100ms; } .stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; } .stagger > *:nth-child(6) { animation-delay: 250ms; } .stagger > *:nth-child(7) { animation-delay: 300ms; } .stagger > *:nth-child(n+8) { animation-delay: 340ms; }
+.animate-grow-y { transform-origin: bottom; animation: grow-y 700ms var(--ease-out-quint) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+.animate-grow-x { transform-origin: left; animation: grow-x 800ms var(--ease-out-quint) both; animation-delay: calc(150ms + var(--i, 0) * 60ms); }
+.live-dot { animation: live-pulse 2s ease-out infinite; }
+.animate-bump { animation: bump 320ms var(--ease-out-quint); }
+.lift { transition: transform 180ms var(--ease-out-quint), box-shadow 180ms var(--ease-out-quint), border-color 180ms; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(16 39 64 / 0.05), 0 12px 24px -12px rgb(16 39 64 / 0.22); border-color: var(--line-strong); }
+.dark .lift:hover { box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

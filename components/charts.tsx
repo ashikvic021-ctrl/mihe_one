@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { cx } from "@/components/ui";
 
@@ -32,7 +33,7 @@ export function BarChart({ data, label, unit = "", height = 180, highlightLast =
                     {d.label}: {d.value}{unit}
                   </span>
                   {highlightLast && last && <span className="absolute text-[11px] font-medium text-ink-2 tabular group-hover:opacity-0" style={{ bottom: `calc(${(d.value / max) * 100}% + 4px)` }}>{d.value}</span>}
-                  <span className={cx("w-full max-w-9 rounded-t-[3px] transition-colors", highlightLast && !last ? "bg-chart-3 group-hover:bg-chart-1" : "bg-chart-1")} style={{ height: `${Math.max((d.value / max) * 100, 0.8)}%` }} />
+                  <span className={cx("animate-grow-y w-full max-w-9 rounded-t-[3px] transition-colors", highlightLast && !last ? "bg-chart-3 group-hover:bg-chart-1" : "bg-chart-1")} style={{ height: `${Math.max((d.value / max) * 100, 0.8)}%`, "--i": i } as CSSProperties} />
                 </div>
               );
             })}
@@ -55,12 +56,12 @@ export function Funnel({ stages, label, href }: { stages: { label: string; value
   const total = stages.reduce((n, s) => n + s.value, 0);
   const body = (
     <ol className="space-y-2.5">
-      {stages.map((s) => {
+      {stages.map((s, i) => {
         const share = Math.round((s.value / Math.max(total, 1)) * 100);
         return (
           <li key={s.label} className="grid grid-cols-[88px_minmax(0,1fr)_36px_44px] items-center gap-3 text-[13px]" title={`${s.label}: ${s.value}`}>
             <span className="truncate text-ink-2">{s.label}</span>
-            <span className="h-2 rounded-r-[3px] bg-surface-2"><span className="block h-full rounded-r-[3px] bg-chart-1" style={{ width: `${Math.max((s.value / max) * 100, 1)}%` }} /></span>
+            <span className="h-2 rounded-r-[3px] bg-surface-2"><span className="animate-grow-x block h-full rounded-r-[3px] bg-chart-1" style={{ width: `${Math.max((s.value / max) * 100, 1)}%`, "--i": i } as CSSProperties} /></span>
             <span className="text-right font-medium text-ink tabular">{s.value}</span>
             <span className="text-right text-xs text-ink-4 tabular">{share}%</span>
           </li>
@@ -82,7 +83,7 @@ export function Meter({ value, max = 100, label, tone }: { value: number; max?: 
   const pctv = Math.min(100, Math.max(0, (value / Math.max(max, 1)) * 100));
   return (
     <span className="block h-1 w-full overflow-hidden rounded-full bg-surface-3" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={label}>
-      <span className={cx("block h-full rounded-full", tone === "bad" ? "bg-bad" : tone === "warn" ? "bg-warn" : "bg-teal")} style={{ width: `${pctv}%` }} />
+      <span className={cx("animate-grow-x block h-full rounded-full", tone === "bad" ? "bg-bad" : tone === "warn" ? "bg-warn" : "bg-teal")} style={{ width: `${pctv}%` }} />
     </span>
   );
 }

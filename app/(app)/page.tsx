@@ -1,3 +1,4 @@
+import { LiveRefresh } from "@/components/motion";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -38,7 +39,7 @@ export default async function CommandCentre() {
   return (
     <>
       <PageHeader title="Command Centre"
-        meta={<><span>Trimester 3, 2026</span><span aria-hidden className="text-ink-4">·</span><span>All campuses</span><span aria-hidden className="text-ink-4">·</span><span>Updated {when(cc.refreshedAt)}</span></>}
+        meta={<><span>Trimester 3, 2026</span><span aria-hidden className="text-ink-4">·</span><span>All campuses</span><span aria-hidden className="text-ink-4">·</span><LiveRefresh updatedAt={when(cc.refreshedAt)} /></>}
         actions={<>
           <LinkButton href="/intelligence" variant="secondary">Ask a question</LinkButton>
           {r.approvals_pending > 0 && <LinkButton href="/approvals" variant="primary">Review approvals <span className="tabular opacity-70">{r.approvals_pending}</span></LinkButton>}
@@ -46,9 +47,9 @@ export default async function CommandCentre() {
 
       {/* B. Institutional performance */}
       <section aria-label="Institutional performance">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {headline.map((m, i) => (
-            <div key={m.key} className={cx("relative overflow-hidden rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]")}>
+            <div key={m.key} className={cx("lift relative overflow-hidden rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]")}>
               <span className={cx("absolute inset-x-0 top-0 h-[3px]", ["bg-navy", "bg-teal", "bg-[#3267b2]", m.tone === "bad" ? "bg-bad" : m.tone === "warn" ? "bg-warn" : "bg-good"][i])} aria-hidden />
               <Metric size="lg" label={m.label} value={m.value} sub={m.sub} tone={m.tone === "good" ? undefined : m.tone} href={link(m.href)} definition={m.definition} source={m.source} />
             </div>

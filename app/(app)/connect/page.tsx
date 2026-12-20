@@ -49,7 +49,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="Service desk" meta={!has(user, "connect.sensitive") && <span className="inline-flex items-center gap-1.5"><Lock className="size-3.5" />Confidential categories are hidden for your role</span>} />
-      <div className={cx("grid gap-x-8 gap-y-8", has(user, "connect.manage") && "xl:grid-cols-[minmax(0,1fr)_320px]")}>
+      <div className={cx("grid gap-6", has(user, "connect.manage") && "xl:grid-cols-[minmax(0,1fr)_320px]")}>
         <div className="min-w-0">
           <Tabs current={view} items={[{ key: "open", label: "Open", href: "/connect" }, { key: "breached", label: "Past SLA", href: "/connect?view=breached" }, { key: "resolved", label: "Resolved", href: "/connect?view=resolved" }, { key: "all", label: "All", href: "/connect?view=all" }]} />
           <DataTable id="cases" label="Service cases" rows={rows} exportName="service-cases" selectable search="Search cases"
@@ -66,7 +66,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             ]} />
         </div>
         {has(user, "connect.manage") && (
-          <aside id="log-case" className="scroll-mt-20 xl:border-l xl:border-line xl:pl-8" aria-labelledby="h-log">
+          <aside id="log-case" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-log">
             <h2 id="h-log" className="text-[15px] font-semibold text-ink">Log a case</h2>
             <p className="mb-4 mt-0.5 text-[13px] text-ink-3">For phone, email or walk-in enquiries.</p>
             <NewCaseForm categories={cats.filter((c) => !c.sensitive || has(user, "connect.sensitive"))} staff />

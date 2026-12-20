@@ -1,5 +1,6 @@
 "use client";
 
+import { BumpCount } from "@/components/motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
@@ -93,7 +94,7 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
             <AccountMenu user={user} />
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">{children}</main>
+        <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8"><div key={pathname} className="animate-page">{children}</div></main>
       </div>
 
       {staff && (
@@ -179,7 +180,7 @@ function SideNav({ nav, pathname, collapsed, counts }: { nav: NavGroup[]; pathna
                         {!collapsed && <span className="flex-1 truncate">{i.label}</span>}
                         {n > 0 && (collapsed
                           ? <span className="absolute right-2.5 top-1.5 size-1.5 rounded-full bg-teal" aria-hidden />
-                          : <span className="text-xs font-medium text-ink-3 tabular" aria-label={`${n} open`}>{n}</span>)}
+                          : <span className="text-xs font-medium text-ink-3 tabular" aria-label={`${n} open`}><BumpCount value={n} /></span>)}
                       </Link>
                     </li>
                   );
@@ -226,7 +227,7 @@ function HeaderIcon({ href, label, count, icon: Icon, dot, className }: { href: 
       <Icon className="size-4" strokeWidth={1.75} />
       {count > 0 && (dot
         ? <span className="absolute right-[7px] top-[7px] size-[7px] rounded-full bg-teal ring-2 ring-surface" aria-hidden />
-        : <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-ink px-1 text-center text-[10px] font-semibold leading-4 text-surface tabular" aria-hidden>{count > 99 ? "99+" : count}</span>)}
+        : <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-ink px-1 text-center text-[10px] font-semibold leading-4 text-surface tabular" aria-hidden><BumpCount value={count} /></span>)}
     </Link>
   );
 }

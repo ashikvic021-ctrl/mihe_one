@@ -75,8 +75,8 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
       )}
 
       {tab === "workflows" && selected && (
-        <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <nav aria-label="Workflows" className="lg:border-r lg:border-line lg:pr-6">
+        <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <nav aria-label="Workflows" className="self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-2">
             <ul className="space-y-0.5">
               {wfs.map((w) => {
                 const on = w.id === selected.id;
@@ -93,7 +93,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
           </nav>
 
           <div className="min-w-0">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
               <div className="min-w-0">
                 <h2 className="text-[19px] font-semibold tracking-[-0.01em] text-ink">{selected.name}</h2>
                 <p className="mt-1 max-w-2xl text-[13px] text-ink-3">{selected.description}</p>
@@ -106,9 +106,9 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
               )}
             </div>
 
-            <div className="mt-6 grid gap-x-8 gap-y-8 2xl:grid-cols-[minmax(0,1fr)_260px]">
+            <div className="mt-4 grid gap-4 2xl:grid-cols-[minmax(0,1fr)_280px]">
               {/* Canvas */}
-              <div className="min-w-0 rounded-lg border border-line bg-[radial-gradient(var(--line)_1px,transparent_1px)] bg-[length:16px_16px] p-6" aria-label="Workflow steps">
+              <div className="min-w-0 rounded-[10px] border border-line bg-surface bg-[radial-gradient(var(--line)_1px,transparent_1px)] bg-[length:16px_16px] p-6" aria-label="Workflow steps">
                 <ol className="mx-auto flex max-w-md flex-col items-stretch">
                   <li><Node icon={Zap} kind="Trigger" title="When this event happens" detail={selected.trigger_event} mono tone="navy" /></li>
                   {selected.steps.map((s, i) => (
@@ -138,7 +138,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
               </div>
 
               {/* Configuration */}
-              <aside className="space-y-6" aria-label="Workflow configuration">
+              <aside className="space-y-6 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-label="Workflow configuration">
                 <div>
                   <Eyebrow className="mb-2">Configuration</Eyebrow>
                   <dl className="space-y-2 text-[13px]">
@@ -167,7 +167,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
       )}
 
       {tab === "runs" && (
-        <div className="grid gap-x-8 gap-y-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <DataTable id="runs" label="Workflow runs" exportName="workflow-runs"
             filters={[{ key: "status", label: "Status", options: ["completed", "waiting_approval", "failed", "skipped", "running"].map((s) => ({ value: s, label: s.replace("_", " ") })) }]}
             columns={[
@@ -193,7 +193,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
                 action: manage && ["failed", "skipped"].includes(e.status) ? retry(e.id) : null,
               },
             }))} />
-          <aside aria-label="Run log" className="xl:border-l xl:border-line xl:pl-8">
+          <aside aria-label="Run log" className="self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
             {detail ? (
               <>
                 <Eyebrow>Run log</Eyebrow>
@@ -208,7 +208,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
 
       {tab === "integrations" && (
         <div className="max-w-3xl">
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
             {ints.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
                 <span className="min-w-0 flex-1"><span className="block text-[13.5px] font-medium text-ink">{i.name}</span><span className="text-xs text-ink-3">{i.mode === "mock" ? "Mock adapter" : i.mode} · checked {relative(i.last_checked_at)}</span></span>

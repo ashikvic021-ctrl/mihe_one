@@ -42,7 +42,14 @@ Geist (UI) and Geist Mono (identifiers, event names). Tabular numerals (`.tabula
 - 4 px grid (Tailwind spacing). Page gutter 32 px desktop, 24 px tablet, 16 px phone; content max 1440 px.
 - Radius: 4 px (tags, small controls), 6 px (inputs, buttons, nav items), 8 px (panels, menus, dialogs). Nothing larger except pills and avatars.
 - Elevation: borders first. `shadow-pop` for menus, dialogs, toasts; `shadow-panel` for side panels. No card shadows.
-- Motion: 120–200 ms, ease-out. Sidebar width, panel slide, menu pop, fade. `prefers-reduced-motion` turns all of it off.
+- Motion: 120–200 ms, ease-out for controls (sidebar width, panel slide, menu pop, fade). `prefers-reduced-motion` turns all of it off.
+- Motion that carries meaning (`components/motion.tsx`, classes in `app/globals.css`):
+  - `CountUp` counts every `Metric` up from zero; screen readers get the real value at once.
+  - `LiveRefresh` on the Command Centre re-fetches server data every 60 s and when the tab regains focus, shows "Live · updated …", and refreshes on click.
+  - `BumpCount` pulses header and sidebar badges when a count changes.
+  - Charts grow in (`animate-grow-y`, `animate-grow-x`, staggered with `--i`).
+  - Pages rise in (`animate-page`, keyed on the route); card groups use `stagger`; clickable cards use `lift` on hover.
+  - Entrance animations use `backwards` fill so they leave no transform behind (keeps hover and fixed overlays working).
 - Breakpoints: `sm` 640, `md` 768, `lg` 1024 (sidebar appears), `xl` 1280 (context panels sit beside content), `2xl` 1536.
 
 ## Components

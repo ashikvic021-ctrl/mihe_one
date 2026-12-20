@@ -14,12 +14,12 @@ export default async function ModulesPage() {
     <>
       <PageHeader title="Modules" meta={<span className="tabular">{MODULES.length} modules across {DOMAINS.length} domains · {count("live")} live · {count("foundation")} foundation · {count("planned")} planned</span>} />
       <p className="mb-8 max-w-3xl text-[13px] text-ink-3">Nothing is shown as built unless it works end to end. Foundation modules have a first working slice on the shared engine.</p>
-      <div className="space-y-10">
+      <div className="space-y-4">
         {DOMAINS.map((d) => {
           const mods = MODULES.filter((m) => m.domain === d.key);
           if (!mods.length) return null;
           return (
-            <section key={d.key} aria-labelledby={`d-${d.key}`} className="grid gap-x-10 gap-y-3 border-t border-line pt-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <section key={d.key} aria-labelledby={`d-${d.key}`} className="grid gap-x-10 gap-y-3 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
               <div><h2 id={`d-${d.key}`} className="text-[15px] font-semibold text-ink">{d.name}</h2><p className="text-[13px] text-ink-3">{d.tagline}</p></div>
               <ul className="divide-y divide-line">
                 {mods.map((m) => (

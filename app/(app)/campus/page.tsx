@@ -16,7 +16,7 @@ export default async function CampusPage() {
   return (
     <>
       <PageHeader title="Assets & work orders" meta={<span className="tabular">{assets.length} assets · {faults} not operational · {orders} open work orders · 24-hour repair SLA</span>} />
-      <div className={cx("grid gap-x-8 gap-y-8", has(user, "campus.report_fault") && "xl:grid-cols-[minmax(0,1fr)_300px]")}>
+      <div className={cx("grid gap-6", has(user, "campus.report_fault") && "xl:grid-cols-[minmax(0,1fr)_300px]")}>
         <DataTable id="assets" label="Assets" exportName="assets"
           filters={[
             { key: "campus", label: "Campus", options: [...new Set(assets.map((a) => a.campus))].map((c) => ({ value: c, label: c })) },
@@ -46,7 +46,7 @@ export default async function CampusPage() {
             },
           }))} />
         {has(user, "campus.report_fault") && (
-          <aside id="report-fault" className="scroll-mt-20 xl:border-l xl:border-line xl:pl-8" aria-labelledby="h-fault">
+          <aside id="report-fault" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-fault">
             <h2 id="h-fault" className="text-[15px] font-semibold text-ink">Report a fault</h2>
             <p className="mb-4 mt-0.5 text-[13px] text-ink-3">Marks the asset and opens a work order.</p>
             <ActionForm action={reportFaultAction} resetOnSuccess className="space-y-3.5">

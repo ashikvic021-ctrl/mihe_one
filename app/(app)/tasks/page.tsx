@@ -60,7 +60,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader title="Tasks" meta={<span>One list for every department. Automations create tasks with owners and due dates.</span>} />
-      <div className="grid gap-x-8 gap-y-8 xl:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           <Tabs items={tabs} current={view} />
           <DataTable id="tasks" label="Tasks" rows={rows} exportName="tasks" selectable search="Search tasks"
@@ -76,7 +76,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
               { key: "action", label: "", sortable: false, hideable: false, className: "w-px" },
             ]} />
         </div>
-        <aside id="new-task" className="scroll-mt-20 xl:border-l xl:border-line xl:pl-8" aria-labelledby="h-new-task">
+        <aside id="new-task" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-new-task">
           <h2 id="h-new-task" className="mb-4 text-[15px] font-semibold text-ink">New task</h2>
           <ActionForm action={createTaskAction} resetOnSuccess className="space-y-3.5">
             <Field label="Title" htmlFor="title" required error="Give the task a title."><input id="title" name="title" required maxLength={200} className={inputClass} /></Field>

@@ -53,12 +53,12 @@ export default async function AdmissionsPage({ searchParams }: { searchParams: P
                     {humanize(stage)}<span className="text-xs font-normal text-ink-3 tabular">{list.length}</span>
                   </h2>
                   <p className="px-3 pb-2 text-[11.5px] text-ink-3">Next: {NEXT[stage]}</p>
-                  <ul className="flex-1 space-y-1.5 px-1.5 pb-1.5">
+                  <ul className="stagger flex-1 space-y-1.5 px-1.5 pb-1.5">
                     {list.slice(0, limit).map((a) => {
                       const age = ageDays(a.submitted_at);
                       const stale = stage !== "enrolled" && age > AGE_WARN_DAYS;
                       return (
-                        <li key={a.id} className="rounded-md border border-line bg-surface px-3 py-2.5 shadow-[0_1px_0_rgb(16_39_64/0.03)]">
+                        <li key={a.id} className="lift rounded-md border border-line bg-surface px-3 py-2.5 shadow-[0_1px_0_rgb(16_39_64/0.03)]">
                           <p className="truncate text-[13px] font-medium text-ink">{a.applicant_name}</p>
                           <p className="mt-0.5 flex items-center justify-between gap-2 text-xs text-ink-3">
                             <span className="truncate">{a.programme} · {a.agency ?? "Direct"}</span>

@@ -27,7 +27,7 @@ export function Assistant({ examples, compact }: { examples: string[]; compact?:
   const suggestions = examples.slice(0, compact ? 4 : 8);
 
   return (
-    <div className={cx("flex flex-col", compact ? "h-full" : "min-h-[60vh] rounded-lg border border-line bg-surface")}>
+    <div className={cx("flex flex-col", compact ? "h-full" : "min-h-[60vh] rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)]")}>
       <div className={cx("flex-1 space-y-5 overflow-y-auto", compact ? "p-4" : "p-6")} aria-live="polite">
         {history.length === 0 && (
           <div>
