@@ -19,7 +19,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
       <PageHeader title="Approvals" meta={<span>Refunds, procurement and agency approvals. Whoever raises a request can never approve it.</span>} />
       <Tabs current={view} items={[{ key: "pending", label: "Waiting", href: "/approvals", count: view === "pending" ? list.length : undefined }, { key: "decided", label: "Decided", href: "/approvals?view=decided" }]} />
       {list.length === 0 ? <Empty title={view === "pending" ? "No approvals waiting for you" : "No decisions yet"}>{view === "pending" ? "New requests that need your authority will appear here." : undefined}</Empty> : (
-        <div className="stagger divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
+        <div className="stagger divide-y divide-line rounded-2xl border border-line bg-surface shadow-quiet px-5">
           {list.map((a) => {
             const own = a.requested_by === user.id;
             const canDecide = user.permissions.includes(a.required_permission) && !own && a.status === "pending";

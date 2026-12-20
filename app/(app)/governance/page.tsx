@@ -25,7 +25,7 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
         meta={<span>Supports compliance work; it does not guarantee compliance. Verify requirements against TEQSA and ESOS sources.</span>}
         actions={(manage || has(user, "automate.manage")) && <ActionForm action={runDeadlineScanAction}><Submit variant="secondary">Run deadline scan</Submit></ActionForm>} />
 
-      <dl className="mb-6 flex flex-wrap gap-x-12 gap-y-3 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5 py-4 text-[14px]">
+      <dl className="mb-6 flex flex-wrap gap-x-12 gap-y-3 rounded-2xl border border-line bg-surface shadow-quiet px-5 py-4 text-[14px]">
         <div><dt className="text-xs text-ink-3">Obligations due in 30 days</dt><dd className="mt-0.5 text-[21px] font-semibold text-ink tabular">{due30}</dd></div>
         <div><dt className="text-xs text-ink-3">Overdue</dt><dd className={cx("mt-0.5 text-[21px] font-semibold tabular", overdue ? "text-bad" : "text-ink")}>{overdue}</dd></div>
         <div><dt className="text-xs text-ink-3">High-rated risks</dt><dd className={cx("mt-0.5 text-[21px] font-semibold tabular", high ? "text-warn-ink" : "text-ink")}>{high}</dd></div>
@@ -110,7 +110,7 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
       {tab === "decisions" && (
         <div className="max-w-4xl">
           <Note tone="info">Privacy Act transparency duties for automated decisions apply from 10 December 2026. Confirm which apply to MIHE.</Note>
-          <ul className="mt-4 divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
+          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface shadow-quiet px-5">
             {ads.map((a) => (
               <li key={a.id} className="grid gap-x-8 gap-y-2 py-4 text-[14px] md:grid-cols-[240px_minmax(0,1fr)]">
                 <div><p className="font-medium text-ink">{a.name}</p>{a.significant_effect && <p className="mt-1 text-xs font-medium text-warn-ink">Significant effect</p>}</div>

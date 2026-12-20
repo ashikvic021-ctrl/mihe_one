@@ -76,7 +76,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
               { key: "action", label: "", sortable: false, hideable: false, className: "w-px" },
             ]} />
         </div>
-        <aside id="new-task" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-new-task">
+        <aside id="new-task" className="scroll-mt-20 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5" aria-labelledby="h-new-task">
           <h2 id="h-new-task" className="mb-4 text-[16px] font-semibold text-ink">New task</h2>
           <ActionForm action={createTaskAction} resetOnSuccess className="space-y-3.5">
             <Field label="Title" htmlFor="title" required error="Give the task a title."><input id="title" name="title" required maxLength={200} className={inputClass} /></Field>

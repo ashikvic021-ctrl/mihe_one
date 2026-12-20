@@ -16,13 +16,14 @@ export function cx(...c: (string | false | null | undefined)[]) {
 // ───────────────────────── Page structure ─────────────────────────
 
 /** Compact page header: title, one optional line of context, actions on the right. */
-export function PageHeader({ title, description, meta, actions }: { title: ReactNode; description?: ReactNode; meta?: ReactNode; eyebrow?: string; actions?: ReactNode }) {
+export function PageHeader({ title, description, meta, actions, eyebrow }: { title: ReactNode; description?: ReactNode; meta?: ReactNode; eyebrow?: string; actions?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-line pb-7">
       <div className="min-w-0">
-        <h1 className="text-[30px] font-bold leading-tight tracking-[-0.025em] text-ink md:text-[32px]">{title}</h1>
+        {eyebrow && <p className="eyebrow mb-3 text-ink-4">{eyebrow}</p>}
+        <h1 className="display text-[34px] text-ink md:text-[40px]">{title}</h1>
         {(description || meta) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14.5px] text-ink-3">
             {meta}
             {description && <p className="max-w-3xl">{description}</p>}
           </div>
@@ -35,11 +36,11 @@ export function PageHeader({ title, description, meta, actions }: { title: React
 
 /** A titled region separated by whitespace and a hairline, not a box. */
 /** Card surface used across the app (look A). */
-export const panelClass = "rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)]";
+export const panelClass = "rounded-2xl border border-line bg-surface shadow-quiet";
 
 export function Section({ title, description, action, children, className, id, panel }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string; panel?: boolean }) {
   return (
-    <div className={cx("min-w-0", panel && "rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]", className)} id={id}>
+    <div className={cx("min-w-0", panel && "rounded-2xl border border-line bg-surface p-6 shadow-quiet", className)} id={id}>
       {title && (
         <div className="mb-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
@@ -58,7 +59,7 @@ export function Section({ title, description, action, children, className, id, p
 export function Card({ className, children, as = "div", ...rest }: ComponentProps<"div"> & { as?: "div" | "section" | "article" }) {
   const Tag = as;
   return (
-    <Tag className={cx("rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)]", className)} {...rest}>
+    <Tag className={cx("rounded-2xl border border-line bg-surface shadow-quiet", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -311,8 +312,8 @@ export function Tooltip({ content, children, side = "top", className }: { conten
 export function Metric({ label, value, sub, tone, href, definition, source, size = "md" }: { label: string; value: string; sub?: ReactNode; tone?: "good" | "warn" | "bad"; href?: string; definition?: string; source?: string; size?: "lg" | "md" }) {
   const body = (
     <>
-      <span className="flex items-center gap-1.5 text-[13.5px] text-ink-3">{label}</span>
-      <span className={cx("mt-1 block font-semibold tracking-[-0.025em] text-ink tabular", size === "lg" ? "text-[26px] leading-8 sm:text-[36px] sm:leading-10" : "text-[21px] leading-7 sm:text-[24px] sm:leading-8")}><CountUp value={value} /></span>
+      <span className="eyebrow flex items-center gap-1.5 text-ink-4">{label}</span>
+      <span className={cx("block text-ink tabular", size === "lg" ? "mt-3 text-[30px] font-light leading-9 tracking-[-0.04em] sm:text-[38px] sm:leading-[44px]" : "mt-2 text-[24px] font-normal leading-8 tracking-[-0.03em] sm:text-[27px]")}><CountUp value={value} /></span>
       {sub && <span className={cx("mt-0.5 block text-xs", tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn-ink" : "text-ink-3")}>{sub}</span>}
     </>
   );
@@ -345,7 +346,7 @@ export function DescriptionList({ items, className, cols = 1 }: { items: [string
 /** Consistent identity header for any record: students, cases, workflows, assets. */
 export function RecordHeader({ title, identifier, status, meta, actions, avatar, kicker }: { title: string; identifier?: string; status?: ReactNode; meta?: { label: string; value: ReactNode }[]; actions?: ReactNode; avatar?: string; kicker?: ReactNode }) {
   return (
-    <header className="mb-4 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
+    <header className="mb-4 rounded-2xl border border-line bg-surface shadow-quiet p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           {avatar && <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-[16px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}

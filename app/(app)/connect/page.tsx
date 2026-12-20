@@ -66,7 +66,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             ]} />
         </div>
         {has(user, "connect.manage") && (
-          <aside id="log-case" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-log">
+          <aside id="log-case" className="scroll-mt-20 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5" aria-labelledby="h-log">
             <h2 id="h-log" className="text-[16px] font-semibold text-ink">Log a case</h2>
             <p className="mb-4 mt-0.5 text-[14px] text-ink-3">For phone, email or walk-in enquiries.</p>
             <NewCaseForm categories={cats.filter((c) => !c.sensitive || has(user, "connect.sensitive"))} staff />

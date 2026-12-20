@@ -15,7 +15,7 @@ export default async function FinancePage() {
   return (
     <>
       <PageHeader title="Student finance" meta={<span>Trimester 3, 2026 fee accounts</span>} />
-      <section aria-label="Summary" className="mb-6 grid grid-cols-2 gap-6 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5 sm:grid-cols-4">
+      <section aria-label="Summary" className="mb-6 grid grid-cols-2 gap-6 rounded-2xl border border-line bg-surface shadow-quiet p-5 sm:grid-cols-4">
         <Metric size="lg" label="Billed" value={aud(billed)} />
         <Metric size="lg" label="Collected" value={aud(paid)} sub={`${((paid / Math.max(billed, 1)) * 100).toFixed(1)}% of billed`} />
         <Metric size="lg" label="Outstanding" value={aud(billed - paid)} />

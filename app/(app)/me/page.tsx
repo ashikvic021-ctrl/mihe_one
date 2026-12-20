@@ -33,7 +33,7 @@ export default async function MyMihe() {
         <LinkButton href="#ask" variant="primary">Ask for help</LinkButton>
       </header>
 
-      <section aria-label="Summary" className="mb-8 grid gap-px overflow-hidden rounded-[10px] border border-line bg-line shadow-[0_1px_2px_rgb(16_39_64/0.04)] sm:grid-cols-3">
+      <section aria-label="Summary" className="mb-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-quiet sm:grid-cols-3">
         <div className="bg-surface p-4">
           <p className="text-[13.5px] text-ink-3">Course progress</p>
           <p className="mt-1 text-[24px] font-semibold tracking-tight text-ink tabular">{s.units_completed}<span className="text-[16px] font-normal text-ink-3"> / {s.total_units} units</span></p>
@@ -56,7 +56,7 @@ export default async function MyMihe() {
           <section id="requests" aria-labelledby="h-requests" className="scroll-mt-20">
             <h2 id="h-requests" className="mb-3 text-[18px] font-semibold text-ink">My requests</h2>
             {data.cases.length === 0 ? <p className="text-[14px] text-ink-3">You have no requests yet.</p> : (
-              <ul className="divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
+              <ul className="divide-y divide-line rounded-2xl border border-line bg-surface shadow-quiet px-5">
                 {data.cases.map((c) => (
                   <li key={c.id}>
                     <Link href={`/connect/${c.id}`} className="flex items-center gap-3 py-3 hover:bg-surface-2/50">
@@ -71,7 +71,7 @@ export default async function MyMihe() {
 
           <section id="fees" aria-labelledby="h-fees" className="scroll-mt-20">
             <h2 id="h-fees" className="mb-3 text-[18px] font-semibold text-ink">My fees</h2>
-            <ul className="divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
+            <ul className="divide-y divide-line rounded-2xl border border-line bg-surface shadow-quiet px-5">
               {data.invoices?.map((i) => {
                 const paid = Number(i.paid_cents) >= Number(i.amount_cents);
                 return (
@@ -85,19 +85,19 @@ export default async function MyMihe() {
             <p className="mt-2 text-xs text-ink-3">Questions about fees? Ask below and choose Fees and payments.</p>
           </section>
 
-          <section aria-labelledby="h-journey" className="rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
+          <section aria-labelledby="h-journey" className="rounded-2xl border border-line bg-surface shadow-quiet p-5">
             <h2 id="h-journey" className="mb-3 text-[18px] font-semibold text-ink">My journey</h2>
             <Timeline items={data.timeline.slice(0, 8).map((t) => ({ id: t.id, title: t.title, meta: day(t.occurred_at) }))} />
           </section>
         </div>
 
         <aside className="space-y-4">
-          <section id="ask" aria-labelledby="h-ask" className="scroll-mt-20 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
+          <section id="ask" aria-labelledby="h-ask" className="scroll-mt-20 rounded-2xl border border-line bg-surface shadow-quiet p-5">
             <h2 id="h-ask" className="text-[18px] font-semibold text-ink">Ask MIHE</h2>
             <p className="mb-4 mt-0.5 text-[14px] text-ink-3">One place for every request.</p>
             <NewCaseForm categories={cats} staff={false} />
           </section>
-          <section id="report-fault" aria-labelledby="h-fault" className="scroll-mt-20 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
+          <section id="report-fault" aria-labelledby="h-fault" className="scroll-mt-20 rounded-2xl border border-line bg-surface shadow-quiet p-5">
             <h2 id="h-fault" className="text-[16px] font-semibold text-ink">Report a campus problem</h2>
             <p className="mb-3 mt-0.5 text-[14px] text-ink-3">Same as scanning the QR code in the room.</p>
             <ActionForm action={reportFaultAction} resetOnSuccess className="space-y-3">

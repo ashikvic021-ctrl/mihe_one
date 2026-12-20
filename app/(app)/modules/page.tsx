@@ -19,7 +19,7 @@ export default async function ModulesPage() {
           const mods = MODULES.filter((m) => m.domain === d.key);
           if (!mods.length) return null;
           return (
-            <section key={d.key} aria-labelledby={`d-${d.key}`} className="grid gap-x-10 gap-y-3 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <section key={d.key} aria-labelledby={`d-${d.key}`} className="grid gap-x-10 gap-y-3 rounded-2xl border border-line bg-surface shadow-quiet p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
               <div><h2 id={`d-${d.key}`} className="text-[16px] font-semibold text-ink">{d.name}</h2><p className="text-[14px] text-ink-3">{d.tagline}</p></div>
               <ul className="divide-y divide-line">
                 {mods.map((m) => (

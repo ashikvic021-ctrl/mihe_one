@@ -36,7 +36,7 @@ export function Student360({ data, side, tab }: { data: Data; side?: React.React
         ]} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5 pb-6 pt-2">
+        <div className="min-w-0 rounded-2xl border border-line bg-surface shadow-quiet px-5 pb-6 pt-2">
           <Tabs current={tab} className="-mx-5 mb-6 px-5" items={[
             { key: "overview", label: "Overview", href: base },
             { key: "academic", label: "Academic", href: `${base}?tab=academic` },
@@ -130,7 +130,7 @@ export function Student360({ data, side, tab }: { data: Data; side?: React.React
           {tab === "activity" && <Timeline items={data.timeline.map((t) => ({ id: t.id, title: t.title, meta: `${t.source} · ${day(t.occurred_at)}` }))} empty="No activity recorded." />}
         </div>
 
-        <aside className="space-y-6 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-label="Record context">
+        <aside className="space-y-6 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5" aria-label="Record context">
           {alerts.length > 0 && (
             <div className="space-y-2">
               {alerts.map((a) => (

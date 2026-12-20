@@ -15,7 +15,7 @@ export default async function NotificationsPage() {
       <PageHeader title="Notifications" meta={<span>{unread ? `${unread} unread` : "All caught up"} · email and SMS are simulated in this stage</span>}
         actions={unread > 0 && <form action={markAllReadAction}><button className={buttonClass("secondary")}>Mark all as read</button></form>} />
       {list.length === 0 ? <Empty title="No notifications" /> : (
-        <ul className="divide-y divide-line rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] px-5">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface shadow-quiet px-5">
           {list.map((n) => (
             <li key={n.id} className={cx("flex items-start gap-3 py-3.5", !n.read_at && "")}>
               <span className={cx("mt-[7px] size-1.5 shrink-0 rounded-full", n.read_at ? "bg-transparent" : "bg-teal")} aria-hidden />

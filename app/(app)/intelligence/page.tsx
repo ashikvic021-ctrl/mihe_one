@@ -14,7 +14,7 @@ export default async function IntelligencePage() {
       <PageHeader title="MIHE Intelligence" meta={<span>Also available on every page from the header, or with Ctrl + .</span>} />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <Assistant examples={examples(user)} />
-        <aside className="space-y-5 text-[14px] text-ink-2 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5">
+        <aside className="space-y-5 text-[14px] text-ink-2 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5">
           <div>
             <Eyebrow className="mb-2">Authority</Eyebrow>
             <p><span className="font-medium text-ink">Level L1: read and explain.</span> Answers come from permission-checked queries over governed records. It cannot change anything.</p>

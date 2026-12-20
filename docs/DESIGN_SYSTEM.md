@@ -8,7 +8,7 @@ Code: tokens in `app/globals.css`; primitives in `components/ui.tsx`; interactiv
 
 ### Colour
 
-Look: **Royal blue** (chosen by riad, 20 Dec 2026): navy sidebar, bright blue actions and charts, Figtree type, text one step larger than before. The token names `teal*` are kept in code for stability; they now hold the blue accent.
+Look: **Royal blue** (chosen by riad, 20 Dec 2026): navy sidebar, bright blue actions and charts, Figtree type, text one step larger than before. Design pass with Base44 (20 Dec): rounded-2xl cards with `shadow-quiet`, uppercase `eyebrow` labels, light display numbers and titles (`display`), engraved grid texture and soft blue glow on navy surfaces (`engrave`, `drift`), sidebar user card. The token names `teal*` are kept in code for stability; they now hold the blue accent.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|

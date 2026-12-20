@@ -29,7 +29,7 @@ export function CaseDetail({ data, canManage, student }: { data: NonNullable<Awa
         ]} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-6">
+        <div className="min-w-0 rounded-2xl border border-line bg-surface shadow-quiet p-6">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{c.description}</p>
 
           <h2 className="mb-1 mt-10 text-[16px] font-semibold text-ink">Conversation</h2>
@@ -60,7 +60,7 @@ export function CaseDetail({ data, canManage, student }: { data: NonNullable<Awa
           )}
         </div>
 
-        <aside className="space-y-6 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-label="Case context">
+        <aside className="space-y-6 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5" aria-label="Case context">
           <div>
             <Eyebrow className="mb-2">Details</Eyebrow>
             <dl className="space-y-2 text-[14px]">

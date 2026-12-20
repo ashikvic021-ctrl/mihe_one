@@ -46,7 +46,7 @@ export default async function CampusPage() {
             },
           }))} />
         {has(user, "campus.report_fault") && (
-          <aside id="report-fault" className="scroll-mt-20 self-start rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)] p-5" aria-labelledby="h-fault">
+          <aside id="report-fault" className="scroll-mt-20 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5" aria-labelledby="h-fault">
             <h2 id="h-fault" className="text-[16px] font-semibold text-ink">Report a fault</h2>
             <p className="mb-4 mt-0.5 text-[14px] text-ink-3">Marks the asset and opens a work order.</p>
             <ActionForm action={reportFaultAction} resetOnSuccess className="space-y-3.5">
