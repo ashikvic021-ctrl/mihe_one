@@ -104,7 +104,7 @@ export function Drawer({ open, onClose, side = "right", title, children, width =
       {modal && <div className="animate-fade absolute inset-0 bg-[var(--overlay)]" onClick={onClose} aria-hidden />}
       <div ref={ref} role="dialog" aria-modal={modal} aria-label={typeof title === "string" ? title : undefined}
         className={cx("pointer-events-auto absolute inset-y-0 flex flex-col bg-surface", width, side === "right" ? "animate-panel right-0 shadow-panel" : "animate-drawer left-0 border-r border-line")}>
-        <div className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-line px-4">
+        <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-line px-4">
           <div className="min-w-0 text-[15px] font-medium text-ink">{title}</div>
           <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-ink-3 hover:bg-surface-2 hover:text-ink" aria-label="Close panel"><X className="size-4" /></button>
         </div>
