@@ -14,7 +14,7 @@ export default function GuidesPage() {
         {GUIDES.map((g) => {
           const expanded = open === g.title;
           return (
-            <li key={g.title} className="rounded-md border border-border bg-card shadow-card">
+            <li key={g.title} className="rounded-2xl border border-border bg-card shadow-card">
               <button type="button" onClick={() => setOpen(expanded ? null : g.title)} aria-expanded={expanded} className="flex w-full items-start gap-3 p-4 text-left">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand"><BookOpen aria-hidden="true" className="h-4 w-4" /></span>
                 <span className="min-w-0 flex-1">

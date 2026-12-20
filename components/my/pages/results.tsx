@@ -23,7 +23,7 @@ function WhatIf({ unit, items }: { unit: Unit; items: Assessment[] }) {
     return { earned, markedWeight, remaining, band, needed, percent };
   }, [items, target]);
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-card">
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
       <h2 className="mb-1 flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><Calculator aria-hidden="true" className="h-4 w-4 text-brand" /> What-if calculator</h2>
       <p className="mb-4 text-[13px] text-muted-foreground">{unit.code} · {unit.title}</p>
       <label className="mb-3 block text-[13px] font-medium text-foreground">
@@ -37,7 +37,7 @@ function WhatIf({ unit, items }: { unit: Unit; items: Assessment[] }) {
         <div className="flex justify-between border-b border-border pb-2"><dt className="text-muted-foreground">Weighting already marked</dt><dd className="tnum font-medium text-foreground">{calc.markedWeight}%</dd></div>
         <div className="flex justify-between"><dt className="text-muted-foreground">Weighting still to come</dt><dd className="tnum font-medium text-foreground">{calc.remaining}%</dd></div>
       </dl>
-      <div className="rounded-md bg-brand-tint p-4" aria-live="polite">
+      <div className="rounded-xl bg-brand-tint p-4" aria-live="polite">
         {calc.percent === null ? (
           <p className="text-[13.5px] text-brand">There is no assessment weight left in this unit.</p>
         ) : calc.percent > 100 ? (
@@ -75,7 +75,7 @@ export default function ResultsPage() {
         actions={<StatusChip tone="good" icon={Award}>Course GPA {student.gpa.toFixed(1)} / 7</StatusChip>} />
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
         <div className="space-y-4">
-          <section className="rounded-md border border-border bg-card p-5 shadow-card">
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
             <h2 className="mb-3 font-heading text-[15px] font-semibold text-foreground">This period — in progress</h2>
             <ul className="divide-y divide-border">
               {enrolled.map((u) => {
@@ -96,7 +96,7 @@ export default function ResultsPage() {
             </ul>
           </section>
           {periods.map(([label, units]) => (
-            <section key={label} className="rounded-md border border-border bg-card p-5 shadow-card">
+            <section key={label} className="rounded-2xl border border-border bg-card p-5 shadow-card">
               <h2 className="mb-3 font-heading text-[15px] font-semibold text-foreground">{label}</h2>
               <ul className="divide-y divide-border">
                 {units.map((u) => (
@@ -116,7 +116,7 @@ export default function ResultsPage() {
         <div className="space-y-4">
           {selected && (
             <>
-              <label className="block rounded-md border border-border bg-card p-4 text-[13px] font-medium text-foreground shadow-card">
+              <label className="block rounded-2xl border border-border bg-card p-4 text-[13px] font-medium text-foreground shadow-card">
                 Unit
                 <select value={selected.code} onChange={(e) => setSelectedCode(e.target.value)} className="mt-2 h-9 w-full rounded-md border border-border bg-card px-2 text-[13px]">
                   {enrolled.map((u) => <option key={u.code} value={u.code}>{u.code} · {u.title}</option>)}
@@ -125,7 +125,7 @@ export default function ResultsPage() {
               <WhatIf unit={selected} items={selectedItems} />
             </>
           )}
-          <section className="rounded-md border border-border bg-card p-5 shadow-card">
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
             <h2 className="mb-2 font-heading text-[15px] font-semibold text-foreground">Grade bands</h2>
             <ul className="space-y-1.5 text-[13px]">
               {GRADES.map((g) => (

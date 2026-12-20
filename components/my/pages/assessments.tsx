@@ -14,7 +14,7 @@ const STATUS_LABEL: Record<string, string> = { upcoming: "Upcoming", due: "Due s
 function UnitCard({ unit, items }: { unit: Unit; items: Assessment[] }) {
   const score = assessmentScore(items);
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-card">
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="font-heading text-[15.5px] font-semibold text-foreground">{unit.code} · {unit.title}</h2>

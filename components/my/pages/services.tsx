@@ -45,7 +45,7 @@ export default function ServicesPage() {
             {items.map((s) => {
               const Icon = s.icon;
               return (
-                <li key={s.name} className="flex flex-col rounded-md border border-border bg-card p-4 shadow-card">
+                <li key={s.name} className="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-card">
                   <div className="mb-2 flex items-start justify-between gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-tint text-brand"><Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} /></span>
                     <button type="button" onClick={() => togglePin(s.name)} aria-label={pinned.has(s.name) ? `Unpin ${s.name}` : `Pin ${s.name}`} aria-pressed={pinned.has(s.name)}

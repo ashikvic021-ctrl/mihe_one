@@ -132,7 +132,7 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
       <div className="animate-fade absolute inset-0 bg-[var(--overlay)]" onClick={onClose} aria-hidden />
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={id} className="animate-pop relative w-full max-w-md rounded-lg border border-line bg-surface shadow-pop">
         <div className="px-5 pb-2 pt-4">
-          <h2 id={id} className="text-[14px] font-semibold text-ink">{title}</h2>
+          <h2 id={id} className="text-[16px] font-semibold text-ink">{title}</h2>
           {description && <p className="mt-1 text-[14px] text-ink-3">{description}</p>}
         </div>
         {children && <div className="px-5 py-2">{children}</div>}

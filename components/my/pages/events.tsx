@@ -20,7 +20,7 @@ export default function EventsPage() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter events">
         {categories.map((c) => (
           <button key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c}
-            className={cn("rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", category === c ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
+            className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", category === c ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
             {c === "all" ? "All events" : c}
           </button>
         ))}
@@ -34,9 +34,9 @@ export default function EventsPage() {
             const full = e.going >= e.capacity && !e.rsvp;
             const percent = Math.min(100, Math.round((e.going / e.capacity) * 100));
             return (
-              <li key={e.id} className="flex flex-col rounded-md border border-border bg-card p-5 shadow-card">
+              <li key={e.id} className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-card">
                 <div className="flex gap-4">
-                  <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-md bg-brand-tint text-brand">
+                  <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-brand-tint text-brand">
                     <span className="tnum text-[18px] font-bold leading-none">{date ? melbourneParts(date).day : "—"}</span>
                     <span className="text-[10.5px] font-semibold uppercase">{fmtMonth(date)}</span>
                   </div>

@@ -17,7 +17,7 @@ const TONE: Record<string, Tone> = { institution: "brand", unit: "info", communi
 function AnnouncementRow({ item, onRead }: { item: Announcement; onRead: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   return (
-    <li className={cn("rounded-md border bg-card p-4 shadow-card transition-colors", item.read ? "border-border" : "border-brand/30 bg-brand-tint/40")}>
+    <li className={cn("rounded-2xl border bg-card p-4 shadow-card transition-colors", item.read ? "border-border" : "border-brand/30 bg-brand-tint/40")}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ export default function AnnouncementsPage() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter announcements">
         {FILTERS.map((f) => (
           <button key={f.key} type="button" onClick={() => setFilter(f.key)} aria-pressed={filter === f.key}
-            className={cn("rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", filter === f.key ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
+            className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", filter === f.key ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
             {f.label}
           </button>
         ))}

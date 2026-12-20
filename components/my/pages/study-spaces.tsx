@@ -22,7 +22,7 @@ export default function StudySpacesPage() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter study spaces">
         {FILTERS.map((f) => (
           <button key={f.key} type="button" onClick={() => toggle(f.key)} aria-pressed={filters.includes(f.key)}
-            className={cn("rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", filters.includes(f.key) ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>{f.label}</button>
+            className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", filters.includes(f.key) ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>{f.label}</button>
         ))}
       </div>
       {spaces.length === 0 ? (
@@ -33,7 +33,7 @@ export default function StudySpacesPage() {
             const free = Math.max(0, s.seats - s.occupied);
             const percent = Math.round((s.occupied / s.seats) * 100);
             return (
-              <li key={s.id} className="rounded-md border border-border bg-card p-4 shadow-card">
+              <li key={s.id} className="rounded-2xl border border-border bg-card p-4 shadow-card">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h2 className="font-heading text-[14.5px] font-semibold text-foreground">{s.name}</h2>

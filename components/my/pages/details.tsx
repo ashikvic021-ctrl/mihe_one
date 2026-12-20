@@ -22,7 +22,7 @@ function Row({ label, value, editable, onSave, readOnlyNote }: { label: string; 
   return (
     <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border py-2.5 last:border-0">
       <div className="min-w-0">
-        <p className="text-[12px] font-semibold text-muted-foreground">{label}</p>
+        <p className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
         {editing ? <Input value={draft} onChange={(e) => setDraft(e.target.value)} className="mt-1 h-8 w-[240px]" aria-label={label} /> : <p className="text-[13.5px] text-foreground">{value || "—"}</p>}
         {readOnlyNote && <p className="text-[11.5px] text-muted-foreground">{readOnlyNote}</p>}
       </div>
@@ -67,7 +67,7 @@ export default function DetailsPage() {
             ))}
           </ul>
         </nav>
-        <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
           {section === "summary" && (
             <>
               <h2 className="mb-3 font-heading text-[16px] font-semibold text-foreground">Summary</h2>
@@ -89,7 +89,7 @@ export default function DetailsPage() {
               <Row label="Emergency contact" value={student.emergency_name} editable onSave={(v) => save({ emergency_name: v })} readOnlyNote={student.emergency_relation} />
               <Row label="Emergency phone" value={student.emergency_phone} editable onSave={(v) => save({ emergency_phone: v })} />
               {data.tasks.some((t) => t.action_kind === "confirm_details" && t.status !== "completed") && (
-                <div className="mt-3 rounded-md bg-warn-soft p-3 text-[13px] text-foreground">
+                <div className="mt-3 rounded-xl bg-warn-soft p-3 text-[13px] text-foreground">
                   <p>Registry needs you to check these details before census.</p>
                   <Button size="sm" className="mt-2" onClick={actions.confirmDetails}><Check aria-hidden="true" /> Confirm these details are correct</Button>
                 </div>
@@ -105,7 +105,7 @@ export default function DetailsPage() {
                   { title: "Victorian Certificate of Education", org: "Synthetic Secondary College", year: "2021" },
                   { title: "Diploma of Information Technology", org: "Synthetic Institute", year: "2022", note: "Credit granted for 4 units" },
                 ].map((item) => (
-                  <li key={item.title} className="rounded-md border border-border p-3">
+                  <li key={item.title} className="rounded-xl border border-border p-3">
                     <p className="text-[13.5px] font-medium text-foreground">{item.title}</p>
                     <p className="text-[12.5px] text-muted-foreground">{item.org} · completed {item.year}</p>
                     {item.note && <StatusChip tone="info" className="mt-1.5">{item.note}</StatusChip>}
@@ -140,7 +140,7 @@ export default function DetailsPage() {
               ) : (
                 <ul className="space-y-3">
                   {activeHolds.map((h) => (
-                    <li key={h.id} className="rounded-md border border-danger/30 bg-danger-soft p-3">
+                    <li key={h.id} className="rounded-xl border border-danger/30 bg-danger-soft p-3">
                       <p className="flex items-center gap-2 font-semibold text-danger"><ShieldAlert aria-hidden="true" className="h-4 w-4" /> {h.title}</p>
                       <p className="mt-1 text-[13px] text-danger">Blocks: {h.blocks}</p>
                       <p className="mt-1 text-[12.5px] text-danger/90">{h.detail}</p>
@@ -170,7 +170,7 @@ export default function DetailsPage() {
           {section === "policies" && (
             <>
               <h2 className="mb-3 font-heading text-[16px] font-semibold text-foreground">Policies and agreements</h2>
-              <div className={cn("rounded-md border p-3", student.agreement_accepted ? "border-good/30 bg-good-soft" : "border-warn/30 bg-warn-soft")}>
+              <div className={cn("rounded-xl border p-3", student.agreement_accepted ? "border-good/30 bg-good-soft" : "border-warn/30 bg-warn-soft")}>
                 <p className={cn("text-[13.5px] font-semibold", student.agreement_accepted ? "text-good" : "text-warn")}>Student Agreement · version 4</p>
                 <p className={cn("mt-1 text-[12.5px]", student.agreement_accepted ? "text-good" : "text-warn")}>
                   {student.agreement_accepted ? "You have accepted the current version." : "The agreement has been updated. Accept the new version before you can enrol for the next study period."}

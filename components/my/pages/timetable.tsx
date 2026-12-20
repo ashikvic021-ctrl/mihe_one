@@ -37,18 +37,18 @@ export default function TimetablePage() {
       <PageHeader eyebrow="My study" title="Timetable" description="Your weekly classes for this study period, in Melbourne time. Times run from 8am to 6pm."
         actions={<StatusChip tone="info">{classes.length} classes a week</StatusChip>} />
       {clashes.length > 0 && (
-        <div className="rounded-md border border-danger/30 bg-danger-soft p-4">
+        <div className="rounded-xl border border-danger/30 bg-danger-soft p-4">
           <p className="flex items-center gap-2 font-semibold text-danger"><TriangleAlert aria-hidden="true" className="h-4 w-4" /> {clashes.length} timetable clash{clashes.length === 1 ? "" : "es"}</p>
           <ul className="mt-1 space-y-0.5 text-[13px] text-danger">
             {clashes.map(([a, b]) => <li key={`${a.id}-${b.id}`}>{a.unit_code} {a.type} overlaps {b.unit_code} {b.type} on {a.day}</li>)}
           </ul>
         </div>
       )}
-      <section className="overflow-x-auto rounded-md border border-border bg-card p-3 shadow-card">
+      <section className="overflow-x-auto rounded-2xl border border-border bg-card p-3 shadow-card">
         <div className="min-w-[720px]">
           <div className="grid grid-cols-[64px_repeat(5,1fr)]">
             <div />
-            {DAYS.map((d) => <div key={d} className="pb-2 text-center text-[12px] font-semibold text-muted-foreground">{d}</div>)}
+            {DAYS.map((d) => <div key={d} className="pb-2 text-center text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{d}</div>)}
           </div>
           <div className="grid grid-cols-[64px_repeat(5,1fr)]">
             <div>
@@ -79,7 +79,7 @@ export default function TimetablePage() {
           </div>
         </div>
       </section>
-      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
         <h2 className="mb-3 flex items-center gap-2 font-heading text-[15px] font-semibold text-foreground"><CalendarRange aria-hidden="true" className="h-4 w-4 text-brand" /> Class registration</h2>
         <ul className="divide-y divide-border">
           {classes.map((c) => {

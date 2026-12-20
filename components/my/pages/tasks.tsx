@@ -15,7 +15,7 @@ function PathwayStepper({ tasks }: { tasks: Task[] }) {
   if (!steps.length) return null;
   const done = steps.filter((t) => t.status === "completed").length;
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-card">
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-heading text-[15px] font-semibold text-foreground">{steps[0].pathway}</h2>
         <span className="tnum text-[12.5px] font-semibold text-muted-foreground">{done} of {steps.length} complete</span>
@@ -44,7 +44,7 @@ function PathwayStepper({ tasks }: { tasks: Task[] }) {
 function TaskRow({ task, onToggle }: { task: Task; onToggle: (id: string) => void }) {
   const overdue = isOverdue(task);
   return (
-    <li className="rounded-md border border-border bg-card p-4 shadow-card">
+    <li className="rounded-xl border border-border bg-card p-4 shadow-card">
       <div className="flex items-start gap-3">
         <button type="button" onClick={() => onToggle(task.id)} aria-label={task.status === "completed" ? `Reopen ${task.title}` : `Complete ${task.title}`}
           className="mt-0.5 shrink-0 rounded-full text-muted-foreground transition-colors hover:text-brand">
@@ -92,7 +92,7 @@ export default function TasksPage() {
     <div className="space-y-5">
       <PageHeader eyebrow="Home" title="Tasks" description="What MIHE needs from you, plus your own study list — blockers first." />
       {mandatoryOpen.length > 0 && (
-        <div className="rounded-md border border-danger/30 bg-danger-soft p-4">
+        <div className="rounded-xl border border-danger/30 bg-danger-soft p-4">
           <p className="flex items-center gap-2 font-semibold text-danger">
             <TriangleAlert aria-hidden="true" className="h-4 w-4" />
             {mandatoryOpen.length} mandatory {mandatoryOpen.length === 1 ? "task" : "tasks"} must be done first
@@ -109,7 +109,7 @@ export default function TasksPage() {
         <div className="inline-flex rounded-full border border-border bg-card p-1" role="tablist" aria-label="Task status">
           {[{ key: "current", label: "Current" }, { key: "completed", label: "Completed" }].map((t) => (
             <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-              className={cn("rounded-[4px] px-3.5 py-1.5 text-[13px] font-medium transition-colors", tab === t.key ? "bg-brand text-white" : "text-muted-foreground hover:text-foreground")}>
+              className={cn("rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors", tab === t.key ? "bg-brand text-white" : "text-muted-foreground hover:text-foreground")}>
               {t.label}
             </button>
           ))}

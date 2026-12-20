@@ -55,11 +55,11 @@ export function Student360({ data, side, tab }: { data: Data; side?: React.React
                 <Metric label="Open follow-ups" value={String(openTasks.length)} sub="Assigned tasks" />
               </div>
               <div>
-                <h2 className="mb-3 text-[14px] font-semibold text-ink">Open service requests</h2>
+                <h2 className="mb-3 text-[16px] font-semibold text-ink">Open service requests</h2>
                 <CaseList cases={openCases} empty="No open requests." />
               </div>
               <div>
-                <div className="mb-3 flex items-baseline justify-between"><h2 className="text-[14px] font-semibold text-ink">Recent activity</h2><Link href={`${base}?tab=activity`} className="text-[14px] font-medium text-teal-strong hover:underline">View all</Link></div>
+                <div className="mb-3 flex items-baseline justify-between"><h2 className="text-[16px] font-semibold text-ink">Recent activity</h2><Link href={`${base}?tab=activity`} className="text-[14px] font-medium text-teal-strong hover:underline">View all</Link></div>
                 <Timeline items={data.timeline.slice(0, 5).map((t) => ({ id: t.id, title: t.title, meta: `${t.source} · ${day(t.occurred_at)}` }))} />
               </div>
             </div>
@@ -68,7 +68,7 @@ export function Student360({ data, side, tab }: { data: Data; side?: React.React
           {tab === "academic" && (
             <div className="space-y-8">
               <div className="max-w-xl">
-                <div className="flex items-baseline justify-between"><h2 className="text-[14px] font-semibold text-ink">Course progress</h2><span className="text-[14px] text-ink-2 tabular">{s.units_completed} / {s.total_units} units</span></div>
+                <div className="flex items-baseline justify-between"><h2 className="text-[16px] font-semibold text-ink">Course progress</h2><span className="text-[14px] text-ink-2 tabular">{s.units_completed} / {s.total_units} units</span></div>
                 <div className="mt-3"><Meter value={s.units_completed} max={s.total_units} label="Course progress" tone={s.academic_standing === "at_risk" ? "bad" : undefined} /></div>
               </div>
               <dl className="grid max-w-2xl gap-x-8 gap-y-4 border-t border-line pt-6 text-[14px] sm:grid-cols-3">
@@ -109,9 +109,9 @@ export function Student360({ data, side, tab }: { data: Data; side?: React.React
 
           {tab === "support" && (
             <div className="space-y-8">
-              <div><h2 className="mb-3 text-[14px] font-semibold text-ink">Service requests</h2><CaseList cases={data.cases} empty="No requests." /></div>
+              <div><h2 className="mb-3 text-[16px] font-semibold text-ink">Service requests</h2><CaseList cases={data.cases} empty="No requests." /></div>
               <div>
-                <h2 className="text-[14px] font-semibold text-ink">Support interventions</h2>
+                <h2 className="text-[16px] font-semibold text-ink">Support interventions</h2>
                 <p className="mb-3 text-xs text-ink-3">Confidential entries are visible only to Student Success.</p>
                 {data.interventions.length === 0 ? <p className="py-2 text-[14px] text-ink-3">None recorded.</p> : (
                   <ul className="divide-y divide-line border-y border-line">

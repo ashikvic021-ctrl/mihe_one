@@ -40,7 +40,7 @@ function collect(data: PortalData, date: Date): Item[] {
 function DaySection({ label, date, items }: { label: string; date: Date; items: Item[] }) {
   const exportable = items.filter((i) => i.start).map((i) => ({ start: i.start as Date, end: i.end ?? undefined, title: i.title, location: i.place, description: i.meta }));
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-card">
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-heading text-[16px] font-semibold text-foreground">{label}</h2>

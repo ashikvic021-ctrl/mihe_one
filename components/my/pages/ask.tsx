@@ -26,7 +26,7 @@ export default function AskPage() {
   return (
     <div className="space-y-5">
       <PageHeader eyebrow="Support" title="Ask MIHE" description="Answers about your own timetable, fees, results and dates — with the source shown." />
-      <div className="rounded-md border border-border bg-card shadow-card">
+      <div className="rounded-2xl border border-border bg-card shadow-card">
         <div ref={scroller} className="scrollbar-slim max-h-[52vh] space-y-3 overflow-y-auto p-4" aria-live="polite">
           {messages.length === 0 && (
             <div className="py-6 text-center">
@@ -35,14 +35,14 @@ export default function AskPage() {
               <p className="mx-auto mt-1 max-w-[40ch] text-[13px] text-muted-foreground">MIHE&apos;s assistant explains your own data. It never enrols, withdraws or changes fees for you.</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {suggestedQuestions(data).map((q) => (
-                  <button key={q} type="button" onClick={() => send(q)} className="rounded-[4px] border border-border px-3 py-1.5 text-[12.5px] text-muted-foreground transition-colors hover:border-brand hover:text-brand">{q}</button>
+                  <button key={q} type="button" onClick={() => send(q)} className="rounded-full border border-border px-3 py-1.5 text-[12.5px] text-muted-foreground transition-colors hover:border-brand hover:text-brand">{q}</button>
                 ))}
               </div>
             </div>
           )}
           {messages.map((m, index) => (
             <div key={index} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
-              <div className={cn("max-w-[85%] rounded-md px-3.5 py-2.5 text-[13.5px] leading-relaxed", m.role === "user" ? "bg-brand text-white" : "bg-muted text-foreground")}>
+              <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed", m.role === "user" ? "bg-brand text-white" : "bg-muted text-foreground")}>
                 <p>{m.text}</p>
                 {m.role === "assistant" && m.sources.length > 0 && (
                   <p className="mt-1.5 flex items-center gap-1 text-[11.5px] opacity-80"><ShieldCheck aria-hidden="true" className="h-3 w-3" /> Source: {m.sources.join(", ")}</p>

@@ -9,7 +9,7 @@ async function signIn(page: Page, user: string) {
 
 test("student asks for help and staff can work the case", async ({ page }) => {
   await signIn(page, "u-stu");
-  await expect(page.getByRole("heading", { name: "Alex Smith", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /(Good morning|Good afternoon|Good evening), Alex/ })).toBeVisible();
   await page.goto("/me/help");
   await page.getByLabel("What do you need help with?").selectOption("it");
   await page.getByLabel("Subject").fill("E2E: cannot reach Moodle");
