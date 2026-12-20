@@ -29,8 +29,8 @@ const isActive = (pathname: string, item: { to?: string; exact?: boolean }) =>
 
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
-    <Link href="/me" className={cn("flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-4", collapsed && "justify-center px-0")}>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand font-heading text-[15px] font-extrabold text-white shadow-[0_4px_14px_rgba(31,95,214,0.45)]" aria-hidden="true">M</span>
+    <Link href="/me" className={cn("flex h-12 shrink-0 items-center gap-3 border-b border-white/10 px-4", collapsed && "justify-center px-0")}>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand font-heading text-[15px] font-extrabold text-white" aria-hidden="true">M</span>
       {collapsed ? <span className="sr-only">My MIHE home</span> : (
         <span className="min-w-0">
           <span className="block font-heading text-[15px] font-bold leading-tight tracking-tight text-white">My MIHE</span>
@@ -45,15 +45,15 @@ function Item({ item, active, collapsed, badge, onNavigate }: { item: NavItem; a
   const { ask } = useUi();
   const Icon = item.icon;
   const base = cn(
-    "group relative flex items-center gap-3 rounded-full px-3 py-2.5 text-[13.5px] font-medium transition-colors",
+    "group relative flex h-[30px] items-center gap-2.5 rounded-[5px] px-2 text-[13.5px] transition-colors",
     collapsed && "justify-center px-0",
-    active ? "bg-brand text-white shadow-[0_6px_18px_-8px_rgba(31,95,214,0.9)]" : "text-white/75 hover:bg-white/10 hover:text-white",
+    active ? "bg-white/[0.08] text-white" : "text-white/75 hover:bg-white/[0.06] hover:text-white",
   );
   const inner = (
     <>
-      <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" strokeWidth={1.75} />
+      <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
       {collapsed ? <span className="sr-only">{item.label}</span> : <span className="flex-1 truncate">{item.label}</span>}
-      {!collapsed && badge > 0 && <span className={cn("tnum rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none text-white", active ? "bg-white/25" : "bg-white/15")}>{badge}<span className="sr-only"> new</span></span>}
+      {!collapsed && badge > 0 && <span className={cn("tnum rounded-[4px] px-1.5 py-0.5 text-[11px] font-bold leading-none text-white", active ? "bg-white/25" : "bg-white/15")}>{badge}<span className="sr-only"> new</span></span>}
       {collapsed && badge > 0 && <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />}
     </>
   );
@@ -69,14 +69,14 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
   const { ask } = useUi();
   const badges = { announcements: data.announcements.filter((a) => !a.read).length, tasks: data.tasks.filter((t) => t.status !== "completed").length };
   const starred = data.student.starred_links.map((key) => QUICK_LINKS.find((q) => q.key === key)).filter((q) => q !== undefined);
-  const starCls = cn("flex items-center gap-3 rounded-full px-3 py-2 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white", collapsed && "justify-center px-0");
+  const starCls = cn("flex items-center gap-3 rounded-[4px] px-3 py-2 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white", collapsed && "justify-center px-0");
   return (
     <div className="bg-navy-p flex h-full flex-col text-white">
       <Brand collapsed={collapsed} />
       <nav aria-label="My MIHE" className="scrollbar-slim flex-1 overflow-y-auto px-2.5 py-4">
         {starred.length > 0 && (
           <div className="mb-5">
-            {!collapsed && <p className="mb-2 flex items-center gap-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/55"><Star aria-hidden="true" className="h-3 w-3" /> Starred</p>}
+            {!collapsed && <p className="mb-2 flex items-center gap-1.5 px-3 text-[12px] font-medium text-white/55"><Star aria-hidden="true" className="h-3 w-3" /> Starred</p>}
             <ul className="space-y-1">
               {starred.map((link) => {
                 const Icon = link.icon;
@@ -94,7 +94,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
         )}
         {NAV_GROUPS.map((group) => (
           <div key={group.label} className="mb-5">
-            {!collapsed && <p className="mb-2 px-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/55">{group.label}</p>}
+            {!collapsed && <p className="mb-2 px-3 text-[12px] font-medium text-white/55">{group.label}</p>}
             <ul className="space-y-1">
               {group.items.map((item) => (
                 <li key={item.label}><Item item={item} active={isActive(pathname, item)} collapsed={collapsed} badge={item.badge ? badges[item.badge] : 0} onNavigate={onNavigate} /></li>
@@ -107,7 +107,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
         {collapsed ? (
           <button type="button" onClick={() => ask()} className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[12px] font-bold text-white" title="Ask MIHE" aria-label="Ask MIHE">{initials(data.student.full_name)}</button>
         ) : (
-          <button type="button" onClick={() => ask()} className="flex w-full items-center gap-3 rounded-xl bg-white/[0.06] p-2.5 text-left transition-colors hover:bg-white/10">
+          <button type="button" onClick={() => ask()} className="flex w-full items-center gap-3 rounded-md bg-white/[0.06] p-2.5 text-left transition-colors hover:bg-white/10">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[12.5px] font-bold text-white" aria-hidden="true">{initials(data.student.full_name)}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[13px] font-semibold text-white">{data.student.full_name}</span>
@@ -116,7 +116,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
           </button>
         )}
         {onToggle && (
-          <button type="button" onClick={onToggle} className={cn("mt-2 flex items-center gap-2 rounded-full px-3 py-2 text-[12px] font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white", collapsed && "mx-auto justify-center px-0")} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+          <button type="button" onClick={onToggle} className={cn("mt-2 flex items-center gap-2 rounded-[4px] px-3 py-2 text-[12px] font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white", collapsed && "mx-auto justify-center px-0")} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
             {collapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden="true" /> : <PanelLeftClose className="h-4 w-4" aria-hidden="true" />}
             {!collapsed && "Collapse"}
           </button>
@@ -133,7 +133,7 @@ function IconButton({ label, onClick, count = 0, children }: { label: string; on
     <button type="button" onClick={onClick} aria-label={count > 0 ? `${label}, ${count} unread` : label}
       className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
       {children}
-      {count > 0 && <span className="tnum absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-brand px-1 text-[10.5px] font-bold leading-none text-white ring-2 ring-card" aria-hidden="true">{count > 9 ? "9+" : count}</span>}
+      {count > 0 && <span className="tnum absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-[4px] bg-brand px-1 text-[12px] font-medium leading-none text-white ring-2 ring-card" aria-hidden="true">{count > 9 ? "9+" : count}</span>}
     </button>
   );
 }
@@ -152,7 +152,7 @@ function UserMenu() {
       <form ref={form} action={signOut} className="hidden" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button type="button" className="ml-0.5 flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 transition-colors hover:bg-muted" aria-label="Open user menu">
+          <button type="button" className="ml-0.5 flex items-center gap-1.5 rounded-[4px] p-0.5 pr-1.5 transition-colors hover:bg-muted" aria-label="Open user menu">
             <span className="bg-navy-p flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-bold text-white" aria-hidden="true">{initials(s.full_name)}</span>
             <ChevronDown className="hidden h-3.5 w-3.5 text-muted-foreground sm:block" aria-hidden="true" />
           </button>
@@ -202,12 +202,12 @@ function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
   }, [open]);
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-2 px-3 md:px-8">
+      <div className="mx-auto flex h-12 w-full max-w-[1280px] items-center gap-2 px-3 md:px-8">
         <button type="button" onClick={onOpenDrawer} className="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted lg:hidden" aria-label="Open menu">
           <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         </button>
         <button type="button" onClick={() => open("search")} aria-label="Search everything"
-          className="group flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border bg-background px-3.5 text-left text-[13.5px] text-muted-foreground transition-colors hover:border-brand/40 hover:bg-card md:max-w-[420px]">
+          className="group flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-[4px] border border-border bg-background px-3.5 text-left text-[13.5px] text-muted-foreground transition-colors hover:border-brand/40 hover:bg-card md:max-w-[420px]">
           <Search className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
           <span className="truncate">Search units, tasks, fees, people…</span>
           <kbd className="ml-auto hidden shrink-0 rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-muted-foreground sm:block">⌘K</kbd>
@@ -215,7 +215,7 @@ function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
           <IconButton label="Notifications" count={unreadNotifications} onClick={() => open("notifications")}><Bell className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" /></IconButton>
           <IconButton label="Messages" count={unreadMessages} onClick={() => open("messages")}><MessageSquare className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" /></IconButton>
-          <button type="button" onClick={() => open("id")} className="hidden h-9 items-center gap-1.5 rounded-full border border-border px-3 text-[12.5px] font-semibold text-foreground transition-colors hover:border-brand/40 hover:bg-brand-tint hover:text-brand sm:flex">
+          <button type="button" onClick={() => open("id")} className="hidden h-9 items-center gap-1.5 rounded-[4px] border border-border px-3 text-[12.5px] font-semibold text-foreground transition-colors hover:border-brand/40 hover:bg-brand-tint hover:text-brand sm:flex">
             <Contact className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" /> Digital ID
           </button>
           <UserMenu />
@@ -259,7 +259,7 @@ function SiteFooter() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link href="/me/settings" className="hover:text-foreground hover:underline">Privacy</Link>
           <Link href="/me/guides" className="hover:text-foreground hover:underline">Accessibility statement</Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-semibold text-muted-foreground"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />Synthetic demo data</span>
+          <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-muted px-2.5 py-1 font-semibold text-muted-foreground"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />Synthetic demo data</span>
         </div>
       </div>
     </footer>
@@ -345,13 +345,13 @@ function NotificationsPanel({ open, onOpenChange }: { open: boolean; onOpenChang
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-[420px]">
         <SheetHeader className="border-b border-border px-5 py-4">
           <SheetTitle className="flex items-center gap-2 font-heading text-[17px] font-semibold">
-            Notifications {unread > 0 && <span className="tnum rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{unread} new</span>}
+            Notifications {unread > 0 && <span className="tnum rounded-[4px] bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{unread} new</span>}
           </SheetTitle>
           <SheetDescription className="text-[12.5px]">Everything that needs your attention.</SheetDescription>
           <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {NOTE_FILTERS.map((f) => (
               <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f}
-                className={cn("shrink-0 rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground")}>{f}</button>
+                className={cn("shrink-0 rounded-[4px] border px-2.5 py-1 text-[12px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground")}>{f}</button>
             ))}
           </div>
         </SheetHeader>
@@ -431,7 +431,7 @@ function MessagesPanel({ open, onOpenChange }: { open: boolean; onOpenChange: (o
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
                           <span className="truncate text-[13.5px] font-semibold text-foreground">{t.name}</span>
-                          {t.unread > 0 && <span className="tnum rounded-full bg-brand px-1.5 py-0.5 text-[10.5px] font-bold text-white">{t.unread}<span className="sr-only"> unread</span></span>}
+                          {t.unread > 0 && <span className="tnum rounded-[4px] bg-brand px-1.5 py-0.5 text-[12px] font-medium text-white">{t.unread}<span className="sr-only"> unread</span></span>}
                         </span>
                         <span className="mt-0.5 block truncate text-[12.5px] text-muted-foreground">{t.last_message}</span>
                       </span>
@@ -446,7 +446,7 @@ function MessagesPanel({ open, onOpenChange }: { open: boolean; onOpenChange: (o
             <div className="scrollbar-slim flex-1 space-y-3 overflow-y-auto bg-muted/30 px-4 py-4" aria-live="polite">
               {active.messages.map((m, i) => (
                 <div key={i} className={cn("flex", m.from === "me" ? "justify-end" : "justify-start")}>
-                  <div className={cn("max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed shadow-sm", m.from === "me" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-card text-foreground ring-1 ring-border")}>
+                  <div className={cn("max-w-[85%] rounded-md px-3.5 py-2 text-[13px] leading-relaxed shadow-sm", m.from === "me" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-card text-foreground ring-1 ring-border")}>
                     {m.text}
                     <span className={cn("mt-1 block text-[10.5px]", m.from === "me" ? "text-white/80" : "text-muted-foreground")}>{ageLabel(m.at)}</span>
                   </div>
@@ -507,13 +507,13 @@ function DigitalIdDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
       <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-lg overflow-y-auto p-0">
         <DialogHeader className="sr-only"><DialogTitle>Digital student ID</DialogTitle><DialogDescription>Your student card for campus access, the library and exams.</DialogDescription></DialogHeader>
         <div className="navy-band px-5 pb-14 pt-6 text-white">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">Melbourne Institute of Higher Education</p>
+          <p className="text-[11px] font-bold text-white/70">Melbourne Institute of Higher Education</p>
           <h2 className="mt-1 font-heading text-[22px] font-semibold">Student ID card</h2>
         </div>
         <div className="-mt-10 px-4 pb-5">
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lift">
+          <div className="overflow-hidden rounded-md border border-border bg-card shadow-lift">
             <div className="flex items-start gap-4 p-4">
-              <span className="bg-navy-p flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-heading text-[20px] font-bold text-white" aria-hidden="true">{initials(s.full_name)}</span>
+              <span className="bg-navy-p flex h-16 w-16 shrink-0 items-center justify-center rounded-md font-heading text-[20px] font-bold text-white" aria-hidden="true">{initials(s.full_name)}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-heading text-[18px] font-semibold leading-tight text-foreground">{s.full_name}</p>
                 <p className="tnum text-[13px] font-semibold text-brand">{s.student_id}</p>
@@ -523,15 +523,15 @@ function DigitalIdDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
             </div>
             <div className="flex items-end justify-between gap-4 border-t border-border bg-muted/40 p-4">
               <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-[12px]">
-                <div><dt className="font-semibold uppercase tracking-wide text-muted-foreground">Expires</dt><dd className="tnum font-medium text-foreground">{fmtDate(data.courseEnd)}</dd></div>
-                <div><dt className="font-semibold uppercase tracking-wide text-muted-foreground">Standing</dt><dd className="font-medium text-good">{s.standing}</dd></div>
-                <div><dt className="font-semibold uppercase tracking-wide text-muted-foreground">Campus</dt><dd className="font-medium text-foreground">{s.campus}</dd></div>
-                <div><dt className="font-semibold uppercase tracking-wide text-muted-foreground">Course</dt><dd className="font-medium text-foreground">{s.course_code}</dd></div>
+                <div><dt className="font-semibold text-muted-foreground">Expires</dt><dd className="tnum font-medium text-foreground">{fmtDate(data.courseEnd)}</dd></div>
+                <div><dt className="font-semibold text-muted-foreground">Standing</dt><dd className="font-medium text-good">{s.standing}</dd></div>
+                <div><dt className="font-semibold text-muted-foreground">Campus</dt><dd className="font-medium text-foreground">{s.campus}</dd></div>
+                <div><dt className="font-semibold text-muted-foreground">Course</dt><dd className="font-medium text-foreground">{s.course_code}</dd></div>
               </dl>
-              <div className="rounded-xl border border-border bg-card p-1.5"><DemoQr value={`${s.student_id}|${s.full_name}`} /></div>
+              <div className="rounded-md border border-border bg-card p-1.5"><DemoQr value={`${s.student_id}|${s.full_name}`} /></div>
             </div>
           </div>
-          <p className="mt-4 flex items-start gap-2 rounded-xl bg-info-soft px-3 py-2.5 text-[12.5px] leading-relaxed text-info">
+          <p className="mt-4 flex items-start gap-2 rounded-md bg-info-soft px-3 py-2.5 text-[12.5px] leading-relaxed text-info">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             Show this card at the library, exams and campus reception. The QR pattern on this demo card is decorative and does not identify anyone.
           </p>
@@ -576,12 +576,12 @@ function AskMihePanel({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
         </SheetHeader>
         <div ref={scroller} className="scrollbar-slim flex-1 space-y-3 overflow-y-auto bg-muted/30 px-4 py-4" aria-live="polite">
           {messages.length === 0 && (
-            <div className="rounded-2xl bg-card p-4 ring-1 ring-border">
+            <div className="rounded-md bg-card p-4 ring-1 ring-border">
               <p className="font-heading text-[14.5px] font-semibold text-foreground">What would you like to know?</p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">I can check your timetable, fees, results, assessments, tasks and key dates.</p>
               <div className="mt-3 flex flex-col gap-1.5">
                 {suggestedQuestions(data).map((q) => (
-                  <button key={q} type="button" onClick={() => send(q)} className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2 text-left text-[12.5px] font-medium text-foreground transition-colors hover:border-brand/50 hover:bg-brand-tint">
+                  <button key={q} type="button" onClick={() => send(q)} className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 text-left text-[12.5px] font-medium text-foreground transition-colors hover:border-brand/50 hover:bg-brand-tint">
                     {q}<CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   </button>
                 ))}
@@ -590,17 +590,17 @@ function AskMihePanel({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
           )}
           {messages.map((m, i) => (
             <div key={i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
-              <div className={cn("max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm", m.role === "user" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-card text-foreground ring-1 ring-border")}>
+              <div className={cn("max-w-[92%] rounded-md px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm", m.role === "user" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-card text-foreground ring-1 ring-border")}>
                 <p>{m.text}</p>
                 {m.role === "assistant" && m.sources.length > 0 && (
                   <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-                    <span className="font-semibold uppercase tracking-wide">Source</span>
-                    {m.sources.map((s) => <span key={s} className="rounded-full bg-muted px-2 py-0.5 font-medium">{s}</span>)}
+                    <span className="font-semibold ">Source</span>
+                    {m.sources.map((s) => <span key={s} className="rounded-[4px] bg-muted px-2 py-0.5 font-medium">{s}</span>)}
                   </p>
                 )}
                 {m.role === "assistant" && m.actions.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {m.actions.map((a) => <Button key={a.label} asChild size="sm" variant="outline" className="h-7 rounded-full px-2.5 text-[11.5px]"><Link href={a.to} onClick={close}>{a.label}</Link></Button>)}
+                    {m.actions.map((a) => <Button key={a.label} asChild size="sm" variant="outline" className="h-7 rounded-[4px] px-2.5 text-[11.5px]"><Link href={a.to} onClick={close}>{a.label}</Link></Button>)}
                   </div>
                 )}
               </div>

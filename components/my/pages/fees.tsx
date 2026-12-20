@@ -28,7 +28,7 @@ function PayDialog({ fees, onPay }: { fees: Fee[]; onPay: (ids: string[]) => voi
         <ul className="space-y-2">
           {outstanding.map((f) => (
             <li key={f.id}>
-              <label className="flex items-center gap-3 rounded-xl border border-border p-3 text-[13.5px]">
+              <label className="flex items-center gap-3 rounded-md border border-border p-3 text-[13.5px]">
                 <input type="checkbox" checked={selected.includes(f.id)} onChange={(e) => setSelected((prev) => (e.target.checked ? [...prev, f.id] : prev.filter((id) => id !== f.id)))} className="h-4 w-4 accent-[var(--p-brand)]" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium text-foreground">{f.description}</span>
@@ -71,14 +71,14 @@ export default function FeesPage() {
       <PageHeader eyebrow="My records" title="Fees and payments" description="What you owe, when it's due, and every receipt on your account." actions={<PayDialog fees={fees} onPay={actions.payFees} />} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {tiles.map((tile) => (
-          <div key={tile.label} className="rounded-2xl border border-border bg-card p-4 shadow-card">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{tile.label}</p>
+          <div key={tile.label} className="rounded-md border border-border bg-card p-4 shadow-card">
+            <p className="text-[12px] font-semibold text-muted-foreground">{tile.label}</p>
             <p className="tnum mt-1 font-heading text-[22px] font-semibold text-foreground">{tile.value}</p>
             <StatusChip tone={tile.tone} className="mt-2">{tile.tone === "danger" ? (hasHold ? "Pay to clear the hold" : "Overdue") : tile.tone === "warn" ? "Not yet paid" : "No action needed"}</StatusChip>
           </div>
         ))}
       </div>
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-3 flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><Wallet aria-hidden="true" className="h-4 w-4 text-brand" /> Instalment plan</h2>
         {upcoming.length === 0 ? (
           <EmptyState icon={Wallet} title="Nothing left to pay" compact>Your account is settled for this study period.</EmptyState>
@@ -98,7 +98,7 @@ export default function FeesPage() {
         )}
         <p className="mt-3 text-[12.5px] text-muted-foreground">Need more time? Request a payment plan from <Link href="/me/forms" className="font-medium text-brand hover:underline">Forms and requests</Link>.</p>
       </section>
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><ReceiptIcon aria-hidden="true" className="h-4 w-4 text-brand" /> Receipts</h2>
           <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export default function FeesPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-[13px]">
               <thead>
-                <tr className="border-b border-border text-[11.5px] uppercase tracking-wide text-muted-foreground">
+                <tr className="border-b border-border text-[11.5px] text-muted-foreground">
                   <th className="py-2 font-semibold">Number</th><th className="py-2 font-semibold">Date</th><th className="py-2 font-semibold">For</th>
                   <th className="py-2 font-semibold">Channel</th><th className="py-2 text-right font-semibold">Amount</th><th className="py-2 text-right font-semibold">Status</th>
                 </tr>

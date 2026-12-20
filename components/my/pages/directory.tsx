@@ -22,7 +22,7 @@ export default function DirectoryPage() {
         </div>
         {categories.map((c) => (
           <button key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c}
-            className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", category === c ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
+            className={cn("rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", category === c ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
             {c === "all" ? "Everyone" : c}
           </button>
         ))}
@@ -32,7 +32,7 @@ export default function DirectoryPage() {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
-            <li key={p.email + p.name} className="rounded-2xl border border-border bg-card p-4 shadow-card">
+            <li key={p.email + p.name} className="rounded-md border border-border bg-card p-4 shadow-card">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-tint text-[13px] font-bold text-brand">{initials(p.name)}</span>
                 <div className="min-w-0">

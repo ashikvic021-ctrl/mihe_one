@@ -67,13 +67,13 @@ export default function FormsPage() {
       <div className="inline-flex rounded-full border border-border bg-card p-1" role="tablist" aria-label="Form states">
         {[{ key: "available", label: "Available" }, { key: "drafts", label: `Drafts${drafts.length ? ` (${drafts.length})` : ""}` }, { key: "submitted", label: `Submitted${submitted.length ? ` (${submitted.length})` : ""}` }].map((t) => (
           <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-            className={cn("rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors", tab === t.key ? "bg-brand text-white" : "text-muted-foreground hover:text-foreground")}>{t.label}</button>
+            className={cn("rounded-[4px] px-3.5 py-1.5 text-[13px] font-medium transition-colors", tab === t.key ? "bg-brand text-white" : "text-muted-foreground hover:text-foreground")}>{t.label}</button>
         ))}
       </div>
       {tab === "available" && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {ordered.map((form) => (
-            <div key={form.name} className="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-card">
+            <div key={form.name} className="flex flex-col rounded-md border border-border bg-card p-4 shadow-card">
               <div className="mb-2 flex items-start justify-between gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-tint text-brand"><FileText aria-hidden="true" className="h-4 w-4" /></span>
                 <button type="button" onClick={() => toggleStar(form.name)} aria-label={starred.has(form.name) ? `Unstar ${form.name}` : `Star ${form.name}`} aria-pressed={starred.has(form.name)}
@@ -95,7 +95,7 @@ export default function FormsPage() {
         ) : (
           <ul className="space-y-3">
             {drafts.map((d) => (
-              <li key={d.name} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-card">
+              <li key={d.name} className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-card p-4 shadow-card">
                 <div className="min-w-0 flex-1">
                   <p className="font-medium text-foreground">{d.name}</p>
                   <p className="text-[12.5px] text-muted-foreground">{d.description}</p>
@@ -112,7 +112,7 @@ export default function FormsPage() {
           {submitted.length === 0 ? (
             <EmptyState icon={FileText} title="Nothing submitted yet">Once you submit a request, its tracker appears here.</EmptyState>
           ) : submitted.map((s) => (
-            <section key={s.id} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+            <section key={s.id} className="rounded-md border border-border bg-card p-5 shadow-card">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h2 className="font-heading text-[15.5px] font-semibold text-foreground">{s.form_name}</h2>

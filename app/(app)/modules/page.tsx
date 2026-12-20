@@ -20,7 +20,7 @@ export default async function ModulesPage() {
           if (!mods.length) return null;
           return (
             <section key={d.key} aria-labelledby={`d-${d.key}`} className="grid gap-x-10 gap-y-3 rounded-2xl border border-line bg-surface shadow-quiet p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
-              <div><h2 id={`d-${d.key}`} className="text-[16px] font-semibold text-ink">{d.name}</h2><p className="text-[14px] text-ink-3">{d.tagline}</p></div>
+              <div><h2 id={`d-${d.key}`} className="text-[14px] font-semibold text-ink">{d.name}</h2><p className="text-[14px] text-ink-3">{d.tagline}</p></div>
               <ul className="divide-y divide-line">
                 {mods.map((m) => (
                   <li key={m.no} className="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-x-3 py-2.5 first:pt-0">

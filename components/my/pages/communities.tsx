@@ -20,7 +20,7 @@ function CommunityDetail({ community, posts }: { community: Community; posts: Co
       <div className="mb-3 flex gap-1">
         {TABS.map((t) => (
           <button key={t} type="button" onClick={() => setTab(t)} aria-pressed={tab === t}
-            className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors", tab === t ? "bg-brand-tint text-brand" : "text-muted-foreground hover:text-foreground")}>{t}</button>
+            className={cn("rounded-[4px] px-3 py-1 text-[12.5px] font-medium transition-colors", tab === t ? "bg-brand-tint text-brand" : "text-muted-foreground hover:text-foreground")}>{t}</button>
         ))}
       </div>
       {tab === "Feed" && (
@@ -35,7 +35,7 @@ function CommunityDetail({ community, posts }: { community: Community; posts: Co
           ) : (
             <ul className="space-y-3">
               {posts.map((p) => (
-                <li key={p.id} className="rounded-xl border border-border p-3">
+                <li key={p.id} className="rounded-md border border-border p-3">
                   <div className="flex items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-tint text-[11px] font-bold text-brand">{initials(p.author)}</span>
                     <p className="text-[12.5px] font-medium text-foreground">{p.author}</p>
@@ -89,7 +89,7 @@ export default function CommunitiesPage() {
     return (
       <ul className="grid gap-4 lg:grid-cols-2">
         {filtered.map((c) => (
-          <li key={c.id} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+          <li key={c.id} className="rounded-md border border-border bg-card p-5 shadow-card">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="mb-1 flex flex-wrap items-center gap-2">

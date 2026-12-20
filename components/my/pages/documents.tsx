@@ -36,7 +36,7 @@ export default function DocumentsPage() {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {documents.map((d) => (
-            <li key={d.id} className="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-card">
+            <li key={d.id} className="flex flex-col rounded-md border border-border bg-card p-4 shadow-card">
               <div className="mb-2 flex items-start justify-between gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-tint text-brand"><FolderOpen aria-hidden="true" className="h-4 w-4" /></span>
                 <StatusChip tone={d.official ? "good" : "neutral"}>{d.official ? "Official" : "Unofficial"}</StatusChip>
@@ -57,7 +57,7 @@ export default function DocumentsPage() {
             <DialogTitle>{preview?.title}</DialogTitle>
             <DialogDescription>{preview?.type} · issued {fmtDate(preview?.issued)} · {preview?.official ? "Official" : "Unofficial"}</DialogDescription>
           </DialogHeader>
-          <div className="rounded-xl border border-border bg-muted/40 p-4 text-[13px] leading-relaxed text-muted-foreground">
+          <div className="rounded-md border border-border bg-muted/40 p-4 text-[13px] leading-relaxed text-muted-foreground">
             <p className="mb-2 font-heading text-[14px] font-semibold text-foreground">Melbourne Institute of Higher Education</p>
             <p>Student: {data.student.full_name} · {data.student.student_id}</p>
             <p>Course: {data.student.course_title}</p>

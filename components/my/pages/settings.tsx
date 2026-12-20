@@ -15,7 +15,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-5">
       <PageHeader eyebrow="Account" title="Account settings" description="Choose who can see your profile, what we notify you about, and how My MIHE looks." />
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-1 flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><ShieldCheck aria-hidden="true" className="h-4 w-4 text-brand" /> Privacy</h2>
         <p className="mb-4 text-[13px] text-muted-foreground">Your record is always visible to MIHE staff who need it to support you.</p>
         {([{ key: "profile", label: "Who can see my profile", options: PRIVACY.profile }, { key: "messages", label: "Who can message me", options: PRIVACY.messages }] as const).map((group) => (
@@ -24,19 +24,19 @@ export default function SettingsPage() {
             <div className="flex flex-wrap gap-2">
               {group.options.map((option) => (
                 <button key={option} type="button" aria-pressed={s.privacy[group.key] === option} onClick={() => save({ privacy: { ...s.privacy, [group.key]: option } }, "Privacy preference saved")}
-                  className={cn("rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", s.privacy[group.key] === option ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>{option}</button>
+                  className={cn("rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", s.privacy[group.key] === option ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>{option}</button>
               ))}
             </div>
           </fieldset>
         ))}
       </section>
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-1 flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><Bell aria-hidden="true" className="h-4 w-4 text-brand" /> Notifications</h2>
         <p className="mb-4 text-[13px] text-muted-foreground">Choose a channel for each kind of update. Email and push are simulated in this demo; nothing is sent.</p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-[13px]">
             <thead>
-              <tr className="border-b border-border text-[11.5px] uppercase tracking-wide text-muted-foreground">
+              <tr className="border-b border-border text-[11.5px] text-muted-foreground">
                 <th className="py-2 font-semibold">Update</th>
                 {CHANNELS.map((c) => <th key={c} className="py-2 text-center font-semibold">{c}</th>)}
               </tr>
@@ -58,7 +58,7 @@ export default function SettingsPage() {
           <label className="flex items-center justify-between gap-4 text-[13.5px] text-foreground">Quiet hours from 9pm to 7am<Switch checked={s.quiet} onCheckedChange={(v) => save({ quiet: v })} aria-label="Quiet hours" /></label>
         </div>
       </section>
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-1 flex items-center gap-2 font-heading text-[16px] font-semibold text-foreground"><Palette aria-hidden="true" className="h-4 w-4 text-brand" /> Appearance</h2>
         <p className="mb-3 text-[13px] text-muted-foreground">Both themes meet WCAG 2.2 AA contrast for body text.</p>
         <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default function SettingsPage() {
             const Icon = option.icon;
             return (
               <button key={option.key} type="button" onClick={() => setTheme(option.key)} aria-pressed={theme === option.key}
-                className={cn("inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors", theme === option.key ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
+                className={cn("inline-flex items-center gap-2 rounded-[4px] border px-3.5 py-1.5 text-[13px] font-medium transition-colors", theme === option.key ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
                 <Icon aria-hidden="true" className="h-4 w-4" /> {option.label}
               </button>
             );

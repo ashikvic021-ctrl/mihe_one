@@ -28,7 +28,7 @@ export function QuickLinks() {
           const label = <><Icon className="h-3.5 w-3.5" aria-hidden="true" />{link.label}</>;
           const cls = "flex items-center gap-1.5 py-2 pl-3 pr-2 text-[12.5px] font-medium text-foreground hover:text-brand";
           return (
-            <li key={link.key} className={cn("flex items-center rounded-full border bg-card shadow-sm transition-colors", isStarred ? "border-brand/40" : "border-border")}>
+            <li key={link.key} className={cn("flex items-center rounded-[5px] border bg-card transition-colors", isStarred ? "border-brand/40" : "border-border")}>
               {link.external ? <a href={link.to} target="_blank" rel="noreferrer" className={cls}>{label}</a> : <Link href={link.to} className={cls}>{label}</Link>}
               <button type="button" onClick={() => actions.starQuickLink(link.key)} aria-pressed={isStarred} aria-label={`${isStarred ? "Unstar" : "Star"} ${link.label}`} className="py-2 pl-0.5 pr-2.5">
                 <Star className={cn("h-3.5 w-3.5", isStarred ? "fill-brand text-brand" : "text-muted-foreground/60")} aria-hidden="true" />
@@ -46,7 +46,7 @@ function WidgetCard({ meta, size, locked, canUp, canDown, onRefresh, onResize, o
 }) {
   const Icon = meta.icon;
   return (
-    <section aria-label={meta.name} className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+    <section aria-label={meta.name} className="flex h-full flex-col overflow-hidden rounded-md border border-border bg-card shadow-card">
       <header className="flex items-center gap-2 px-4 pb-2 pt-3.5">
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand"><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span>
         <h3 className="min-w-0 flex-1 truncate font-heading text-[13.5px] font-semibold text-foreground">{meta.name}</h3>
@@ -58,7 +58,7 @@ function WidgetCard({ meta, size, locked, canUp, canDown, onRefresh, onResize, o
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuLabel className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{meta.name}</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-[11px] font-semibold text-muted-foreground">{meta.name}</DropdownMenuLabel>
             <DropdownMenuItem onSelect={onRefresh}><RefreshCw aria-hidden="true" /> Refresh</DropdownMenuItem>
             <DropdownMenuItem onSelect={onResize}><Maximize2 aria-hidden="true" /> Resize · {SIZE_LABEL[size]}</DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -95,7 +95,7 @@ function WidgetLibrary({ open, onOpenChange, layout, onToggle, onReset }: { open
           <div className="flex items-center gap-1.5">
             {FILTERS.map((f) => (
               <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f}
-                className={cn("rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground")}>{f}</button>
+                className={cn("rounded-[4px] border px-2.5 py-1 text-[12px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground")}>{f}</button>
             ))}
           </div>
         </div>
@@ -108,12 +108,12 @@ function WidgetLibrary({ open, onOpenChange, layout, onToggle, onReset }: { open
                 const Icon = w.icon;
                 const added = isAdded(w.id);
                 return (
-                  <li key={w.id} className="flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted/60">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand"><Icon className="h-4 w-4" aria-hidden="true" /></span>
+                  <li key={w.id} className="flex items-start gap-3 rounded-md px-3 py-3 transition-colors hover:bg-muted/60">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 font-heading text-[13.5px] font-semibold text-foreground">
                         {w.name}
-                        {w.required && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground"><Lock className="h-2.5 w-2.5" aria-hidden="true" /> Required</span>}
+                        {w.required && <span className="inline-flex items-center gap-1 rounded-[4px] bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground"><Lock className="h-2.5 w-2.5" aria-hidden="true" /> Required</span>}
                       </p>
                       <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">{w.description}</p>
                     </div>
@@ -121,7 +121,7 @@ function WidgetLibrary({ open, onOpenChange, layout, onToggle, onReset }: { open
                       {w.required ? (
                         <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-muted-foreground"><Check className="h-3.5 w-3.5" aria-hidden="true" /> Always on</span>
                       ) : (
-                        <Button size="sm" variant={added ? "outline" : "default"} className="h-7 rounded-full px-2.5 text-[11.5px]" onClick={() => onToggle(w.id, !added)} aria-pressed={added} aria-label={`${added ? "Remove" : "Add"} ${w.name}`}>
+                        <Button size="sm" variant={added ? "outline" : "default"} className="h-7 rounded-[4px] px-2.5 text-[11.5px]" onClick={() => onToggle(w.id, !added)} aria-pressed={added} aria-label={`${added ? "Remove" : "Add"} ${w.name}`}>
                           {added ? "Remove" : <><Plus className="h-3 w-3" aria-hidden="true" /> Add</>}
                         </Button>
                       )}
@@ -134,7 +134,7 @@ function WidgetLibrary({ open, onOpenChange, layout, onToggle, onReset }: { open
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-3">
           <Button variant="ghost" size="sm" className="text-[12.5px]" onClick={() => { onReset(); setQuery(""); setFilter("All"); }}><RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Reset to default</Button>
-          <Button size="sm" className="rounded-full px-4 text-[12.5px]" onClick={() => onOpenChange(false)}>Done</Button>
+          <Button size="sm" className="rounded-[4px] px-4 text-[12.5px]" onClick={() => onOpenChange(false)}>Done</Button>
         </div>
       </DialogContent>
     </Dialog>
@@ -162,9 +162,9 @@ export function WidgetGrid() {
         <div className="flex items-center gap-2">
           <LayoutGrid className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           <h2 id="widgets-heading" className="font-heading text-[15px] font-semibold text-foreground">Your dashboard</h2>
-          <span className="tnum rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">{visible.length} widgets</span>
+          <span className="tnum rounded-[4px] bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">{visible.length} widgets</span>
         </div>
-        <button type="button" onClick={() => setLibraryOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[12px] font-semibold text-foreground transition-colors hover:border-brand/50 hover:text-brand">
+        <button type="button" onClick={() => setLibraryOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-[12px] font-semibold text-foreground transition-colors hover:border-brand/50 hover:text-brand">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" /> Customise dashboard
         </button>
       </div>

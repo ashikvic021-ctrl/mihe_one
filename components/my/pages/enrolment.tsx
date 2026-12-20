@@ -80,7 +80,7 @@ export default function EnrolmentPage() {
       <PageHeader eyebrow="My study" title="Enrolment" description="Check this period's units, plan the next one, and withdraw or swap while the rules allow."
         actions={next ? <StatusChip tone="info">Next period · {next.name}</StatusChip> : undefined} />
       {blockingTasks.length > 0 && (
-        <div className="rounded-xl border border-danger/30 bg-danger-soft p-4">
+        <div className="rounded-md border border-danger/30 bg-danger-soft p-4">
           <p className="flex items-center gap-2 font-semibold text-danger"><Lock aria-hidden="true" className="h-4 w-4" /> Enrolment is blocked</p>
           <p className="mt-1 text-[13px] text-danger">Complete your mandatory tasks first: {blockingTasks.map((t) => t.title).join("; ")}.</p>
           <Button asChild variant="outline" size="sm" className="mt-3 border-danger/40 text-danger">
@@ -88,7 +88,7 @@ export default function EnrolmentPage() {
           </Button>
         </div>
       )}
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-1 font-heading text-[16px] font-semibold text-foreground">This period — {data.period.name}</h2>
         <p className="mb-4 text-[13px] text-muted-foreground">{enrolled.length} units · census date {fmtDate(data.period.census)}{censusPassed ? " (passed, so units can be withdrawn but not swapped)" : ""}</p>
         {enrolled.length === 0 ? (
@@ -120,7 +120,7 @@ export default function EnrolmentPage() {
         )}
       </section>
       {next && (
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+        <section className="rounded-md border border-border bg-card p-5 shadow-card">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-heading text-[16px] font-semibold text-foreground">Plan · {next.label}</h2>
             <StatusChip tone={nextPeriodUnits.length > MAX_UNITS ? "danger" : "good"}>{nextPeriodUnits.length} of {MAX_UNITS} units</StatusChip>
@@ -133,7 +133,7 @@ export default function EnrolmentPage() {
           ) : (
             <ul className="space-y-3">
               {nextPeriodUnits.map((u) => (
-                <li key={u.code} className="rounded-xl border border-border p-3">
+                <li key={u.code} className="rounded-md border border-border p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="text-[13.5px] font-medium text-foreground">{u.code} · {u.title}</p>
@@ -162,7 +162,7 @@ export default function EnrolmentPage() {
           )}
         </section>
       )}
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
         <h2 className="mb-2 flex items-center gap-2 font-heading text-[15px] font-semibold text-foreground"><ClipboardList aria-hidden="true" className="h-4 w-4 text-brand" /> Before you confirm</h2>
         <ul className="space-y-1.5 text-[13px] text-muted-foreground">
           <li>· Each trimester allows at most {MAX_UNITS} units.</li>

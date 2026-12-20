@@ -34,7 +34,7 @@ export function CountUp({ value = 0, decimals = 0, prefix = "", suffix = "", dur
 
 export function EmptyState({ icon: Icon, title, children, action, className, compact = false }: { icon?: LucideIcon; title: string; children?: React.ReactNode; action?: React.ReactNode; className?: string; compact?: boolean }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/40 text-center", compact ? "px-4 py-6" : "px-6 py-10", className)}>
+    <div className={cn("flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/40 text-center", compact ? "px-4 py-6" : "px-6 py-10", className)}>
       {Icon && (
         <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-card text-muted-foreground shadow-sm">
           <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
@@ -51,7 +51,7 @@ export function PageHeader({ eyebrow, title, description, actions, children }: {
   return (
     <header className="mb-6 flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{eyebrow}</p>}
+        {eyebrow && <p className="mb-1 text-[12px] font-semibold text-muted-foreground">{eyebrow}</p>}
         <h1 className="font-heading text-[26px] font-semibold leading-tight text-foreground sm:text-[30px]">{title}</h1>
         {description && <p className="mt-1.5 max-w-[70ch] text-[14px] leading-relaxed text-muted-foreground">{description}</p>}
         {children}
@@ -91,7 +91,7 @@ export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
   return (
     <div className="space-y-3" aria-hidden="true">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="rounded-xl border border-border bg-card p-4">
+        <div key={i} className="rounded-md border border-border bg-card p-4">
           <Line w="w-1/3" />
           <div className="mt-3 space-y-2"><Line w="w-full" h="h-2.5" /><Line w="w-2/3" h="h-2.5" /></div>
         </div>
@@ -111,7 +111,7 @@ const TONES: Record<Tone, string> = {
 
 export function StatusChip({ tone = "neutral", icon: Icon, children, className, dot = false }: { tone?: Tone; icon?: LucideIcon; children?: React.ReactNode; className?: string; dot?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-semibold leading-none", TONES[tone] || TONES.neutral, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[12.5px] font-semibold leading-none", TONES[tone] || TONES.neutral, className)}>
       {dot && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />}
       {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />}
       {children}
@@ -131,7 +131,7 @@ export function statusTone(status: string): Tone {
 
 /** Card surface used across My MIHE pages. */
 export function Panel({ className, children, ...props }: React.HTMLAttributes<HTMLElement> & { as?: "section" | "div" }) {
-  return <section className={cn("rounded-2xl border border-border bg-card p-5 shadow-card", className)} {...props}>{children}</section>;
+  return <section className={cn("rounded-md border border-border bg-card p-5 shadow-card", className)} {...props}>{children}</section>;
 }
 
 /** Simple bar chart (replaces the Base44 Recharts bars). */

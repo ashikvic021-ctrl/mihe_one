@@ -27,19 +27,19 @@ function StudyPlan({ units }: { units: Unit[] }) {
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [units]);
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+    <section className="rounded-md border border-border bg-card p-5 shadow-card">
       <h2 className="mb-4 font-heading text-[16px] font-semibold text-foreground">Visual study plan</h2>
       <div className="-mx-1 overflow-x-auto pb-2">
         <div className="flex min-w-max gap-3 px-1">
           {columns.map(([label, list]) => (
             <div key={label} className="w-[190px] shrink-0">
-              <p className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+              <p className="mb-2 text-[12px] font-semibold text-muted-foreground">{label}</p>
               <div className="space-y-2">
                 {list.map((u) => (
-                  <div key={u.id} className={cn("rounded-xl border p-2.5", CHIP[statusTone(u.status)])}>
+                  <div key={u.id} className={cn("rounded-md border p-2.5", CHIP[statusTone(u.status)])}>
                     <p className="text-[12.5px] font-bold">{u.code}</p>
                     <p className="text-[12px] leading-snug">{u.title}</p>
-                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide">{STATUS_LABEL[u.status]} · {u.type}{u.mark != null ? ` · ${u.mark}` : ""}</p>
+                    <p className="mt-1 text-[11px] font-semibold ">{STATUS_LABEL[u.status]} · {u.type}{u.mark != null ? ` · ${u.mark}` : ""}</p>
                   </div>
                 ))}
               </div>
@@ -76,15 +76,15 @@ export default function CoursePage() {
           { label: "Course GPA", value: `${student.gpa.toFixed(1)} / 7` },
           { label: "Course progress", value: `${progress.percent}%` },
         ].map((tile) => (
-          <div key={tile.label} className="rounded-2xl border border-border bg-card p-4 shadow-card">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{tile.label}</p>
+          <div key={tile.label} className="rounded-md border border-border bg-card p-4 shadow-card">
+            <p className="text-[12px] font-semibold text-muted-foreground">{tile.label}</p>
             <p className="tnum mt-1 font-heading text-[22px] font-semibold text-foreground">{tile.value}</p>
           </div>
         ))}
       </div>
       <StudyPlan units={data.units} />
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+        <section className="rounded-md border border-border bg-card p-5 shadow-card">
           <h2 className="mb-3 font-heading text-[16px] font-semibold text-foreground">Course overview</h2>
           <dl className="space-y-2.5 text-[13.5px]">
             {[
@@ -97,7 +97,7 @@ export default function CoursePage() {
             ))}
           </dl>
         </section>
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+        <section className="rounded-md border border-border bg-card p-5 shadow-card">
           <h2 className="mb-3 font-heading text-[16px] font-semibold text-foreground">GPA by study period</h2>
           <MiniBars height={190} data={student.gpa_by_period.map((g) => ({ label: g.period, value: g.gpa }))} format={(v) => `${v.toFixed(1)} / 7`} />
           <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">

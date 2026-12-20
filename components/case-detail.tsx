@@ -32,7 +32,7 @@ export function CaseDetail({ data, canManage, student }: { data: NonNullable<Awa
         <div className="min-w-0 rounded-2xl border border-line bg-surface shadow-quiet p-6">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{c.description}</p>
 
-          <h2 className="mb-1 mt-10 text-[16px] font-semibold text-ink">Conversation</h2>
+          <h2 className="mb-1 mt-10 text-[14px] font-semibold text-ink">Conversation</h2>
           <p className="mb-4 text-xs text-ink-3">{student ? "Messages between you and MIHE staff." : "Internal notes are never shown to the student."}</p>
           {data.notes.length === 0 ? <p className="py-2 text-[14px] text-ink-3">No messages yet.</p> : (
             <ol className="space-y-3">

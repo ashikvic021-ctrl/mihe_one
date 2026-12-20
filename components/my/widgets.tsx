@@ -85,7 +85,7 @@ function MyUnitsWidget() {
       <div role="tablist" aria-label="Unit views" className="mb-3 flex items-center gap-1 border-b border-border pb-1.5">
         {UNIT_TABS.map((t) => (
           <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={cn("rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors", tab === t ? "bg-brand-tint text-brand" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{t}</button>
+            className={cn("rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold transition-colors", tab === t ? "bg-brand-tint text-brand" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{t}</button>
         ))}
       </div>
       {tab === "Units" && (
@@ -123,7 +123,7 @@ function MyUnitsWidget() {
                 <span className="block truncate text-[12.5px] font-semibold text-foreground">{a.title}</span>
                 <span className="block text-[11px] text-muted-foreground">{a.unit_code} · {a.weight}%</span>
               </span>
-              <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10.5px] font-semibold text-muted-foreground">{countdownLabel(a.due)}</span>
+              <span className="shrink-0 rounded-[4px] bg-muted px-2 py-0.5 text-[10.5px] font-semibold text-muted-foreground">{countdownLabel(a.due)}</span>
             </li>
           ))}
           {assessments.length === 0 && <EmptyState icon={GraduationCap} title="No assessments left" compact>Everything for this period has been marked.</EmptyState>}
@@ -162,7 +162,7 @@ function DeadlinesWidget() {
                 <span className="block truncate text-[12.5px] font-semibold leading-snug text-foreground">{a.title}</span>
                 <span className="mt-0.5 block text-[11px] text-muted-foreground">{a.unit_code} · {a.weight}% · due {fmtDateShort(a.due)}</span>
               </span>
-              <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-bold", tone)}>{countdownLabel(a.due)}</span>
+              <span className={cn("shrink-0 rounded-[4px] px-2 py-0.5 text-[12px] font-medium", tone)}>{countdownLabel(a.due)}</span>
             </li>
           );
         })}
@@ -201,7 +201,7 @@ function TasksWidget() {
                 <label htmlFor={t.action_kind ? undefined : `w-task-${t.id}`} className={cn("min-w-0 flex-1", !t.action_kind && "cursor-pointer")}>
                   <span className="block text-[12.5px] font-medium leading-snug text-foreground">{t.title}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-1">
-                    {t.mandatory && <span className="rounded-full bg-warn-soft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-warn">Mandatory</span>}
+                    {t.mandatory && <span className="rounded-[4px] bg-warn-soft px-1.5 py-0.5 text-[10px] font-bold text-warn">Mandatory</span>}
                     <span className={cn("text-[10.5px] font-medium", overdue ? "text-danger" : "text-muted-foreground")}>{countdownLabel(t.due)}</span>
                     {t.action_kind && t.cta_path && <Link href={t.cta_path} className="text-[10.5px] font-semibold text-brand hover:underline">{t.cta_label || "Open"}</Link>}
                   </span>
@@ -214,7 +214,7 @@ function TasksWidget() {
       <form onSubmit={submit} className="mt-3 flex items-center gap-1.5">
         <label htmlFor="new-task" className="sr-only">Add a personal task</label>
         <input id="new-task" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add a personal task" maxLength={200}
-          className="h-8 min-w-0 flex-1 rounded-full border border-border bg-background px-3 text-[12px] outline-none focus-visible:border-brand" />
+          className="h-8 min-w-0 flex-1 rounded-[4px] border border-border bg-background px-3 text-[12px] outline-none focus-visible:border-brand" />
         <button type="submit" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-transform hover:scale-105" aria-label="Add task">
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -233,9 +233,9 @@ function FeesWidget() {
   }
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Total outstanding</p>
+      <p className="text-[11px] font-semibold text-muted-foreground">Total outstanding</p>
       <p className="tnum mt-0.5 font-heading text-[22px] font-semibold leading-none text-foreground">{fmtMoney(totals.outstanding)}</p>
-      {totals.overdue > 0 && <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-bold text-danger">{fmtMoney(totals.overdue)} overdue</p>}
+      {totals.overdue > 0 && <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-[4px] bg-danger-soft px-2 py-0.5 text-[11px] font-bold text-danger">{fmtMoney(totals.overdue)} overdue</p>}
       <ol className="mt-3 space-y-2 border-l border-border pl-3">
         {upcoming.map((f) => (
           <li key={f.id} className="relative">
@@ -246,7 +246,7 @@ function FeesWidget() {
         ))}
       </ol>
       <div className="mt-3 flex items-center gap-2">
-        <Link href="/me/fees" className="inline-flex h-8 items-center rounded-full bg-brand px-3 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover">Pay now</Link>
+        <Link href="/me/fees" className="inline-flex h-8 items-center rounded-[4px] bg-brand px-3 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover">Pay now</Link>
         <Link href="/me/fees" className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-brand hover:underline">Statement <ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
       </div>
     </div>
@@ -301,7 +301,7 @@ function ResultsWidget() {
             <span className="min-w-0 truncate text-[12px] font-medium text-foreground">{u.code} <span className="font-normal text-muted-foreground">{u.title}</span></span>
             <span className="flex shrink-0 items-center gap-1.5">
               <span className="tnum text-[11.5px] text-muted-foreground">{u.mark}</span>
-              <span className="rounded-md bg-good-soft px-1.5 py-0.5 text-[10.5px] font-bold text-good">{u.grade}</span>
+              <span className="rounded-md bg-good-soft px-1.5 py-0.5 text-[12px] font-medium text-good">{u.grade}</span>
             </span>
           </li>
         ))}
@@ -323,7 +323,7 @@ function StudySpacesWidget() {
       <div className="mb-2.5 flex flex-wrap gap-1">
         {SPACE_FILTERS.map((f) => (
           <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f}
-            className={cn("rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border text-muted-foreground hover:text-foreground")}>{f}</button>
+            className={cn("rounded-[4px] border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", filter === f ? "border-brand bg-brand text-white" : "border-border text-muted-foreground hover:text-foreground")}>{f}</button>
         ))}
       </div>
       {list.length === 0 ? (
@@ -345,7 +345,7 @@ function StudySpacesWidget() {
                   <span className="text-[10.5px] text-muted-foreground">{s.campus} · {pct}% full</span>
                   {s.bookable ? (
                     <button type="button" onClick={() => actions.bookStudySpace(s.id)} aria-pressed={Boolean(s.booked)}
-                      className={cn("rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", s.booked ? "border-good/40 bg-good-soft text-good" : "border-border text-brand hover:border-brand/50 hover:bg-brand-tint")}>
+                      className={cn("rounded-[4px] border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", s.booked ? "border-good/40 bg-good-soft text-good" : "border-border text-brand hover:border-brand/50 hover:bg-brand-tint")}>
                       {s.booked ? "Booked" : "Book"}<span className="sr-only"> {s.name}</span>
                     </button>
                   ) : (
@@ -386,7 +386,7 @@ function EventsWidget() {
                 <span className="block text-[10.5px] text-muted-foreground">{d ? `${fmtDateShort(d)}, ${fmtTime(d)}` : ""} · {e.category}</span>
               </span>
               <button type="button" onClick={() => actions.rsvpEvent(e.id)} aria-pressed={e.rsvp}
-                className={cn("shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", e.rsvp ? (e.waitlisted ? "border-warn/40 bg-warn-soft text-warn" : "border-good/40 bg-good-soft text-good") : "border-border text-muted-foreground hover:border-brand/50 hover:text-brand")}>
+                className={cn("shrink-0 rounded-[4px] border px-2 py-0.5 text-[10.5px] font-semibold transition-colors", e.rsvp ? (e.waitlisted ? "border-warn/40 bg-warn-soft text-warn" : "border-good/40 bg-good-soft text-good") : "border-border text-muted-foreground hover:border-brand/50 hover:text-brand")}>
                 {e.rsvp ? (e.waitlisted ? "Waitlisted" : <span className="inline-flex items-center gap-0.5"><Check className="h-2.5 w-2.5" aria-hidden="true" /> Going</span>) : full ? "Waitlist" : "RSVP"}
                 <span className="sr-only"> for {e.title}</span>
               </button>
@@ -414,19 +414,19 @@ function CommunitiesWidget() {
             <Link href="/me/communities" className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-muted/60">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-tint text-[10px] font-bold text-brand" aria-hidden="true">{c.name.slice(0, 2).toUpperCase()}</span>
               <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-foreground">{c.name}</span>
-              {c.unread > 0 && <span className="tnum shrink-0 rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-white">{c.unread}<span className="sr-only"> new posts</span></span>}
+              {c.unread > 0 && <span className="tnum shrink-0 rounded-[4px] bg-brand px-1.5 py-0.5 text-[10px] font-bold text-white">{c.unread}<span className="sr-only"> new posts</span></span>}
             </Link>
           </li>
         ))}
       </ul>
       {suggestions.length > 0 && (
         <>
-          <p className="mb-1 mt-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Suggested</p>
+          <p className="mb-1 mt-2.5 text-[10px] font-bold text-muted-foreground">Suggested</p>
           <ul className="space-y-1.5">
             {suggestions.map((c) => (
               <li key={c.id} className="flex items-center gap-2 px-1">
                 <span className="min-w-0 flex-1 truncate text-[12px] text-muted-foreground">{c.name}</span>
-                <button type="button" onClick={() => actions.joinCommunity(c.id)} className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border px-2 py-0.5 text-[10.5px] font-semibold text-brand transition-colors hover:border-brand/50 hover:bg-brand-tint">
+                <button type="button" onClick={() => actions.joinCommunity(c.id)} className="inline-flex shrink-0 items-center gap-0.5 rounded-[4px] border border-border px-2 py-0.5 text-[10.5px] font-semibold text-brand transition-colors hover:border-brand/50 hover:bg-brand-tint">
                   <Plus className="h-2.5 w-2.5" aria-hidden="true" /> Join<span className="sr-only"> {c.name}</span>
                 </button>
               </li>
@@ -461,7 +461,7 @@ function WellbeingWidget() {
           const selected = latest?.mood === m.value;
           return (
             <button key={m.value} type="button" onClick={() => actions.checkInWellbeing(m.value)} aria-label={m.label} aria-pressed={selected}
-              className={cn("flex flex-1 flex-col items-center gap-1 rounded-xl border py-2 transition-colors", selected ? "border-brand bg-brand-tint text-brand" : "border-border text-muted-foreground hover:border-brand/40 hover:text-foreground")}>
+              className={cn("flex flex-1 flex-col items-center gap-1 rounded-md border py-2 transition-colors", selected ? "border-brand bg-brand-tint text-brand" : "border-border text-muted-foreground hover:border-brand/40 hover:text-foreground")}>
               <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
               <span className="text-[9.5px] font-semibold">{m.label}</span>
             </button>
@@ -470,7 +470,7 @@ function WellbeingWidget() {
       </div>
       {latest && <p className="mt-2.5 text-[11.5px] text-muted-foreground">Saved privately. Last check-in: {MOODS.find((m) => m.value === latest.mood)?.label.toLowerCase()}.</p>}
       {lowTwice && (
-        <div className="mt-2.5 rounded-xl bg-info-soft px-3 py-2 text-[11.5px] leading-relaxed text-info">
+        <div className="mt-2.5 rounded-md bg-info-soft px-3 py-2 text-[11.5px] leading-relaxed text-info">
           Two low check-ins in a row. <Link href="/me/wellbeing" className="font-semibold underline">Book a free counselling appointment</Link>. It&apos;s confidential.
         </div>
       )}
@@ -484,21 +484,21 @@ function DigitalIdWidget() {
   const s = data.student;
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="navy-band flex-1 overflow-hidden rounded-xl p-3 text-white">
+      <div className="navy-band flex-1 overflow-hidden rounded-md p-3 text-white">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-[11.5px] font-bold" aria-hidden="true">{initials(s.full_name)}</span>
           <div className="min-w-0">
             <p className="truncate font-heading text-[14px] font-semibold leading-tight">{s.full_name}</p>
             <p className="tnum text-[10.5px] text-white/75">{s.student_id} · {s.course_code}</p>
           </div>
-          <span className="ml-auto hidden shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white/85 sm:block">Student</span>
+          <span className="ml-auto hidden shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-bold text-white/85 sm:block">Student</span>
         </div>
         <div className="mt-2.5 flex items-center justify-between border-t border-white/15 pt-2 text-[10px] text-white/75">
           <span>Expires {fmtDate(data.courseEnd)}</span>
           <span>{s.campus}</span>
         </div>
       </div>
-      <button type="button" onClick={() => open("id")} className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-3 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover">
+      <button type="button" onClick={() => open("id")} className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[4px] bg-brand px-3 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover">
         <Contact className="h-3.5 w-3.5" aria-hidden="true" /> Open digital ID
       </button>
     </div>
@@ -523,12 +523,12 @@ function AskMiheWidget() {
       <form onSubmit={submit} className="mt-2.5 flex items-center gap-1.5">
         <label htmlFor="ask-widget" className="sr-only">Ask anything about your studies</label>
         <input id="ask-widget" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Ask anything about your studies…" maxLength={300}
-          className="h-9 min-w-0 flex-1 rounded-full border border-border bg-background px-3.5 text-[12.5px] outline-none focus-visible:border-brand" />
+          className="h-9 min-w-0 flex-1 rounded-[4px] border border-border bg-background px-3.5 text-[12.5px] outline-none focus-visible:border-brand" />
         <button type="submit" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-transform hover:scale-105" aria-label="Ask MIHE"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
       </form>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {ASK_SUGGESTIONS.map((s) => (
-          <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand">{s}</button>
+          <button key={s} type="button" onClick={() => ask(s)} className="rounded-[4px] border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand">{s}</button>
         ))}
       </div>
     </div>

@@ -349,10 +349,10 @@ export function RecordHeader({ title, identifier, status, meta, actions, avatar,
     <header className="mb-4 rounded-2xl border border-line bg-surface shadow-quiet p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
-          {avatar && <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-[16px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}
+          {avatar && <span className="grid size-10 shrink-0 place-items-center rounded-md bg-navy text-[14px] font-semibold tracking-tight text-white dark:bg-surface-3 dark:text-ink" aria-hidden>{avatar}</span>}
           <div className="min-w-0">
             {kicker && <p className="mb-0.5 text-xs text-ink-3">{kicker}</p>}
-            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink">
               <span className="min-w-0">{title}</span>
               {status && <span className="text-base font-normal tracking-normal">{status}</span>}
             </h1>

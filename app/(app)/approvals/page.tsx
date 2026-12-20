@@ -27,7 +27,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
               <section key={a.id} aria-label={a.title} className="grid gap-x-8 gap-y-4 py-5 lg:grid-cols-[minmax(0,1fr)_360px]">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
-                    <span className="font-medium uppercase tracking-[0.06em] text-ink-2">{humanize(a.kind)}</span>
+                    <span className="font-medium text-ink-2">{humanize(a.kind)}</span>
                     <Status status={a.status} className="text-xs" />
                     <span>{relative(a.created_at)}</span>
                   </p>

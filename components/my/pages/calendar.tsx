@@ -105,8 +105,8 @@ export default function CalendarPage() {
         ))}
       </div>
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-          <div className="grid grid-cols-7 border-b border-border bg-muted/50 text-[11.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <section className="overflow-hidden rounded-md border border-border bg-card shadow-card">
+          <div className="grid grid-cols-7 border-b border-border bg-muted/50 text-[11.5px] font-semibold text-muted-foreground">
             {DAY_NAMES.map((d) => <div key={d} className="px-2 py-2 text-center">{d}</div>)}
           </div>
           <div className="grid grid-cols-7">
@@ -128,7 +128,7 @@ export default function CalendarPage() {
             })}
           </div>
         </section>
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
+        <section className="rounded-md border border-border bg-card p-5 shadow-card">
           <h2 className="font-heading text-[15px] font-semibold text-foreground">{fmtDayLong(melbAt(selected, "12:00"))}</h2>
           <p className="mb-3 text-[12.5px] text-muted-foreground">{fmtDate(melbAt(selected, "12:00"))}</p>
           {selectedItems.length === 0 ? (

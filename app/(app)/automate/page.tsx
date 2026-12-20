@@ -197,7 +197,7 @@ export default async function AutomatePage({ searchParams }: { searchParams: Pro
             {detail ? (
               <>
                 <Eyebrow>Run log</Eyebrow>
-                <h2 className="mt-1 text-[16px] font-semibold text-ink">{detail.workflow}</h2>
+                <h2 className="mt-1 text-[14px] font-semibold text-ink">{detail.workflow}</h2>
                 <p className="mb-4 mt-0.5 text-xs text-ink-3"><code className="font-mono">{detail.event_type}</code> · {fmtWhen(detail.started_at)} · {detail.attempts} attempt{detail.attempts === 1 ? "" : "s"}</p>
                 <Timeline items={detail.logs.map((l) => ({ id: l.id, tone: l.status === "ok" ? "good" : l.status === "failed" ? "bad" : "warn", title: l.message, meta: `${fmtWhen(l.occurred_at)} · ${l.status}` }))} />
               </>
