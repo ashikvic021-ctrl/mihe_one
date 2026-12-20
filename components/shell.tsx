@@ -8,7 +8,7 @@ import { Fragment, useCallback, useEffect, useRef, useState, useTransition, type
 import {
   Bell, Building2, Check, ChevronDown, ChevronRight, CircleUser, CornerDownLeft, Gauge, GraduationCap, House, LayoutGrid, LifeBuoy, ListChecks, LogOut, Menu as MenuIcon,
   Monitor, Moon, PanelLeftClose, PanelLeftOpen, Plus, ScrollText, Search, ShieldCheck, Sparkles, Stamp, Sun, UserPlus, Wallet, Workflow, Wrench, type LucideIcon,
-  CalendarDays,
+  CalendarDays, Megaphone, ChartColumn, Ticket,
 } from "lucide-react";
 import { isActive, type NavGroup } from "@/lib/nav";
 import { searchAction, signOut } from "@/app/actions";
@@ -22,6 +22,7 @@ import { useStored } from "@/components/use-stored";
 const ICONS: Record<string, LucideIcon> = {
   gauge: Gauge, home: House, check: ListChecks, stamp: Stamp, sparkles: Sparkles, "user-plus": UserPlus, graduation: GraduationCap, "life-buoy": LifeBuoy,
   wallet: Wallet, building: Building2, shield: ShieldCheck, scroll: ScrollText, workflow: Workflow, grid: LayoutGrid,
+  calendar: CalendarDays, megaphone: Megaphone, chart: ChartColumn, ticket: Ticket,
 };
 
 type ShellUser = { full_name: string; title: string; roleLabel: string; workspace: string; role: string; permissions: string[] };
@@ -250,8 +251,8 @@ function QuickCreate({ user }: { user: ShellUser }) {
   const can = (p: string) => user.permissions.includes(p);
   const entries: MenuEntry[] = [{ kind: "label", label: "Create" }];
   if (user.role === "student") {
-    entries.push({ kind: "link", label: "Ask MIHE for help", href: "/me#ask", icon: <LifeBuoy /> });
-    entries.push({ kind: "link", label: "Report a campus problem", href: "/me#report-fault", icon: <Wrench /> });
+    entries.push({ kind: "link", label: "Ask MIHE for help", href: "/me/help#ask", icon: <LifeBuoy /> });
+    entries.push({ kind: "link", label: "Report a campus problem", href: "/me/help#report-fault", icon: <Wrench /> });
   } else {
     entries.push({ kind: "link", label: "Task", href: "/tasks#new-task", icon: <ListChecks /> });
     if (can("connect.manage")) entries.push({ kind: "link", label: "Service case", href: "/connect#log-case", icon: <LifeBuoy /> });

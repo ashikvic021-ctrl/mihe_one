@@ -86,4 +86,16 @@ export const WORKFLOWS: {
       { type: "create_task", title: "Compliance deadline in {{payload.days_left}} days: {{payload.title}}", detail: "Source: {{payload.source}}. Upload evidence and update the status in the obligation register.", assignee: "{{payload.owner_id}}", team: "Governance", priority: "high", due_in_hours: 72},
     ],
   },
+  {
+    id: "registry.unit_withdrawal",
+    name: "Unit withdrawal follow-up",
+    description: "When a student withdraws from a unit in My MIHE: Registry checks the record and fee adjustment, and the student gets a confirmation. It never changes fees or grades by itself.",
+    trigger_event: "enrolment.unit_withdrawn",
+    automation_level: "L3",
+    owner_department: "academic",
+    steps: [
+      { type: "create_task", title: "Confirm unit withdrawal: {{payload.student_name}} from {{payload.unit_code}}", detail: "Withdrawn in My MIHE {{payload.timing}}. Check the record, the fee adjustment and any visa study-load impact.", team: "Registry", priority: "normal", due_in_hours: 48 },
+      { type: "notify", to: "{{payload.student_user_id}}", channel: "in_app", title: "You have withdrawn from {{payload.unit_code}}", body: "Registry will confirm your record and any fee adjustment within 2 business days." },
+    ],
+  },
 ];

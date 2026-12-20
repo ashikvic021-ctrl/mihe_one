@@ -10,6 +10,7 @@ import * as work from "@/lib/services/work";
 import * as connect from "@/lib/services/connect";
 import * as records from "@/lib/services/records";
 import * as automate from "@/lib/services/automate";
+import * as portal from "@/lib/services/portal";
 import { search as runSearch, type SearchHit } from "@/lib/services/search";
 import type { Permission } from "@/lib/auth/permissions";
 
@@ -237,4 +238,82 @@ export async function askAction(question: string) {
   const answer = await ask(u, question.slice(0, 500));
   await tx((t) => audit(t, { actorId: u.id, actorLabel: u.full_name, action: "intelligence.asked", detail: { question: question.slice(0, 200), answered: answer.source !== null } }));
   return answer;
+}
+
+// ───────────── My MIHE (student portal) ─────────────
+// Every action checks self.portal; the services take the student id from the session only.
+const ME = ["/me"];
+
+export async function withdrawUnitAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const code = str(20).parse(fd.get("unit_code"));
+    const timing = await portal.withdrawUnit(u, code);
+    return timing === "before_census"
+      ? `Withdrawn from ${code}. It was before census, so this unit will not be charged.`
+      : `Withdrawn from ${code}. No fail grade is recorded; fees for this unit still apply.`;
+  }, ME);
+}
+
+export async function enrolNextAction() {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const r = await portal.enrolNextPeriod(u);
+    return `Enrolled in ${r.units.join(", ")} for ${r.period}.`;
+  }, ME);
+}
+
+export async function switchClassAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const a = await portal.switchActivity(u, str(40).parse(fd.get("activity_id")));
+    return `Your ${a.unit_code} ${a.kind} is now ${["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][a.weekday]} ${a.starts}.`;
+  }, ME);
+}
+
+export async function studentTaskAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const id = str(60).parse(fd.get("task_id"));
+    const op = z.enum(["done", "undo", "respond"]).parse(fd.get("op"));
+    if (op === "respond") return `Done: ${await portal.respondToTask(u, id)}.`;
+    const title = await portal.setTaskDone(u, id, op === "done");
+    return op === "done" ? `Completed: ${title}.` : `Moved back to current: ${title}.`;
+  }, ME);
+}
+
+export async function addStudentTaskAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const due = (fd.get("due") as string | null)?.trim() || null;
+    await portal.addPersonalTask(u, str(160).parse(fd.get("title")), due ? z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use a valid date.").parse(due) : null);
+    return "Task added.";
+  }, ME);
+}
+
+export async function readAnnouncementsAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const id = (fd.get("id") as string | null) || undefined;
+    await portal.markAnnouncementsRead(u, id);
+    return id ? "Marked as read." : "All announcements marked as read.";
+  }, ME);
+}
+
+export async function rsvpAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const r = await portal.toggleRsvp(u, str(40).parse(fd.get("event_id")));
+    return r.going ? `You're going to ${r.title}.` : `RSVP cancelled for ${r.title}.`;
+  }, ME);
+}
+
+export async function wellbeingAction(_: ActionState, fd: FormData) {
+  return run(async () => {
+    const u = await assertPermission("self.portal");
+    const r = await portal.checkIn(u, z.coerce.number().int().min(1).max(5).parse(fd.get("mood")));
+    return r.suggestSupport
+      ? "Thanks for checking in. It sounds like a hard stretch: Student Services can help, and it's free and confidential."
+      : "Thanks for checking in. Only you can see this.";
+  }, ME);
 }

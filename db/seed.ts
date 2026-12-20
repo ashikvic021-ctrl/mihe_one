@@ -6,6 +6,7 @@
  */
 import type { PGlite } from "@electric-sql/pglite";
 import { WORKFLOWS } from "./workflows";
+import { seedPortal } from "./portal-seed";
 import { publishEvent, type Queryable } from "@/lib/workflow/engine";
 
 function rng(seed: number) {
@@ -248,5 +249,6 @@ export async function seed(db: PGlite) {
       ('procurement','Purchase 12 replacement lab monitors','Quote attached from preferred supplier (synthetic).',540000,'approvals.general','u-itf'),
       ('agent','Approve agency: Pearl Coast Advisers','Referee checks complete; due diligence file ready for decision.',null,'approvals.general','u-cmp')`);
     await t.query(`insert into audit_log(actor_label, action, detail) values ('System','demo.seeded', '{"note":"Synthetic demonstration data loaded"}')`);
+    await seedPortal(t);
   });
 }

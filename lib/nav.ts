@@ -9,9 +9,25 @@ export type NavGroup = { label: string; items: NavItem[] };
  * (see lib/modules.ts), so the sidebar never links to an empty page.
  */
 export const NAV: NavGroup[] = [
+  { label: "My MIHE", items: [
+    { href: "/me", label: "Dashboard", icon: "home", studentOnly: true },
+    { href: "/me/tasks", label: "Tasks", icon: "check", studentOnly: true },
+    { href: "/me/news", label: "Announcements", icon: "megaphone", studentOnly: true },
+  ] },
+  { label: "My study", items: [
+    { href: "/me/study", label: "Study plan", icon: "graduation", studentOnly: true },
+    { href: "/me/timetable", label: "Timetable", icon: "calendar", studentOnly: true },
+    { href: "/me/results", label: "Results", icon: "chart", studentOnly: true },
+  ] },
+  { label: "My records", items: [
+    { href: "/me/fees", label: "Fees", icon: "wallet", studentOnly: true },
+  ] },
+  { label: "Campus life", items: [
+    { href: "/me/events", label: "Events", icon: "ticket", studentOnly: true },
+    { href: "/me/help", label: "Help and requests", icon: "life-buoy", studentOnly: true },
+  ] },
   { label: "Overview", items: [
     { href: "/", label: "Command Centre", icon: "gauge", permission: "command.view" },
-    { href: "/me", label: "My MIHE", icon: "home", studentOnly: true },
     { href: "/tasks", label: "Tasks", icon: "check", staffOnly: true },
     { href: "/approvals", label: "Approvals", icon: "stamp", staffOnly: true },
   ] },
@@ -40,4 +56,4 @@ export function navFor(role: string, permissions: readonly string[]): NavGroup[]
   })).filter((g) => g.items.length > 0);
 }
 
-export const isActive = (href: string, pathname: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
+export const isActive = (href: string, pathname: string) => (href === "/" || href === "/me" ? pathname === href : pathname === href || pathname.startsWith(href + "/"));

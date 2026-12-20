@@ -74,3 +74,14 @@ Scheduled daily: for each obligation due within 30 days, creates a task for its 
 - **Steps:**
   1. Create task — “Compliance deadline in {{payload.days_left}} days: {{payload.title}}”
 
+## Unit withdrawal follow-up (`registry.unit_withdrawal`)
+
+When a student withdraws from a unit in My MIHE: Registry checks the record and fee adjustment, and the student gets a confirmation. It never changes fees or grades by itself.
+
+- **Trigger:** `enrolment.unit_withdrawn`
+- **Authority level:** L3
+- **Owner:** academic
+- **Steps:**
+  1. Create task — “Confirm unit withdrawal: {{payload.student_name}} from {{payload.unit_code}}”
+  2. Send notification — “You have withdrawn from {{payload.unit_code}}”
+

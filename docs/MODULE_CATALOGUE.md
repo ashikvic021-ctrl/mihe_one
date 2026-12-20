@@ -24,10 +24,10 @@ _Generated from `lib/modules.ts` by `npm run docs`. Status is honest: "live" mea
 |---|---|---|---|---|
 | 08 | Student Information Management | ✅ Stage 1 live | R3 | Student 360 with field-level permissions; the approved SIS stays authoritative. |
 | 09 | Orientation & Onboarding | 🟡 Foundation | R3 | Enrolment → onboarding workflow (tasks, mocked Moodle sync, welcome). |
-| 10 | Curriculum & Course Management | ⚪ Planned | R3 | Accredited courses, versions, units, prerequisites. |
-| 11 | Timetable & Scheduling | ⚪ Planned | R3 | Classes, rooms, clash prevention, exams. |
+| 10 | Curriculum & Course Management | 🟡 Foundation | R3 | Units, prerequisites and per-student study plans (synthetic BIT course) behind My MIHE self-enrolment. Staff course management, versions and accreditation are Release 3. |
+| 11 | Timetable & Scheduling | 🟡 Foundation | R3 | Class activities, student class registration with clash and seat checks in My MIHE. Staff scheduling, rooms optimisation and exams are Release 3. |
 | 12 | LMS (Moodle) Integration | 🟡 Foundation | R3 | Mock adapter with health and failure handling; real Moodle web services later. |
-| 13 | Assessment & Examinations | ⚪ Planned | R3 | Schedules, moderation, results approval, integrity cases. |
+| 13 | Assessment & Examinations | 🟡 Foundation | R3 | Assessment items, weights, marks and GPA shown to students. Moderation, results approval and integrity cases are Release 3. |
 | 14 | Academic Progress & Retention | ✅ Stage 1 live | R3 | Lecturer alerts → adviser outreach tasks. Never automatic penalties. |
 | 15 | Graduation & Alumni | ⚪ Planned | R5 | Eligibility, documents, verification, alumni. |
 
@@ -38,7 +38,7 @@ _Generated from `lib/modules.ts` by `npm run docs`. Status is honest: "live" mea
 | 16 | MIHE Connect Service Management | ✅ Stage 1 live | R1 | Service catalogue, cases, routing, SLAs, notes, student-visible progress. |
 | 17 | Wellbeing & Accessibility | 🟡 Foundation | R3 | Sensitive case categories and confidential interventions with separate permissions. |
 | 18 | Library & Academic Skills | ⚪ Planned | R3 | Workshops, appointments, resources. |
-| 19 | Careers & Community | ⚪ Planned | R5 | Internships, mentoring, clubs, events. |
+| 19 | Careers & Community | 🟡 Foundation | R5 | Campus events with RSVP and capacity in My MIHE. Internships, mentoring and clubs are Release 5. |
 | 20 | Complaints, Appeals & Feedback | 🟡 Foundation | R3 | Restricted complaint category routed to Governance. Full procedure Release 3. |
 
 ## MIHE Corporate — Finance, HR and procurement
@@ -77,4 +77,4 @@ _Generated from `lib/modules.ts` by `npm run docs`. Status is honest: "live" mea
 |---|---|---|---|---|
 | 02 | Business Intelligence & Reporting | ⚪ Planned | R5 | Custom reports, cohort analytics, scheduled reports. |
 
-**Totals:** 8 live · 10 foundation · 12 planned.
+**Totals:** 8 live · 14 foundation · 8 planned.

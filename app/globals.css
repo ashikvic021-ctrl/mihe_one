@@ -213,6 +213,8 @@ summary::-webkit-details-marker { display: none; }
 .animate-grow-x { transform-origin: left; animation: grow-x 800ms var(--ease-out-quint) both; animation-delay: calc(150ms + var(--i, 0) * 60ms); }
 .live-dot { animation: live-pulse 2s ease-out infinite; }
 .animate-bump { animation: bump 320ms var(--ease-out-quint); }
+@keyframes ring-draw { from { stroke-dashoffset: var(--ring-from); } }
+.ring-draw { animation: ring-draw 900ms var(--ease-out-quint) both; animation-delay: 150ms; }
 .lift { transition: transform 180ms var(--ease-out-quint), box-shadow 180ms var(--ease-out-quint), border-color 180ms; }
 .lift:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(14 33 64 / 0.05), 0 28px 60px -32px rgb(14 33 64 / 0.35); border-color: #c9d6ec; }
 .dark .lift:hover { box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.7); }

@@ -9,7 +9,8 @@ async function signIn(page: Page, user: string) {
 
 test("student asks for help and staff can work the case", async ({ page }) => {
   await signIn(page, "u-stu");
-  await expect(page.getByRole("heading", { name: "Hi Alex" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /(Good morning|Good afternoon|Good evening), Alex/ })).toBeVisible();
+  await page.goto("/me/help");
   await page.getByLabel("What do you need help with?").selectOption("it");
   await page.getByLabel("Subject").fill("E2E: cannot reach Moodle");
   await page.getByLabel("Details").fill("Login loops back to the sign-in page.");
@@ -85,4 +86,23 @@ test("command palette searches within permissions", async ({ page }) => {
   await page.getByRole("combobox", { name: "Search", exact: true }).fill("Alex Smith");
   await expect(page.getByRole("option", { name: /Student.*Alex Smith/ })).toBeVisible();
   await page.keyboard.press("Escape");
+});
+
+test("student portal: accept the agreement, enrol, and change a class without clashes", async ({ page }) => {
+  await signIn(page, "u-stu");
+  await expect(page.getByRole("heading", { name: "Needs your attention" })).toBeVisible();
+  await page.goto("/me/study");
+  await page.getByRole("button", { name: "Enrol in planned units" }).click();
+  await expect(page.getByText(/Complete this task first: Accept the updated Student Agreement/)).toBeVisible();
+  await page.goto("/me");
+  await page.getByRole("button", { name: "Review and accept" }).click();
+  await expect(page.getByText(/Done: Accept the updated Student Agreement/)).toBeVisible();
+  await page.goto("/me/study");
+  await page.getByRole("button", { name: "Enrol in planned units" }).click();
+  await expect(page.getByText(/Enrolled in ICT204, ICT205, ICT206, ICT207/)).toBeVisible();
+
+  await page.goto("/me/timetable");
+  await expect(page.getByText("Clashes with ICT201 tutorial")).toBeVisible();
+  await page.getByRole("button", { name: "Switch to this time" }).first().click();
+  await expect(page.getByText(/is now (Monday|Tuesday|Wednesday|Thursday|Friday)/)).toBeVisible();
 });
