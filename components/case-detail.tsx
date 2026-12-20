@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Badge, Card, CardHeader, StatusBadge, inputClass } from "@/components/ui";
+import { Lock } from "lucide-react";
+import { Eyebrow, Priority, RecordHeader, Status, cx, checkboxClass } from "@/components/ui";
 import { ActionForm, Submit } from "@/components/action-form";
 import { addCaseNoteAction, setCaseStatusAction } from "@/app/actions";
 import { when, relative } from "@/lib/format";
@@ -8,62 +9,75 @@ import type { getCase } from "@/lib/services/connect";
 export function CaseDetail({ data, canManage, student }: { data: NonNullable<Awaited<ReturnType<typeof getCase>>>; canManage: boolean; student: boolean }) {
   const c = data.case;
   const open = !["resolved", "closed"].includes(c.status);
+  const breached = open && new Date(c.due_at) < new Date();
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="space-y-6">
-        <Card className="p-5">
-          <div className="flex flex-wrap items-center gap-2"><StatusBadge status={c.status} /><StatusBadge status={c.priority} />{c.sensitive && <Badge tone="warn">Confidential category</Badge>}</div>
-          <h2 className="mt-3 text-lg font-semibold text-ink">{c.subject}</h2>
-          <p className="mt-2 whitespace-pre-wrap text-sm text-ink-2">{c.description}</p>
-        </Card>
-        <Card>
-          <CardHeader title="Conversation" description={student ? "Messages between you and MIHE staff" : "Internal notes are never shown to the student"} />
-          <ul className="divide-y divide-line">
-            {data.notes.length === 0 && <li className="px-5 py-6 text-sm text-ink-3">No messages yet.</li>}
-            {data.notes.map((n) => (
-              <li key={n.id} className="px-5 py-3">
-                <p className="text-xs text-ink-3">{n.author ?? "MIHE"} · {when(n.created_at)} {n.internal && <Badge tone="warn" className="ml-1">Internal</Badge>}</p>
-                <p className="mt-1 whitespace-pre-wrap text-sm text-ink">{n.body}</p>
-              </li>
-            ))}
-          </ul>
+    <>
+      <RecordHeader title={c.subject} identifier={c.number} kicker={student ? "Your request" : c.category} status={<Status status={c.status} />}
+        actions={canManage && open && (
+          <ActionForm action={setCaseStatusAction} className="flex flex-wrap gap-2">
+            <input type="hidden" name="id" value={c.id} />
+            {c.status !== "in_progress" && <Submit variant="secondary" name="status" value="in_progress">Take &amp; start</Submit>}
+            {c.status !== "awaiting_student" && <Submit variant="secondary" name="status" value="awaiting_student">Awaiting student</Submit>}
+            <Submit variant="primary" name="status" value="resolved">Resolve</Submit>
+          </ActionForm>
+        )}
+        meta={[
+          { label: "Team", value: c.assigned_team },
+          ...(!student ? [{ label: "Priority", value: <Priority value={c.priority} /> }] : []),
+          { label: "Opened", value: when(c.created_at) },
+          open ? { label: "Reply due", value: <span className={cx(breached && "font-medium text-bad")}>{when(c.due_at)} · {relative(c.due_at)}</span> } : { label: "Resolved", value: when(c.resolved_at) },
+        ]} />
+
+      <div className="grid gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0 max-w-3xl">
+          <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">{c.description}</p>
+
+          <h2 className="mb-1 mt-10 text-[15px] font-semibold text-ink">Conversation</h2>
+          <p className="mb-4 text-xs text-ink-3">{student ? "Messages between you and MIHE staff." : "Internal notes are never shown to the student."}</p>
+          {data.notes.length === 0 ? <p className="py-2 text-[13px] text-ink-3">No messages yet.</p> : (
+            <ol className="space-y-3">
+              {data.notes.map((n) => (
+                <li key={n.id} className={cx("rounded-lg border px-4 py-3", n.internal ? "border-dashed border-warn/40 bg-warn-bg/40" : "border-line bg-surface")}>
+                  <p className="flex flex-wrap items-center gap-x-2 text-xs text-ink-3">
+                    <span className="font-medium text-ink-2">{n.author ?? "MIHE"}</span>{when(n.created_at)}
+                    {n.internal && <span className="inline-flex items-center gap-1 text-warn-ink"><Lock className="size-3" />Internal</span>}
+                  </p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-[13.5px] text-ink">{n.body}</p>
+                </li>
+              ))}
+            </ol>
+          )}
           {(student || canManage) && (
-            <ActionForm action={addCaseNoteAction} resetOnSuccess className="border-t border-line p-5">
+            <ActionForm action={addCaseNoteAction} resetOnSuccess className="mt-4 rounded-lg border border-line bg-surface p-3 focus-within:border-teal/60">
               <input type="hidden" name="id" value={c.id} />
-              <textarea name="body" required rows={3} className={`${inputClass} h-auto py-2`} placeholder={student ? "Reply to MIHE…" : "Add a note…"} aria-label="Message" />
-              <div className="mt-2 flex items-center gap-3">
+              <label htmlFor="note-body" className="sr-only">Message</label>
+              <textarea id="note-body" name="body" required rows={3} className="field-input min-h-16 w-full resize-y bg-transparent px-1 py-1 text-[13px] leading-relaxed text-ink placeholder:text-ink-4 focus:outline-none" placeholder={student ? "Reply to MIHE…" : "Add a note…"} />
+              <div className="mt-2 flex items-center justify-end gap-3">
+                {!student && <label className="mr-auto flex items-center gap-1.5 text-xs text-ink-2"><input type="checkbox" name="internal" defaultChecked className={checkboxClass} /> Internal only</label>}
                 <Submit size="sm">{student ? "Send reply" : "Add note"}</Submit>
-                {!student && <label className="flex items-center gap-1.5 text-xs text-ink-2"><input type="checkbox" name="internal" defaultChecked /> Internal only</label>}
               </div>
             </ActionForm>
           )}
-        </Card>
-      </div>
-      <div className="space-y-6">
-        <Card className="p-5 text-sm">
-          <dl className="grid grid-cols-[100px_1fr] gap-y-2">
-            <dt className="text-ink-3">Category</dt><dd className="text-ink">{c.category}</dd>
-            <dt className="text-ink-3">Team</dt><dd className="text-ink">{c.assigned_team}</dd>
-            {!student && <><dt className="text-ink-3">Student</dt><dd>{c.student_id ? <Link className="text-teal" href={`/students/${c.student_id}`}>{c.student_name}</Link> : "—"}</dd></>}
-            <dt className="text-ink-3">Opened</dt><dd className="text-ink">{when(c.created_at)}</dd>
-            <dt className="text-ink-3">{open ? "Due" : "Resolved"}</dt><dd className="text-ink">{open ? `${when(c.due_at)} (${relative(c.due_at)})` : when(c.resolved_at)}</dd>
-          </dl>
-          {canManage && open && (
-            <ActionForm action={setCaseStatusAction} className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-              <input type="hidden" name="id" value={c.id} />
-              {c.status !== "in_progress" && <Submit size="sm" variant="secondary" name="status" value="in_progress">Take &amp; start</Submit>}
-              {c.status !== "awaiting_student" && <Submit size="sm" variant="secondary" name="status" value="awaiting_student">Awaiting student</Submit>}
-              <Submit size="sm" variant="accent" name="status" value="resolved">Resolve</Submit>
-            </ActionForm>
+        </div>
+
+        <aside className="space-y-6 xl:border-l xl:border-line xl:pl-8" aria-label="Case context">
+          <div>
+            <Eyebrow className="mb-2">Details</Eyebrow>
+            <dl className="space-y-2 text-[13px]">
+              <div className="flex justify-between gap-3"><dt className="text-ink-3">Category</dt><dd className="flex items-center gap-1 text-right text-ink">{c.sensitive && <Lock className="size-3 text-warn-ink" aria-label="Confidential" />}{c.category}</dd></div>
+              {!student && <div className="flex justify-between gap-3"><dt className="text-ink-3">Student</dt><dd className="text-right">{c.student_id ? <Link className="font-medium text-teal-strong hover:underline" href={`/students/${c.student_id}`}>{c.student_name}</Link> : "—"}</dd></div>}
+              {!student && <div className="flex justify-between gap-3"><dt className="text-ink-3">Assignee</dt><dd className="text-right text-ink">{c.assignee_name ?? "Unassigned"}</dd></div>}
+            </dl>
+          </div>
+          {data.tasks.length > 0 && (
+            <div className="border-t border-line pt-5">
+              <Eyebrow className="mb-2">Linked tasks</Eyebrow>
+              <ul className="space-y-2.5">{data.tasks.map((t) => <li key={t.id} className="text-[13px]"><p className="text-ink">{t.title}</p><p className="mt-0.5 flex items-center gap-2 text-xs text-ink-3"><Status status={t.status} className="text-xs" />{t.team}</p></li>)}</ul>
+              <p className="mt-3 text-xs text-ink-3">Created by Automation Studio.</p>
+            </div>
           )}
-        </Card>
-        {data.tasks.length > 0 && (
-          <Card>
-            <CardHeader title="Linked tasks" description="Created by MIHE Automate" />
-            <ul className="divide-y divide-line">{data.tasks.map((t) => <li key={t.id} className="flex items-center justify-between gap-2 px-5 py-2.5 text-sm"><span className="text-ink">{t.title}</span><StatusBadge status={t.status} /></li>)}</ul>
-          </Card>
-        )}
+        </aside>
       </div>
-    </div>
+    </>
   );
 }

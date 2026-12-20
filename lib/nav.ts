@@ -3,27 +3,30 @@ import type { Permission } from "@/lib/auth/permissions";
 export type NavItem = { href: string; label: string; icon: string; permission?: Permission; studentOnly?: boolean; staffOnly?: boolean };
 export type NavGroup = { label: string; items: NavItem[] };
 
+/**
+ * Institutional navigation. Groups follow how MIHE is organised, not how the code is.
+ * Only routes that exist appear: Academic Operations and Human Resources join when their modules ship
+ * (see lib/modules.ts), so the sidebar never links to an empty page.
+ */
 export const NAV: NavGroup[] = [
-  { label: "Workspace", items: [
+  { label: "Overview", items: [
     { href: "/", label: "Command Centre", icon: "gauge", permission: "command.view" },
     { href: "/me", label: "My MIHE", icon: "home", studentOnly: true },
-    { href: "/tasks", label: "My tasks", icon: "check", staffOnly: true },
+    { href: "/tasks", label: "Tasks", icon: "check", staffOnly: true },
     { href: "/approvals", label: "Approvals", icon: "stamp", staffOnly: true },
-    { href: "/intelligence", label: "MIHE Intelligence", icon: "sparkles", staffOnly: true },
   ] },
-  { label: "Growth", items: [{ href: "/admissions", label: "Admissions", icon: "user-plus", permission: "admissions.view" }] },
-  { label: "Academic", items: [{ href: "/students", label: "Student 360", icon: "graduation", permission: "students.view" }] },
-  { label: "Connect", items: [{ href: "/connect", label: "Service desk", icon: "life-buoy", permission: "connect.view" }] },
-  { label: "Corporate", items: [{ href: "/finance", label: "Student finance", icon: "wallet", permission: "students.finance" }] },
-  { label: "Campus", items: [{ href: "/campus", label: "Assets & work orders", icon: "building", permission: "campus.view" }] },
-  { label: "Governance", items: [
+  { label: "Growth & Admissions", items: [{ href: "/admissions", label: "Admissions", icon: "user-plus", permission: "admissions.view" }] },
+  { label: "Student Management", items: [{ href: "/students", label: "Students", icon: "graduation", permission: "students.view" }] },
+  { label: "Student Services", items: [{ href: "/connect", label: "Service desk", icon: "life-buoy", permission: "connect.view" }] },
+  { label: "Finance", items: [{ href: "/finance", label: "Student finance", icon: "wallet", permission: "students.finance" }] },
+  { label: "Campus Operations", items: [{ href: "/campus", label: "Assets & work orders", icon: "building", permission: "campus.view" }] },
+  { label: "Compliance & Governance", items: [
     { href: "/governance", label: "Compliance & risk", icon: "shield", permission: "governance.view" },
     { href: "/audit", label: "Audit trail", icon: "scroll", permission: "audit.view" },
   ] },
-  { label: "Platform", items: [
-    { href: "/automate", label: "MIHE Automate", icon: "workflow", permission: "automate.view" },
-    { href: "/modules", label: "Module catalogue", icon: "grid", staffOnly: true },
-  ] },
+  { label: "Automation", items: [{ href: "/automate", label: "Automation Studio", icon: "workflow", permission: "automate.view" }] },
+  { label: "Intelligence", items: [{ href: "/intelligence", label: "MIHE Intelligence", icon: "sparkles", staffOnly: true }] },
+  { label: "Settings", items: [{ href: "/modules", label: "Modules", icon: "grid", staffOnly: true }] },
 ];
 
 export function navFor(role: string, permissions: readonly string[]): NavGroup[] {
@@ -36,3 +39,5 @@ export function navFor(role: string, permissions: readonly string[]): NavGroup[]
     }),
   })).filter((g) => g.items.length > 0);
 }
+
+export const isActive = (href: string, pathname: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));

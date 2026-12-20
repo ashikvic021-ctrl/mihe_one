@@ -34,7 +34,7 @@ export async function search(user: SessionUser, q: string): Promise<SearchHit[]>
     for (const o of await rows<{ id: string; title: string }>(`select id, title from obligations where title ilike $1 or id ilike $1 limit 4`, [like]))
       hits.push({ kind: "Obligation", title: o.title, sub: o.id, href: `/governance#${o.id}` });
     for (const r of await rows<{ id: string; title: string }>(`select id, title from risks where title ilike $1 or id ilike $1 limit 4`, [like]))
-      hits.push({ kind: "Risk", title: r.title, sub: r.id, href: `/governance#${r.id}` });
+      hits.push({ kind: "Risk", title: r.title, sub: r.id, href: `/governance?tab=risks#${r.id}` });
   }
   if (has(user, "admissions.view")) {
     for (const a of await rows<{ id: string; applicant_name: string; stage: string }>(`select id, applicant_name, stage from applications where applicant_name ilike $1 or id ilike $1 limit 5`, [like]))
@@ -42,7 +42,7 @@ export async function search(user: SessionUser, q: string): Promise<SearchHit[]>
   }
   if (has(user, "automate.view")) {
     for (const w of await rows<{ id: string; name: string }>(`select id, name from workflow_definitions where name ilike $1 or id ilike $1 limit 4`, [like]))
-      hits.push({ kind: "Workflow", title: w.name, sub: w.id, href: `/automate#${w.id}` });
+      hits.push({ kind: "Workflow", title: w.name, sub: w.id, href: `/automate?wf=${w.id}` });
   }
   return hits;
 }

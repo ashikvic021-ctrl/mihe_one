@@ -14,12 +14,13 @@ const STUDENT_BASE = `select s.id, s.full_name, s.email, p.name programme, p.cod
                         from students s join programmes p on p.id = s.programme_id join campuses c on c.id = s.campus_id
                         left join users u on u.id = s.adviser_id left join agencies a on a.id = s.agency_id`;
 
-export async function listStudents(filter: { q?: string; standing?: string; programme?: string; page?: number }) {
+export async function listStudents(filter: { q?: string; standing?: string; programme?: string; campus?: string; page?: number }) {
   const where: string[] = ["true"];
   const params: unknown[] = [];
   if (filter.q) { params.push(`%${filter.q}%`); where.push(`(s.full_name ilike $${params.length} or s.id ilike $${params.length} or s.email ilike $${params.length})`); }
   if (filter.standing) { params.push(filter.standing); where.push(`s.academic_standing = $${params.length}`); }
   if (filter.programme) { params.push(filter.programme); where.push(`p.code = $${params.length}`); }
+  if (filter.campus) { params.push(filter.campus); where.push(`s.campus_id = $${params.length}`); }
   const page = Math.max(1, filter.page ?? 1);
   const total = (await one<{ n: number }>(`select count(*)::int n from students s join programmes p on p.id = s.programme_id where ${where.join(" and ")}`, params))!.n;
   const list = await rows<StudentRow>(`${STUDENT_BASE} where ${where.join(" and ")} order by s.full_name limit 25 offset ${(page - 1) * 25}`, params);

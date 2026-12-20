@@ -71,7 +71,10 @@ test("roles are enforced on the server", async ({ page }) => {
     await expect(page).toHaveURL(path === "/" ? /\/tasks/ : /\/denied/);
   }
   await page.goto("/students/MIHE-260041");
-  await expect(page.getByText("Restricted. Your role cannot read confidential wellbeing notes.")).toBeVisible();
+  await expect(page.getByText("Fee information is restricted for your role.")).toBeVisible();
+  await page.getByRole("link", { name: /^Support/ }).click();
+  await expect(page.getByText("Restricted. Your role cannot read confidential wellbeing notes.").first()).toBeVisible();
+  await page.goto("/students/MIHE-260041?tab=finance");
   await expect(page.getByText("Fee information is restricted for your role.")).toBeVisible();
 });
 
@@ -79,7 +82,7 @@ test("command palette searches within permissions", async ({ page }) => {
   await signIn(page, "u-ssa");
   await page.goto("/students");
   await page.keyboard.press("Control+k");
-  await page.getByRole("textbox", { name: "Search", exact: true }).fill("Alex Smith");
+  await page.getByRole("combobox", { name: "Search", exact: true }).fill("Alex Smith");
   await expect(page.getByRole("option", { name: /Student.*Alex Smith/ })).toBeVisible();
   await page.keyboard.press("Escape");
 });

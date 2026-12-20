@@ -14,6 +14,7 @@
 - MIHE Automate: 6 workflows, idempotent events, executions with step logs, approval pause/resume, failure parking and retry, pause/resume switches, integration health simulation.
 - MIHE Intelligence (L1): 8 grounded question types with sources, permission-aware, audited.
 - Module catalogue with honest status for all 30 modules.
+- Interface redesign (Dec 2026): new design tokens and component library, institutional navigation with collapsible groups, compact header (breadcrumbs, quick-create, tasks, approvals, notifications, account menu, theme), contextual MIHE Intelligence side panel, operational DataTable (search, filters, sort, column visibility, density, selection, CSV export of visible rows), tabbed Student 360 with context panel, admissions board/table switch, Automation Studio workflow canvas, loading/error/not-found states, mobile navigation drawer. See [REDESIGN_STRATEGY.md](REDESIGN_STRATEGY.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Mocked or simulated (clearly labelled)
 
@@ -24,7 +25,8 @@ All integrations (Moodle, SIS, accounting, email, PRISMS); email/SMS notificatio
 - Demo sign-in instead of SSO/MFA; no rate limiting; no CSP nonce.
 - Roles are global (no campus/department scoping or delegations yet).
 - Complaint and wellbeing categories share one `connect.sensitive` permission (category-level access arrives in R3).
-- No REST/OpenAPI layer, no document vault, no visual workflow builder, no timer/scheduled runner (deadline scan is triggered manually).
+- No REST/OpenAPI layer, no document vault, no visual workflow *editor* (the Automation Studio canvas is read-only), no timer/scheduled runner (deadline scan is triggered manually).
 - Workflow definitions are versioned in place (no version history table yet).
 - Charts are simple; BI module not started.
-- Accessibility not yet audited with automated tools or assistive-technology testing.
+- Accessibility: axe-core (WCAG 2.2 A/AA rules) reports no violations on the main pages in light and dark themes; assistive-technology testing with real screen-reader users is still to do.
+- Not yet built from the redesign brief (need data or service changes): campus switcher (services are not campus-scoped), server-stored shared saved views, bulk actions beyond CSV export, application detail and agent profile pages, workflow drafts/version history/simulation, autosave of drafts.

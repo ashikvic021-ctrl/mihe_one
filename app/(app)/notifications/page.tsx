@@ -1,37 +1,36 @@
 import { requireUser } from "@/lib/auth/session";
 import { listNotifications } from "@/lib/services/work";
-import { Badge, Card, Empty, PageHeader } from "@/components/ui";
+import { Empty, PageHeader, cx, buttonClass } from "@/components/ui";
 import { markAllReadAction } from "@/app/actions";
-import { relative } from "@/lib/format";
+import { relative, when } from "@/lib/format";
 
 export const metadata = { title: "Notifications" };
 
 export default async function NotificationsPage() {
   const user = await requireUser();
   const list = await listNotifications(user);
+  const unread = list.filter((n) => !n.read_at).length;
   return (
-    <>
-      <PageHeader title="Notifications" description="In-app notifications. Email and SMS are simulated in this stage — nothing is sent outside MIHE ONE."
-        actions={<form action={markAllReadAction}><button className="text-sm font-medium text-teal">Mark all as read</button></form>} />
-      <Card>
-        {list.length === 0 ? <Empty title="No notifications" /> : (
-          <ul className="divide-y divide-line">
-            {list.map((n) => (
-              <li key={n.id} className="flex items-start gap-3 px-5 py-3">
-                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-teal"}`} aria-label={n.read_at ? "Read" : "Unread"} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ink">{n.title}</p>
-                  <p className="text-sm text-ink-3">{n.body}</p>
-                </div>
-                <div className="text-right">
-                  {n.channel !== "in_app" && <Badge>{n.channel.replace("_simulated", " (simulated)")}</Badge>}
-                  <p className="mt-1 text-xs text-ink-3">{relative(n.created_at)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-    </>
+    <div className="max-w-3xl">
+      <PageHeader title="Notifications" meta={<span>{unread ? `${unread} unread` : "All caught up"} · email and SMS are simulated in this stage</span>}
+        actions={unread > 0 && <form action={markAllReadAction}><button className={buttonClass("secondary")}>Mark all as read</button></form>} />
+      {list.length === 0 ? <Empty title="No notifications" /> : (
+        <ul className="divide-y divide-line border-y border-line">
+          {list.map((n) => (
+            <li key={n.id} className={cx("flex items-start gap-3 py-3.5", !n.read_at && "")}>
+              <span className={cx("mt-[7px] size-1.5 shrink-0 rounded-full", n.read_at ? "bg-transparent" : "bg-teal")} aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className={cx("text-[13.5px] text-ink", !n.read_at && "font-medium")}>{n.title}<span className="sr-only">{n.read_at ? " (read)" : " (unread)"}</span></p>
+                <p className="mt-0.5 text-[13px] text-ink-3">{n.body}</p>
+              </div>
+              <div className="shrink-0 text-right text-xs text-ink-3">
+                <p title={when(n.created_at)}>{relative(n.created_at)}</p>
+                {n.channel !== "in_app" && <p className="mt-0.5 text-ink-4">{n.channel.replace("_simulated", " · simulated")}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

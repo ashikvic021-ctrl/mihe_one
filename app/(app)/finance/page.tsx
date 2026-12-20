@@ -1,32 +1,52 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/session";
 import { financeOverview } from "@/lib/services/records";
-import { Card, CardHeader, PageHeader, SyntheticNote, Table } from "@/components/ui";
-import { aud, day } from "@/lib/format";
+import { Metric, Note, PageHeader } from "@/components/ui";
+import { DataTable, type Row } from "@/components/data-table";
+import { aud, day, requestTime } from "@/lib/format";
 
 export const metadata = { title: "Student finance" };
 
 export default async function FinancePage() {
   await requirePermission("students.finance");
   const f = await financeOverview();
-  const billed = Number(f.totals.billed), paid = Number(f.totals.paid);
+  const billed = Number(f.totals.billed), paid = Number(f.totals.paid), overdue = Number(f.totals.overdue);
+  const now = requestTime();
   return (
     <>
-      <PageHeader eyebrow="MIHE Corporate" title="Student finance" description="Fee accounts for Trimester 3, 2026. The accounting system remains the ledger of record; refunds always need a second finance approver." actions={<SyntheticNote />} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        {[["Billed", aud(billed)], ["Collected", `${aud(paid)} (${((paid / billed) * 100).toFixed(1)}%)`], ["Overdue", `${aud(Number(f.totals.overdue))} · ${f.totals.overdue_n} invoices`]].map(([l, v]) => (
-          <Card key={l} className="p-4"><p className="text-xs text-ink-3">{l}</p><p className="mt-1 text-xl font-semibold text-ink tabular">{v}</p></Card>
-        ))}
-      </div>
-      <Card>
-        <CardHeader title="Overdue invoices" description="Open a student to request a refund or see their account" />
-        <Table>
-          <thead><tr><th>Invoice</th><th>Student</th><th>Due</th><th className="text-right">Balance</th></tr></thead>
-          <tbody>{f.overdue.map((i) => (
-            <tr key={i.id}><td className="font-mono text-xs">{i.id}</td><td><Link href={`/students/${i.student_id}`} className="text-ink hover:text-teal">{i.full_name}</Link></td><td className="text-xs text-bad">{day(i.due_on)}</td><td className="text-right tabular">{aud(Number(i.balance))}</td></tr>
-          ))}</tbody>
-        </Table>
-      </Card>
+      <PageHeader title="Student finance" meta={<span>Trimester 3, 2026 fee accounts</span>} />
+      <section aria-label="Summary" className="mb-8 grid grid-cols-2 gap-6 border-y border-line py-5 sm:grid-cols-4">
+        <Metric size="lg" label="Billed" value={aud(billed)} />
+        <Metric size="lg" label="Collected" value={aud(paid)} sub={`${((paid / Math.max(billed, 1)) * 100).toFixed(1)}% of billed`} />
+        <Metric size="lg" label="Outstanding" value={aud(billed - paid)} />
+        <Metric size="lg" label="Overdue" value={aud(overdue)} sub={`${f.totals.overdue_n} invoices past due`} tone={f.totals.overdue_n ? "warn" : undefined} />
+      </section>
+      <h2 className="mb-3 text-[17px] font-semibold text-ink">Overdue invoices</h2>
+      <DataTable id="overdue-invoices" label="Overdue invoices" exportName="overdue-invoices" selectable
+        columns={[
+          { key: "student", label: "Student", hideable: false },
+          { key: "invoice", label: "Invoice" },
+          { key: "due", label: "Due" },
+          { key: "days", label: "Days overdue", align: "right" },
+          { key: "balance", label: "Balance", align: "right" },
+        ]}
+        rows={f.overdue.map((i): Row => {
+          const days = Math.floor((now - new Date(i.due_on).getTime()) / 86_400_000);
+          return {
+            id: i.id,
+            tone: days > 30 ? "bad" : undefined,
+            text: { student: i.full_name, invoice: i.id, due: day(i.due_on), days: String(days), balance: (Number(i.balance) / 100).toFixed(2) },
+            sort: { due: new Date(i.due_on).getTime(), days, balance: Number(i.balance) },
+            cells: {
+              student: <Link href={`/students/${i.student_id}?tab=finance`} className="font-medium text-ink hover:text-teal-strong">{i.full_name}</Link>,
+              invoice: <span className="font-mono text-xs text-ink-3">{i.id}</span>,
+              due: <span className="text-ink-2">{day(i.due_on)}</span>,
+              days: <span className={days > 30 ? "font-medium text-bad" : "text-ink-2"}>{days}</span>,
+              balance: <span className="font-medium text-ink">{aud(Number(i.balance))}</span>,
+            },
+          };
+        })} />
+      <div className="mt-4"><Note>The accounting system remains the ledger of record. Open a student to request a refund; refunds always need a second finance approver.</Note></div>
     </>
   );
 }

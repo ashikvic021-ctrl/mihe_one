@@ -22,7 +22,7 @@ No database or services to set up: the app runs real PostgreSQL in-process (PGli
 
 | Area | Highlights |
 |---|---|
-| **Command Centre** | Governed KPIs (each with definition, source, refresh time, drill-down), daily briefing, action centre of exceptions with owners, enrolment trend, admissions funnel, team workload |
+| **Command Centre** | Governed KPIs (each with definition, source and drill-down), enrolment trend, recruitment funnel, student success, exceptions with owners, compliance deadlines, team workload, activity |
 | **MIHE Automate** | Event-driven workflow engine: idempotent events, approvals that pause runs, failures that wait visibly for retry, pause switches, integration health, run logs |
 | **Approvals & tasks** | One inbox and one task list for every department; maker-checker enforced in code and in the database |
 | **MIHE Connect** | Student service desk: catalogue with SLAs, routing, notes, statuses, student-visible progress, confidential categories |
@@ -42,7 +42,7 @@ npm run build && npm run test:e2e  # 6 browser flows on a fresh database
 
 ## Documentation
 
-[Product vision](docs/PRODUCT_VISION.md) · [Architecture & decisions](docs/ARCHITECTURE.md) · [Module catalogue](docs/MODULE_CATALOGUE.md) · [Information architecture](docs/INFORMATION_ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [Permission matrix](docs/PERMISSION_MATRIX.md) · [Design system](docs/DESIGN_SYSTEM.md) · [API & events](docs/API_SPECIFICATION.md) · [Workflow catalogue](docs/WORKFLOW_CATALOGUE.md) · [Integration register](docs/INTEGRATION_REGISTER.md) · [Security model](docs/SECURITY_MODEL.md) · [Regulatory requirements](docs/REGULATORY_REQUIREMENTS.md) · [Test strategy](docs/TEST_STRATEGY.md) · [Deployment](docs/DEPLOYMENT_GUIDE.md) · [Roadmap](docs/ROADMAP.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+[Product vision](docs/PRODUCT_VISION.md) · [Architecture & decisions](docs/ARCHITECTURE.md) · [Module catalogue](docs/MODULE_CATALOGUE.md) · [Information architecture](docs/INFORMATION_ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [Permission matrix](docs/PERMISSION_MATRIX.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Redesign strategy](docs/REDESIGN_STRATEGY.md) · [API & events](docs/API_SPECIFICATION.md) · [Workflow catalogue](docs/WORKFLOW_CATALOGUE.md) · [Integration register](docs/INTEGRATION_REGISTER.md) · [Security model](docs/SECURITY_MODEL.md) · [Regulatory requirements](docs/REGULATORY_REQUIREMENTS.md) · [Test strategy](docs/TEST_STRATEGY.md) · [Deployment](docs/DEPLOYMENT_GUIDE.md) · [Roadmap](docs/ROADMAP.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md)
 
 ## Ground rules
 
