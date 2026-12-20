@@ -38,7 +38,7 @@ _Generated from `lib/modules.ts` by `npm run docs`. Status is honest: "live" mea
 | 16 | MIHE Connect Service Management | ✅ Stage 1 live | R1 | Service catalogue, cases, routing, SLAs, notes, student-visible progress. |
 | 17 | Wellbeing & Accessibility | 🟡 Foundation | R3 | Sensitive case categories and confidential interventions with separate permissions. |
 | 18 | Library & Academic Skills | ⚪ Planned | R3 | Workshops, appointments, resources. |
-| 19 | Careers & Community | 🟡 Foundation | R5 | Campus events with RSVP and capacity in My MIHE. Internships, mentoring and clubs are Release 5. |
+| 19 | Careers & Community | 🟡 Foundation | R5 | Campus events with RSVP, capacity and waitlists, student communities (join, post, react) and study space booking in My MIHE. Internships, mentoring and staff club management are Release 5. |
 | 20 | Complaints, Appeals & Feedback | 🟡 Foundation | R3 | Restricted complaint category routed to Governance. Full procedure Release 3. |
 
 ## MIHE Corporate — Finance, HR and procurement

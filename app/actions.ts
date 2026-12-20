@@ -304,7 +304,7 @@ export async function rsvpAction(_: ActionState, fd: FormData) {
   return run(async () => {
     const u = await assertPermission("self.portal");
     const r = await portal.toggleRsvp(u, str(40).parse(fd.get("event_id")));
-    return r.going ? `You're going to ${r.title}.` : `RSVP cancelled for ${r.title}.`;
+    return r.waitlisted ? `${r.title} is full, so you are on the waitlist.` : r.going ? `You're going to ${r.title}.` : `RSVP cancelled for ${r.title}.`;
   }, ME);
 }
 

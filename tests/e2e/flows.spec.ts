@@ -88,21 +88,62 @@ test("command palette searches within permissions", async ({ page }) => {
   await page.keyboard.press("Escape");
 });
 
-test("student portal: accept the agreement, enrol, and change a class without clashes", async ({ page }) => {
+test("My MIHE: accept the agreement, confirm details, enrol, and change a class without clashes", async ({ page }) => {
   await signIn(page, "u-stu");
-  await expect(page.getByRole("heading", { name: "Needs your attention" })).toBeVisible();
-  await page.goto("/me/study");
-  await page.getByRole("button", { name: "Enrol in planned units" }).click();
-  await expect(page.getByText(/Complete this task first: Accept the updated Student Agreement/)).toBeVisible();
-  await page.goto("/me");
-  await page.getByRole("button", { name: "Review and accept" }).click();
-  await expect(page.getByText(/Done: Accept the updated Student Agreement/)).toBeVisible();
-  await page.goto("/me/study");
-  await page.getByRole("button", { name: "Enrol in planned units" }).click();
-  await expect(page.getByText(/Enrolled in ICT204, ICT205, ICT206, ICT207/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Needs you" })).toBeVisible();
 
+  // The enrolment page stays locked while mandatory tasks are open.
+  await page.goto("/me/enrolment");
+  await expect(page.getByText("Clear your mandatory tasks to unlock confirmation.")).toBeVisible();
+
+  await page.goto("/me");
+  await page.getByRole("link", { name: "Review and accept" }).first().click();
+  await page.getByRole("button", { name: "Accept new version" }).click();
+  await expect(page.getByText("Student Agreement accepted")).toBeVisible();
+  await page.goto("/me/details?section=contacts");
+  await page.getByRole("button", { name: "Confirm these details are correct" }).click();
+  await expect(page.getByText("Details confirmed")).toBeVisible();
+
+  await page.goto("/me/enrolment");
+  await page.getByRole("button", { name: /Confirm enrolment for Trimester 1, 2027/ }).click();
+  await expect(page.getByText("Enrolled for Trimester 1, 2027")).toBeVisible();
+
+  // Class switching keeps the server's clash and seat checks.
   await page.goto("/me/timetable");
-  await expect(page.getByText("Clashes with ICT201 tutorial")).toBeVisible();
-  await page.getByRole("button", { name: "Switch to this time" }).first().click();
-  await expect(page.getByText(/is now (Monday|Tuesday|Wednesday|Thursday|Friday)/)).toBeVisible();
+  await page.getByLabel("Change ICT202 Tutorial time").selectOption({ label: "Tue 11:00–13:00 · Room 102" });
+  await page.getByRole("button", { name: "Switch" }).nth(1).click();
+  await expect(page.getByText("That time clashes with your ICT201 tutorial.")).toBeVisible();
+  await page.getByLabel("Change ICT201 Tutorial time").selectOption({ label: "Wed 14:00–16:00 · Computer Lab 201" });
+  await page.getByRole("button", { name: "Switch" }).first().click();
+  await expect(page.getByText("Your ICT201 tutorial is now Wednesday 14:00")).toBeVisible();
+});
+
+test("My MIHE: dashboard widgets, search, forms and demo payment save to the record", async ({ page }) => {
+  await signIn(page, "u-stu");
+  // Search palette opens with the keyboard and jumps to a page.
+  await page.keyboard.press("Control+k");
+  await page.getByPlaceholder("Search units, tasks, fees, people, actions…").fill("Database Systems");
+  await page.getByRole("option", { name: /ICT201 · Database Systems/ }).click();
+  await expect(page).toHaveURL(/\/me\/course/);
+
+  // A form becomes a Connect case for the right team.
+  await page.goto("/me/forms");
+  await page.getByRole("button", { name: "Start" }).nth(1).click();
+  await page.getByLabel("Request details").fill("E2E: could I split next trimester's tuition into three instalments?");
+  await page.getByRole("button", { name: "Submit request" }).click();
+  await expect(page.getByText(/Request MC-\d+ is with Finance/)).toBeVisible();
+
+  // Demo checkout pays the library fine and clears the hold. No money moves.
+  await page.goto("/me/fees");
+  await page.getByRole("button", { name: "Pay now" }).click();
+  await page.getByRole("dialog").getByLabel(/Library fine/).check();
+  await page.getByRole("dialog").getByRole("button", { name: /^Pay / }).click();
+  await expect(page.getByText("Demo payment recorded")).toBeVisible();
+
+  // Wellbeing check-ins stay private and are saved.
+  await page.goto("/me");
+  await page.getByRole("button", { name: "Good", exact: true }).click();
+  await expect(page.getByText("Check-in saved privately")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Saved privately. Last check-in: good.")).toBeVisible();
 });

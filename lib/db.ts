@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { seed } from "@/db/seed";
-import { seedPortal } from "@/db/portal-seed";
+import { seedPortal, seedPortalV2 } from "@/db/portal-seed";
 import { migrate } from "@/lib/db-core";
 
 /**
@@ -26,7 +26,7 @@ async function open(): Promise<PGlite> {
   await migrate(db);
   const seeded = await db.query<{ n: number }>(`select count(*)::int as n from users`);
   if (seeded.rows[0].n === 0) await seed(db);
-  else await db.transaction((t) => seedPortal(t)); // databases created before the student portal existed
+  else await db.transaction(async (t) => { await seedPortal(t); await seedPortalV2(t); }); // databases created before these portal features existed
   return db;
 }
 

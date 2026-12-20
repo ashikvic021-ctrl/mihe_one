@@ -19,7 +19,7 @@ export type Activity = { id: string; unit_code: string; unit_name: string; kind:
 export type Assessment = { id: string; unit_code: string; title: string; weight: number; due_at: string; mark: number | null };
 export type StudentTask = { id: string; title: string; detail: string; source: string; mandatory: boolean; blocks_enrolment: boolean; action_label: string | null; action_kind: string | null; due_at: string | null; completed_at: string | null };
 export type Announcement = { id: string; title: string; body: string; source: string; pinned: boolean; important: boolean; published_at: string; read: boolean };
-export type PortalEvent = { id: string; title: string; category: string; description: string; starts_at: string; ends_at: string; location: string; capacity: number; going: number; mine: boolean };
+export type PortalEvent = { id: string; title: string; category: string; description: string; starts_at: string; ends_at: string; location: string; capacity: number; going: number; mine: boolean; waitlisted: boolean };
 export type Invoice = { id: string; description: string; amount_cents: number; paid_cents: number; due_on: string };
 export type Hold = { id: string; reason: string; blocks: string; how_to_clear: string };
 
@@ -48,7 +48,7 @@ export async function getPortal(user: SessionUser) {
                       from enrolments e join units u on u.code = e.unit_code join study_periods sp on sp.id = e.period_id
                      where e.student_id = $1 order by sp.starts_on, e.unit_code`, [sid]),
     rows<Activity>(`select a.id, a.unit_code, u.name unit_name, a.kind, a.weekday, to_char(a.starts,'HH24:MI') starts, to_char(a.ends,'HH24:MI') ends, a.room, c.name campus, a.capacity,
-                           (select count(*)::int from class_registrations r where r.activity_id = a.id) taken,
+                           a.base_taken + (select count(*)::int from class_registrations r where r.activity_id = a.id) taken,
                            exists(select 1 from class_registrations r where r.activity_id = a.id and r.student_id = $1) mine
                       from class_activities a join units u on u.code = a.unit_code join campuses c on c.id = a.campus_id
                      where a.period_id = $2 and a.unit_code in (select unit_code from enrolments where student_id = $1 and period_id = $2 and status = 'enrolled')
@@ -63,8 +63,9 @@ export async function getPortal(user: SessionUser) {
                                exists(select 1 from announcement_reads r where r.announcement_id = a.id and r.user_id = $1) read
                           from announcements a where a.programme_id is null or a.programme_id = $2 order by a.pinned desc, a.published_at desc`, [user.id, student.programme_id]),
     rows<PortalEvent>(`select e.id, e.title, e.category, e.description, e.starts_at, e.ends_at, e.location, e.capacity,
-                              (select count(*)::int from event_rsvps r where r.event_id = e.id) going,
-                              exists(select 1 from event_rsvps r where r.event_id = e.id and r.user_id = $1) mine
+                              e.base_going + (select count(*)::int from event_rsvps r where r.event_id = e.id and not r.waitlisted) going,
+                              exists(select 1 from event_rsvps r where r.event_id = e.id and r.user_id = $1) mine,
+                              exists(select 1 from event_rsvps r where r.event_id = e.id and r.user_id = $1 and r.waitlisted) waitlisted
                          from portal_events e where e.ends_at >= now() order by e.starts_at`, [user.id]),
     rows<Invoice>(`select id, description, amount_cents::int, paid_cents::int, due_on::text from invoices where student_id = $1 order by due_on`, [sid]),
     rows<Hold>(`select id, reason, blocks, how_to_clear from holds where student_id = $1 and cleared_at is null`, [sid]),
@@ -155,12 +156,12 @@ export async function enrolNextPeriod(user: SessionUser) {
 export async function switchActivity(user: SessionUser, activityId: string) {
   const sid = own(user);
   return tx(async (t) => {
-    const a = (await t.query<{ id: string; unit_code: string; period_id: string; kind: string; weekday: number; starts: string; ends: string; capacity: number }>(
-      `select a.id, a.unit_code, a.period_id, a.kind, a.weekday, to_char(a.starts,'HH24:MI') starts, to_char(a.ends,'HH24:MI') ends, a.capacity from class_activities a
+    const a = (await t.query<{ id: string; unit_code: string; period_id: string; kind: string; weekday: number; starts: string; ends: string; capacity: number; base_taken: number }>(
+      `select a.id, a.unit_code, a.period_id, a.kind, a.weekday, to_char(a.starts,'HH24:MI') starts, to_char(a.ends,'HH24:MI') ends, a.capacity, a.base_taken from class_activities a
         where a.id = $1 and exists (select 1 from enrolments e where e.student_id = $2 and e.unit_code = a.unit_code and e.period_id = a.period_id and e.status = 'enrolled')`, [activityId, sid])).rows[0];
     if (!a) throw new Error("That class is not part of a unit you are enrolled in.");
     const taken = (await t.query<{ n: number }>(`select count(*)::int n from class_registrations where activity_id = $1 and student_id <> $2`, [a.id, sid])).rows[0].n;
-    if (taken >= a.capacity) throw new Error("That class is full. Choose another time.");
+    if (a.base_taken + taken >= a.capacity) throw new Error("That class is full. Choose another time.");
     const others = (await t.query<{ id: string; unit_code: string; kind: string; weekday: number; starts: string; ends: string }>(
       `select a.id, a.unit_code, a.kind, a.weekday, to_char(a.starts,'HH24:MI') starts, to_char(a.ends,'HH24:MI') ends from class_registrations r join class_activities a on a.id = r.activity_id
         where r.student_id = $1 and a.period_id = $2 and not (a.unit_code = $3 and a.kind = $4)`, [sid, a.period_id, a.unit_code, a.kind])).rows;
@@ -227,17 +228,20 @@ export async function toggleRsvp(user: SessionUser, eventId: string) {
   own(user);
   return tx(async (t) => {
     const e = (await t.query<{ title: string; capacity: number; going: number; mine: boolean }>(
-      `select e.title, e.capacity, (select count(*)::int from event_rsvps r where r.event_id = e.id) going,
+      `select e.title, e.capacity, e.base_going + (select count(*)::int from event_rsvps r where r.event_id = e.id and not r.waitlisted) going,
               exists(select 1 from event_rsvps r where r.event_id = e.id and r.user_id = $2) mine from portal_events e where e.id = $1 for update`, [eventId, user.id])).rows[0];
     if (!e) throw new Error("Event not found.");
+    let waitlisted = false;
     if (e.mine) {
       await t.query(`delete from event_rsvps where user_id = $1 and event_id = $2`, [user.id, eventId]);
+      // The first person on the waitlist takes the freed place.
+      await t.query(`update event_rsvps set waitlisted = false where event_id = $1 and waitlisted and user_id = (select user_id from event_rsvps where event_id = $1 and waitlisted order by created_at limit 1)`, [eventId]);
     } else {
-      if (e.going >= e.capacity) throw new Error("This event is full.");
-      await t.query(`insert into event_rsvps(user_id, event_id) values ($1,$2)`, [user.id, eventId]);
+      waitlisted = e.going >= e.capacity;
+      await t.query(`insert into event_rsvps(user_id, event_id, waitlisted) values ($1,$2,$3)`, [user.id, eventId, waitlisted]);
     }
-    await audit(t, { actorId: user.id, actorLabel: user.full_name, action: e.mine ? "event.rsvp_cancelled" : "event.rsvp", subjectType: "event", subjectId: eventId });
-    return { title: e.title, going: !e.mine };
+    await audit(t, { actorId: user.id, actorLabel: user.full_name, action: e.mine ? "event.rsvp_cancelled" : waitlisted ? "event.waitlisted" : "event.rsvp", subjectType: "event", subjectId: eventId });
+    return { title: e.title, going: !e.mine, waitlisted };
   });
 }
 

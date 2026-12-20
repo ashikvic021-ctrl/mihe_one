@@ -123,6 +123,24 @@
   --color-bad-bg: var(--bad-bg);
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
+  /* My MIHE (student portal) tokens, defined under .my-mihe below. */
+  --color-background: var(--p-background);
+  --color-foreground: var(--p-foreground);
+  --color-card: var(--p-card);
+  --color-muted: var(--p-muted);
+  --color-muted-foreground: var(--p-muted-foreground);
+  --color-border: var(--p-border);
+  --color-brand: var(--p-brand);
+  --color-brand-hover: var(--p-brand-hover);
+  --color-brand-tint: var(--p-brand-tint);
+  --color-good-soft: var(--p-good-soft);
+  --color-warn-soft: var(--p-warn-soft);
+  --color-danger: var(--p-danger);
+  --color-danger-soft: var(--p-danger-soft);
+  --color-info-soft: var(--p-info-soft);
+  --shadow-card: 0 1px 2px rgb(15 33 64 / 0.04), 0 10px 30px -18px rgb(15 33 64 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(15 33 64 / 0.06), 0 18px 40px -22px rgb(15 33 64 / 0.35);
+  --font-heading: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --shadow-pop: var(--shadow-pop);
@@ -221,4 +239,26 @@ summary::-webkit-details-marker { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ── My MIHE student portal (ported from the Base44 design). Scoped so staff screens keep their tokens. ── */
+@layer base {
+:root { --p-background: hsl(218 57% 97%); --p-foreground: hsl(214 33% 14%); --p-card: #fff; --p-muted: hsl(218 44% 95%); --p-muted-foreground: hsl(212 17% 40%); --p-border: hsl(216 40% 91%); --p-brand: hsl(220 75% 48%); --p-brand-hover: hsl(220 76% 40%); --p-brand-tint: hsl(220 76% 95%); --p-navy: hsl(217 64% 15%); --p-good-soft: hsl(152 40% 93%); --p-warn-soft: hsl(40 78% 94%); --p-danger: hsl(353 54% 51%); --p-danger-soft: hsl(353 100% 95%); --p-info-soft: hsl(216 62% 95%); }
+.my-portal-layer { --good: hsl(158 71% 30%); --warn: hsl(38 77% 30%); --info: hsl(214 56% 45%); --focus: hsl(220 75% 48%); color: var(--p-foreground); }
+.my-mihe { --good: hsl(158 71% 30%); --warn: hsl(38 77% 30%); --info: hsl(214 56% 45%); --focus: hsl(220 75% 48%); background: var(--p-background); color: var(--p-foreground); }
+.dark { --p-background: hsl(217 57% 10%); --p-foreground: hsl(216 40% 94%); --p-card: hsl(216 48% 15%); --p-muted: hsl(216 38% 20%); --p-muted-foreground: hsl(214 24% 68%); --p-border: hsl(216 34% 24%); --p-brand: hsl(216 92% 67%); --p-brand-hover: hsl(216 92% 74%); --p-brand-tint: hsl(216 46% 22%); --p-navy: hsl(218 62% 8%); --p-good-soft: hsl(158 34% 20%); --p-warn-soft: hsl(36 40% 20%); --p-danger: hsl(353 74% 72%); --p-danger-soft: hsl(353 36% 22%); --p-info-soft: hsl(216 40% 22%); }
+.dark .my-mihe, .dark .my-portal-layer { --good: hsl(154 58% 62%); --warn: hsl(38 88% 70%); --info: hsl(214 84% 74%); --focus: hsl(216 92% 67%); }
+.my-mihe *, .my-mihe ::before, .my-mihe ::after, .my-portal-layer *, .my-portal-layer { border-color: var(--p-border); }
+.my-mihe .navy-band, .my-portal-layer .navy-band {
+  background-color: var(--p-navy);
+  background-image: radial-gradient(900px 220px at 88% -30%, color-mix(in srgb, var(--p-brand) 45%, transparent), transparent 70%),
+    radial-gradient(500px 200px at 8% 120%, color-mix(in srgb, var(--p-brand) 22%, transparent), transparent 70%);
+}
+.bg-navy-p { background-color: var(--p-navy); }
+.tnum { font-variant-numeric: tabular-nums; }
+@keyframes p-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: p-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--p-card); color: var(--p-foreground); padding: .75rem 1rem; border-radius: 0 0 .75rem 0; font-weight: 600; }
+.skip-link:focus { left: 0; }
+.scrollbar-slim { scrollbar-width: thin; }
 }

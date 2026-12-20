@@ -38,7 +38,7 @@ export const MODULES: { no: number; name: string; domain: string; status: Module
   { no: 16, name: "MIHE Connect Service Management", domain: "connect", status: "live", href: "/connect", scope: "Service catalogue, cases, routing, SLAs, notes, student-visible progress.", release: 1 },
   { no: 17, name: "Wellbeing & Accessibility", domain: "connect", status: "foundation", href: "/connect", scope: "Sensitive case categories and confidential interventions with separate permissions.", release: 3 },
   { no: 18, name: "Library & Academic Skills", domain: "connect", status: "planned", scope: "Workshops, appointments, resources.", release: 3 },
-  { no: 19, name: "Careers & Community", domain: "connect", status: "foundation", scope: "Campus events with RSVP and capacity in My MIHE. Internships, mentoring and clubs are Release 5.", release: 5 },
+  { no: 19, name: "Careers & Community", domain: "connect", status: "foundation", scope: "Campus events with RSVP, capacity and waitlists, student communities (join, post, react) and study space booking in My MIHE. Internships, mentoring and staff club management are Release 5.", release: 5 },
   { no: 20, name: "Complaints, Appeals & Feedback", domain: "connect", status: "foundation", href: "/connect", scope: "Restricted complaint category routed to Governance. Full procedure Release 3.", release: 3 },
   { no: 21, name: "Student Finance", domain: "corporate", status: "foundation", href: "/finance", scope: "Fee accounts, overdue view, refund requests with maker-checker approval.", release: 4 },
   { no: 22, name: "Corporate Finance & Procurement", domain: "corporate", status: "foundation", href: "/approvals", scope: "Procurement approvals through the shared approval inbox.", release: 4 },

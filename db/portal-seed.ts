@@ -169,3 +169,132 @@ export async function seedPortal(db: Queryable, now = Date.now()) {
   }
   return true;
 }
+
+/**
+ * Second part of the portal seed (db/migrations/0003_my_mihe_v2.sql): the content of the Base44
+ * My MIHE design, stored in real tables. Runs once, for new and older databases alike.
+ */
+export async function seedPortalV2(db: Queryable, now = Date.now()) {
+  const done = await db.query<{ n: number }>(`select count(*)::int n from communities`);
+  if (done.rows[0].n > 0) return false;
+  const student = await db.query<{ id: string }>(`select id from students where id = $1`, [DEMO_STUDENT]);
+  if (!student.rows.length) return false;
+  const d = (days: number, hours = 0) => new Date(now + days * DAY + hours * 3600000).toISOString();
+  const ymd = (days: number) => new Date(now + days * DAY).toISOString().slice(0, 10);
+
+  await db.query(
+    `insert into student_profiles(student_id, preferred_name, date_of_birth, mobile, address, visa_type, visa_expiry, emergency_name, emergency_relation, emergency_phone, attendance_pct, starred_links)
+     values ($1,'Alex','2004-05-12','0400 000 000','Synthetic address, Preston VIC 3072','Student visa (subclass 500)',$2,'Jordan Smith','Parent','0400 000 001',86,'{timetable,fees}')
+     on conflict (student_id) do nothing`, [DEMO_STUDENT, ymd(250)]);
+
+  // Richer task detail for the action centre and the re-enrolment pathway.
+  const taskMeta: [string, string, boolean, string | null, number | null, string | null][] = [
+    ["ST-1", "Compliance", true, "Re-enrolment for Trimester 1, 2027", 1, "/me/details?section=policies"],
+    ["ST-2", "Enrolment", false, "Re-enrolment for Trimester 1, 2027", 2, "/me/details?section=contacts"],
+    ["ST-3", "Study", false, null, null, null],
+    ["ST-4", "Study", false, null, null, null],
+    ["ST-5", "Admin", false, null, null, null],
+  ];
+  for (const [id, category, important, pathway, step, cta] of taskMeta) {
+    await db.query(`update student_tasks set category = $2, important = $3, pathway = $4, step = $5, cta_path = $6 where id = $1`, [id, category, important, pathway, step, cta]);
+  }
+  await db.query(`insert into student_tasks(id, student_id, title, detail, source, category, important, action_label, cta_path, due_at) values
+    ('ST-6',$1,'Send more information for your special consideration request','Student Administration needs a medical certificate for the ICT202 project milestone.','Student Administration','Forms',true,'Open request','/me/forms',$2),
+    ('ST-7',$1,'Book a course advice session','Your Trimester 1, 2027 plan has two elective options. A 20 minute chat can settle it.','Course advice','Enrolment',false,'Book a time','/me/services',$3)
+    on conflict (id) do nothing`, [DEMO_STUDENT, d(4), d(9)]);
+
+  // Other students' seats, so capacities look real. EV-3 is full to show the waitlist.
+  for (const [id, n] of [["EV-1", 182], ["EV-2", 31], ["EV-3", 30], ["EV-4", 22], ["EV-5", 9], ["EV-6", 17]] as const) {
+    await db.query(`update portal_events set base_going = $2 where id = $1`, [id, n]);
+  }
+  for (const [id, n] of [["ICT201-LEC", 96], ["ICT201-TA", 24], ["ICT201-TB", 18], ["ICT202-LEC", 101], ["ICT202-TA", 26], ["ICT202-TB", 21], ["ICT203-LEC", 88], ["ICT203-LA", 20], ["ICT203-LB", 23], ["BUS210-WS", 31]] as const) {
+    await db.query(`update class_activities set base_taken = $2 where id = $1`, [id, n]);
+  }
+
+  const communities: [string, string, string, string, number, boolean][] = [
+    ["CM-1", "Computing Society", "Projects, hack nights and study groups for IT students.", "Course", 214, true],
+    ["CM-2", "International Students at MIHE", "Peer support, visa questions and social events.", "Support", 168, true],
+    ["CM-3", "Preston Study Buddies", "Find a study partner for your units this trimester.", "Study", 96, true],
+    ["CM-4", "Student Association", "Events, advocacy and clubs across both campuses.", "Community", 412, false],
+    ["CM-5", "Women in Tech at MIHE", "Mentoring, talks and a supportive network.", "Course", 74, false],
+  ];
+  for (const [id, name, desc, cat, members, joined] of communities) {
+    await db.query(`insert into communities values ($1,$2,$3,$4,$5)`, [id, name, desc, cat, members]);
+    if (joined) await db.query(`insert into community_members(user_id, community_id, joined_at, last_read_at) values ('u-stu',$1,$2,$3)`, [id, d(-60), d(-4)]);
+  }
+  const posts: [string, string, string, string, number, number, number][] = [
+    ["CP-1", "CM-1", "Priya N.", "Hack night is on Thursday. Bring a half-finished project, not a polished one. Beginners very welcome.", -1, 12, 4],
+    ["CP-2", "CM-1", "Sam T.", "Sharing my notes for the ICT201 SQL report. Worked examples on pages 4 and 5.", -2, 21, 7],
+    ["CP-3", "CM-2", "Mina K.", "The visa renewal info session is next Tuesday. The support team will answer questions afterwards.", -5, 8, 2],
+    ["CP-4", "CM-3", "Alex S.", "Looking for someone to review ICT203 subnetting with on Thursday afternoon.", -3, 3, 5],
+    ["CP-5", "CM-1", "Jordan L.", "Anyone up for a mock interview swap before the careers fair?", -3.5, 6, 3],
+    ["CP-6", "CM-4", "Student Association", "Club sign-ups close Friday. Start your own club with five members.", -2, 15, 1],
+  ];
+  for (const [id, cm, author, body, days, reactions, comments] of posts) {
+    await db.query(`insert into community_posts(id, community_id, author_user_id, author_label, body, base_reactions, comments, created_at) values ($1,$2,$3,$4,$5,$6,$7,$8)`,
+      [id, cm, author === "Alex S." ? "u-stu" : null, author, body, reactions, comments, d(days)]);
+  }
+
+  const docs: [string, string, string, boolean, number][] = [
+    ["DOC-1", "Enrolment confirmation: Trimester 3, 2026", "Enrolment", true, -40],
+    ["DOC-2", "Unofficial academic transcript", "Transcript", false, -45],
+    ["DOC-3", "Statement of account: December", "Fees", true, -12],
+    ["DOC-4", "Overseas Student Health Cover certificate", "International", true, -180],
+  ];
+  for (const [id, title, type, official, days] of docs) {
+    await db.query(`insert into student_documents values ($1,$2,$3,$4,$5,$6)`, [id, DEMO_STUDENT, title, type, official, d(days)]);
+  }
+  await db.query(`insert into receipts values
+    ('RC-1',$1,'RCPT-000184','BPAY',185000,'Tuition: Trimester 3, 2026 (instalment 1)',$2),
+    ('RC-2',$1,'RCPT-000121','Card',185000,'Tuition: Trimester 2, 2026 (instalment 2)',$3)`, [DEMO_STUDENT, d(-59), d(-140)]);
+
+  const spaces: [string, string, string, number, number, boolean, boolean, boolean][] = [
+    ["SS-1", "Library quiet study", "Preston", 40, 22, true, false, true],
+    ["SS-2", "Library group room 2", "Preston", 8, 8, false, true, true],
+    ["SS-3", "Level 2 collaboration hub", "Preston", 60, 27, false, true, false],
+    ["SS-4", "City campus study zone", "City", 30, 9, true, true, true],
+    ["SS-5", "Computer lab P3.11", "Preston", 24, 4, true, true, true],
+    ["SS-6", "Student lounge", "City", 45, 38, false, false, false],
+  ];
+  for (const s of spaces) await db.query(`insert into study_spaces values ($1,$2,$3,$4,$5,$6,$7,$8)`, s);
+
+  const convs: [string, string, string, [boolean, string, number, boolean][]][] = [
+    ["CV-1", "Course advice", "Student HQ", [[false, "Hi Alex, I've reviewed your planned units for Trimester 1, 2027.", -2, true], [false, "Happy to look at your plan whenever you're ready.", -1.99, false]]],
+    ["CV-2", "ICT201 teaching team", "Unit", [[false, "The SQL report rubric is in the Assessment folder now.", -1, true], [true, "Thanks, I'll check it before Wednesday.", -0.95, true]]],
+    ["CV-3", "International student support", "Support", [[false, "Your visa reminder is set for 90 days before expiry.", -4, true]]],
+    ["CV-4", "Library", "Service", [[false, "Group rooms can be booked 7 days ahead.", -9, true]]],
+  ];
+  for (const [id, name, role, msgs] of convs) {
+    await db.query(`insert into conversations values ($1,$2,$3,$4)`, [id, DEMO_STUDENT, name, role]);
+    for (const [mine, body, days, read] of msgs) {
+      await db.query(`insert into conversation_messages(conversation_id, from_student, body, created_at, read_at) values ($1,$2,$3,$4,$5)`, [id, mine, body, d(days), read ? d(days) : null]);
+    }
+  }
+
+  const notes: [string, string, number, boolean][] = [
+    ["ICT201 Assignment 2 is due in 4 days", "ICT201 Database Systems · 25% weighting", -0.5, false],
+    ["The Student Agreement needs your acceptance", "Required before you can enrol for Trimester 1, 2027.", -1, false],
+    ["More information needed", "Special consideration request: attach a medical certificate.", -3, false],
+    ["New announcement in ICT202", "The project brief has been updated.", -2, false],
+    ["Instalment due soon", "A$3,700.00 · Tuition, Trimester 1, 2027", -5, true],
+    ["RSVP confirmed", "Exam preparation workshop", -6, true],
+  ];
+  for (const [title, body, days, read] of notes) {
+    await db.query(`insert into notifications(recipient_id, channel, title, body, read_at, created_at) values ('u-stu','in_app',$1,$2,$3,$4)`, [title, body, read ? d(days) : null, d(days)]);
+  }
+
+  // Two requests made through forms, shown in "My requests" with their history.
+  const forms: [string, string, string, string, string, number, [string, number][]][] = [
+    ["Special consideration", "academic", "awaiting_student", "Special consideration: ICT202 project milestone", "I was unwell for three days before the milestone.", -7,
+      [["Assigned to an assessor.", -5], ["Please attach a medical certificate covering the days you were unwell.", -3]]],
+    ["Enrolment support", "enrolment", "in_progress", "Enrolment support: elective choice for Trimester 1, 2027", "Which elective fits my plan best?", -12,
+      [["Checking your study plan against prerequisites.", -11]]],
+  ];
+  for (const [, cat, status, subject, desc, days, history] of forms) {
+    const team = (await db.query<{ team: string }>(`select team from service_categories where id = $1`, [cat])).rows[0]?.team ?? "Student Success";
+    const c = (await db.query<{ id: string }>(`insert into cases(student_id, category_id, subject, description, status, assigned_team, created_by, due_at, created_at)
+       values ($1,$2,$3,$4,$5,$6,'u-stu',$7,$8) returning id`, [DEMO_STUDENT, cat, subject, desc, status, team, d(days + 5), d(days)])).rows[0];
+    for (const [body, when] of history) await db.query(`insert into case_notes(case_id, body, internal, created_at) values ($1,$2,false,$3)`, [c.id, body, d(when)]);
+  }
+  return true;
+}

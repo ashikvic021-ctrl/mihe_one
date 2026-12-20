@@ -73,9 +73,11 @@ describe("My MIHE portal", () => {
     expect(await n(`select count(*)::int n from student_tasks where id = $1 and student_id = 'MIHE-260041'`, [id])).toBe(1);
   });
 
-  it("keeps RSVPs within capacity and suggests support after two low check-ins", async () => {
-    expect((await portal.toggleRsvp(alex, "EV-3")).going).toBe(true);
+  it("waitlists RSVPs past capacity and suggests support after two low check-ins", async () => {
+    // EV-3 is full in the seed: Alex joins the waitlist instead of taking a seat.
+    expect(await portal.toggleRsvp(alex, "EV-3")).toMatchObject({ going: true, waitlisted: true });
     expect((await portal.toggleRsvp(alex, "EV-3")).going).toBe(false);
+    expect(await portal.toggleRsvp(alex, "EV-5")).toMatchObject({ going: true, waitlisted: false });
     expect((await portal.checkIn(alex, 2)).suggestSupport).toBe(false);
     expect((await portal.checkIn(alex, 1)).suggestSupport).toBe(true);
     expect((await portal.checkIn(alex, 4)).suggestSupport).toBe(false);
