@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* MIHE ONE design tokens — docs/DESIGN_SYSTEM.md */
+:root {
+  --navy: #102740;
+  --navy-2: #173556;
+  --teal: #0d8b8b;
+  --teal-strong: #0a7272;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f3f7;
+  --line: #e2e7ee;
+  --line-strong: #cbd3de;
+  --ink: #0f1c2b;
+  --ink-2: #3d4b5c;
+  --ink-3: #5f6d7e;
+  --good: #137a4b;
+  --good-bg: #e6f4ec;
+  --warn: #9a5b00;
+  --warn-bg: #fdf1dc;
+  --bad: #b42318;
+  --bad-bg: #fdeceb;
+  --info-bg: #e3f3f3;
+  --focus: #0d8b8b;
+}
+.dark {
+  --bg: #0b192d;
+  --surface: #102238;
+  --surface-2: #142a44;
+  --line: #1f3654;
+  --line-strong: #2b4a70;
+  --ink: #e8eef6;
+  --ink-2: #b8c4d3;
+  --ink-3: #8b9bb0;
+  --teal: #2bb3b1;
+  --teal-strong: #4cc7c5;
+  --good: #4ac98a;
+  --good-bg: #123828;
+  --warn: #f0b44c;
+  --warn-bg: #3a2c10;
+  --bad: #f2877e;
+  --bad-bg: #3d1b1a;
+  --info-bg: #0f3436;
+  --focus: #4cc7c5;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-info-bg: var(--info-bg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+html { background: var(--bg); color: var(--ink); }
+body { font-feature-settings: "cv11", "ss01"; }
+*:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.tabular { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
