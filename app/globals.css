@@ -136,6 +136,16 @@ body { font-size: 14px; line-height: 1.5; letter-spacing: -0.003em; }
 .tabular { font-variant-numeric: tabular-nums; }
 ::selection { background: color-mix(in srgb, var(--teal) 22%, transparent); }
 
+/* Navy sidebar: the shell's identity surface. Tokens are re-scoped so every component inside adapts. */
+.sidebar-navy {
+  background: #102740; border-color: #102740;
+  --surface: #102740; --surface-2: rgb(255 255 255 / 0.08); --surface-3: rgb(255 255 255 / 0.12);
+  --ink: #ffffff; --ink-2: rgb(255 255 255 / 0.8); --ink-3: rgb(255 255 255 / 0.62); --ink-4: rgb(255 255 255 / 0.55); --ink-5: rgb(255 255 255 / 0.4);
+  --line: rgb(255 255 255 / 0.09); --teal: #3fc1bd; --teal-strong: #5fd0cc;
+  color-scheme: dark;
+}
+.dark .sidebar-navy { background: #0a1520; border-color: var(--line); }
+
 /* Native validation, shown only after the person has interacted with the field. */
 .field-input:user-invalid { border-color: var(--bad); }
 .field-input:user-invalid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 18%, transparent); }

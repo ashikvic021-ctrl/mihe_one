@@ -53,8 +53,8 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop">Skip to content</a>
 
       <aside aria-label="Main navigation"
-        className={cx("sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out lg:flex", collapsed ? "w-16" : "w-[248px]")}>
-        <Brand collapsed={collapsed} workspace={user.workspace} />
+        className={cx("sidebar-navy sticky top-0 hidden h-screen shrink-0 flex-col border-r transition-[width] duration-200 ease-out lg:flex", collapsed ? "w-16" : "w-[248px]")}>
+        <Brand collapsed={collapsed} workspace={user.workspace} onNavy />
         <SideNav nav={nav} pathname={pathname} collapsed={collapsed} counts={counts} />
         <div className={cx("border-t border-line p-2", collapsed && "flex justify-center")}>
           <button onClick={() => setSidebar(collapsed ? "open" : "collapsed")} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : undefined}
@@ -110,21 +110,21 @@ export function Shell({ user, nav, counts, examples, children }: { user: ShellUs
 // ───────────────────────── Brand ─────────────────────────
 
 /** The MIHE ONE mark: a navy tile carrying a single teal rule, the "one". */
-export function Mark({ size = 28 }: { size?: number }) {
+export function Mark({ size = 28, onNavy }: { size?: number; onNavy?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden className="shrink-0">
-      <rect width="28" height="28" rx="6" fill="#102740" />
+      <rect width="28" height="28" rx="6" fill={onNavy ? "#0D8B8B" : "#102740"} />
       <path d="M8 19V9.5l6 6 6-6V19" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="8" y="21.5" width="12" height="1.6" rx=".8" fill="#0D8B8B" />
+      <rect x="8" y="21.5" width="12" height="1.6" rx=".8" fill={onNavy ? "#ffffff" : "#0D8B8B"} opacity={onNavy ? 0.7 : 1} />
     </svg>
   );
 }
 export const Logo = Mark;
 
-function Brand({ collapsed, workspace }: { collapsed: boolean; workspace: string }) {
+function Brand({ collapsed, workspace, onNavy }: { collapsed: boolean; workspace: string; onNavy?: boolean }) {
   return (
     <Link href="/" className={cx("flex h-[52px] shrink-0 items-center gap-2.5 border-b border-line", collapsed ? "justify-center px-0" : "px-4")} aria-label="MIHE ONE home">
-      <Mark />
+      <Mark onNavy={onNavy} />
       {!collapsed && (
         <span className="min-w-0 leading-tight">
           <span className="block text-[13.5px] font-semibold tracking-[0.01em] text-ink">MIHE ONE</span>

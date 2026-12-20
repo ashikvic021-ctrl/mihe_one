@@ -33,9 +33,9 @@ export function PageHeader({ title, description, meta, actions }: { title: React
 }
 
 /** A titled region separated by whitespace and a hairline, not a box. */
-export function Section({ title, description, action, children, className, id }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
+export function Section({ title, description, action, children, className, id, panel }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string; panel?: boolean }) {
   return (
-    <div className={cx("min-w-0", className)} id={id}>
+    <div className={cx("min-w-0", panel && "rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]", className)} id={id}>
       {title && (
         <div className="mb-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
@@ -54,7 +54,7 @@ export function Section({ title, description, action, children, className, id }:
 export function Card({ className, children, as = "div", ...rest }: ComponentProps<"div"> & { as?: "div" | "section" | "article" }) {
   const Tag = as;
   return (
-    <Tag className={cx("rounded-lg border border-line bg-surface", className)} {...rest}>
+    <Tag className={cx("rounded-[10px] border border-line bg-surface shadow-[0_1px_2px_rgb(16_39_64/0.04)]", className)} {...rest}>
       {children}
     </Tag>
   );

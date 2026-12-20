@@ -45,26 +45,31 @@ export default async function CommandCentre() {
         </>} />
 
       {/* B. Institutional performance */}
-      <section aria-label="Institutional performance" className="border-y border-line">
-        <div className="grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x [&>*]:py-5 [&>*:nth-child(odd)]:pr-4 lg:[&>*]:px-6 lg:[&>*:first-child]:pl-0">
-          {headline.map((m) => <Metric key={m.key} size="lg" label={m.label} value={m.value} sub={m.sub} tone={m.tone === "good" ? undefined : m.tone} href={link(m.href)} definition={m.definition} source={m.source} />)}
+      <section aria-label="Institutional performance">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {headline.map((m, i) => (
+            <div key={m.key} className={cx("relative overflow-hidden rounded-[10px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_39_64/0.04)]")}>
+              <span className={cx("absolute inset-x-0 top-0 h-[3px]", ["bg-navy", "bg-teal", "bg-[#3267b2]", m.tone === "bad" ? "bg-bad" : m.tone === "warn" ? "bg-warn" : "bg-good"][i])} aria-hidden />
+              <Metric size="lg" label={m.label} value={m.value} sub={m.sub} tone={m.tone === "good" ? undefined : m.tone} href={link(m.href)} definition={m.definition} source={m.source} />
+            </div>
+          ))}
         </div>
-        <div className="grid grid-cols-2 gap-y-4 border-t border-line py-4 lg:grid-cols-4 [&>*]:pr-4 lg:[&>*]:px-6 lg:[&>*:first-child]:pl-0">
+        <div className="mt-4 grid grid-cols-2 gap-y-5 rounded-[10px] border border-line bg-surface px-5 py-4 shadow-[0_1px_2px_rgb(16_39_64/0.04)] lg:grid-cols-4 lg:divide-x lg:divide-line [&>*]:pr-4 lg:[&>*]:px-5 lg:[&>*:first-child]:pl-0">
           {secondary.map((m) => <Metric key={m.key} label={m.label} value={m.value} sub={m.sub} tone={m.tone === "good" ? undefined : m.tone} href={link(m.href)} definition={m.definition} source={m.source} />)}
         </div>
       </section>
 
       {/* C. Analysis */}
-      <div className="mt-8 grid gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <Section title="Enrolments confirmed" description="Applications reaching Enrolled, last six months"
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <Section panel title="Enrolments confirmed" description="Applications reaching Enrolled, last six months"
           action={link("/admissions") && <Link href="/admissions" className="text-[13px] font-medium text-teal-strong hover:underline">Admissions</Link>}>
           <BarChart data={cc.monthly.map((m) => ({ label: m.month, value: m.n }))} label="Enrolments confirmed by month" height={260} />
         </Section>
-        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-1">
-          <Section title="Recruitment funnel" description="Applications by current stage">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+          <Section panel title="Recruitment funnel" description="Applications by current stage">
             <Funnel stages={FUNNEL.map((s) => ({ label: humanize(s), value: cc.funnel.find((f) => f.stage === s)?.n ?? 0 }))} label="Applications by stage" href={link("/admissions")} />
           </Section>
-          <Section title="Student success" description="Academic standing of active students">
+          <Section panel title="Student success" description="Academic standing of active students">
             <div className="flex h-2 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={`${satisfactory} satisfactory, ${r.monitoring} monitoring, ${r.at_risk} at risk`}>
               <span className="bg-chart-3" style={{ width: `${(satisfactory / Math.max(r.active, 1)) * 100}%` }} />
               <span className="border-l-2 border-surface bg-warn" style={{ width: `${(r.monitoring / Math.max(r.active, 1)) * 100}%` }} />
@@ -83,10 +88,10 @@ export default async function CommandCentre() {
       </div>
 
       {/* D. Action centre */}
-      <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-line pt-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <Section title="Needs attention" description="Exceptions that need a person, with owner and next step">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <Section panel title="Needs attention" description="Exceptions that need a person, with owner and next step">
           {exceptions.length === 0 ? <p className="py-6 text-[13px] text-ink-3">Nothing needs attention right now.</p> : (
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="-mx-5 divide-y divide-line border-t border-line">
               {exceptions.map((e) => {
                 const href = link(e.href);
                 const inner = (
@@ -100,17 +105,17 @@ export default async function CommandCentre() {
                     {href && <ChevronRight className="size-4 shrink-0 text-ink-5 transition-transform group-hover:translate-x-0.5 group-hover:text-ink-2" aria-hidden />}
                   </>
                 );
-                return <li key={e.key}>{href ? <Link href={href} className="group flex items-center gap-4 py-3 pr-1 hover:bg-surface-2/50">{inner}</Link> : <div className="flex items-center gap-4 py-3">{inner}</div>}</li>;
+                return <li key={e.key}>{href ? <Link href={href} className="group flex items-center gap-4 px-5 py-3 hover:bg-surface-2/50">{inner}</Link> : <div className="flex items-center gap-4 px-5 py-3">{inner}</div>}</li>;
               })}
             </ul>
           )}
         </Section>
-        <Section title="Compliance deadlines" description="Next obligations not yet complete" action={has(user, "governance.view") && <Link href="/governance" className="text-[13px] font-medium text-teal-strong hover:underline">Register</Link>}>
+        <Section panel title="Compliance deadlines" description="Next obligations not yet complete" action={has(user, "governance.view") && <Link href="/governance" className="text-[13px] font-medium text-teal-strong hover:underline">Register</Link>}>
           {deadlines.length === 0 ? <p className="py-6 text-[13px] text-ink-3">No open obligations.</p> : (
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="-mx-5 divide-y divide-line border-t border-line">
               {deadlines.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/governance#${o.id}`} className="flex items-start gap-4 py-3 hover:bg-surface-2/50">
+                  <Link href={`/governance#${o.id}`} className="flex items-start gap-4 px-5 py-3 hover:bg-surface-2/50">
                     <span className="w-14 shrink-0 text-xs leading-5 text-ink-3 tabular">{day(o.due_on).replace(/ \d{4}$/, "")}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13.5px] text-ink">{o.title}</span>
@@ -128,8 +133,8 @@ export default async function CommandCentre() {
       </div>
 
       {/* E. Institutional activity */}
-      <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-line pt-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <Section title="Department workload" description="Open tasks, overdue, and completed in the last 7 days"
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <Section panel title="Department workload" description="Open tasks, overdue, and completed in the last 7 days"
           action={<Link href="/tasks?view=all" className="text-[13px] font-medium text-teal-strong hover:underline">All tasks</Link>}>
           <table className="w-full text-[13px]">
             <thead><tr className="border-b border-line text-xs text-ink-3"><th className="py-2 text-left font-medium">Team</th><th className="py-2 text-right font-medium">Open</th><th className="py-2 text-right font-medium">Overdue</th><th className="py-2 text-right font-medium">Done 7d</th><th className="w-[28%] py-2 pl-6 text-left font-medium"><span className="sr-only">Load</span></th></tr></thead>
@@ -149,7 +154,7 @@ export default async function CommandCentre() {
             </tbody>
           </table>
         </Section>
-        <Section title="Recent activity" action={has(user, "audit.view") && <Link href="/audit" className="inline-flex items-center gap-1 text-[13px] font-medium text-teal-strong hover:underline">Audit trail <ArrowRight className="size-3.5" /></Link>}>
+        <Section panel title="Recent activity" action={has(user, "audit.view") && <Link href="/audit" className="inline-flex items-center gap-1 text-[13px] font-medium text-teal-strong hover:underline">Audit trail <ArrowRight className="size-3.5" /></Link>}>
           <Timeline items={cc.recent.map((a) => ({ id: a.id, title: humanize(a.action), meta: `${a.actor_label} · ${relative(a.occurred_at)}` }))} />
         </Section>
       </div>

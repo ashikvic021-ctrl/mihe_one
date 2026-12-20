@@ -17,7 +17,7 @@ export default async function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="relative hidden flex-col justify-between bg-[#102740] px-14 py-12 text-white lg:flex">
-        <div className="flex items-center gap-3"><Mark size={32} /><span className="text-[15px] font-semibold tracking-[0.02em]">MIHE ONE</span></div>
+        <div className="flex items-center gap-3"><Mark size={32} onNavy /><span className="text-[15px] font-semibold tracking-[0.02em]">MIHE ONE</span></div>
         <div className="max-w-md">
           <p className="text-[13px] text-white/60">Melbourne Institute of Higher Education</p>
           <p className="mt-3 text-[28px] font-semibold leading-[1.2] tracking-[-0.02em]">The institutional operating system.</p>
