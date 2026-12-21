@@ -28,10 +28,10 @@ Sign in with any demonstration persona. Each role sees a different workspace.
 
 The repo has a `Dockerfile` and a Render Blueprint (`render.yaml`). PGlite keeps its data on a 1 GB disk mounted at `/data`, so it needs one always-on server with a disk, not serverless (Vercel would lose every change).
 
-1. Merge the open MIHE ONE pull requests into `claude/project-thread-egqr8x` (the branch the Blueprint deploys).
+1. The Blueprint deploys branch `claude/project-thread-egqr8x` (the repo's default).
 2. In Render: **New > Blueprint**, connect GitHub, pick `ashikvic021-ctrl/mihe_one`. Render reads `render.yaml`.
 3. When asked, type a `DEMO_ACCESS_CODE`. Render generates `SESSION_SECRET` itself.
-4. Apply. Render bills the Starter instance and the disk (a disk needs a paid instance). First start creates and seeds the database.
+4. Apply. The Blueprint uses Render's **free** plan (chosen Dec 2026): no cost, but the service sleeps after 15 idle minutes, the first visit after that takes about a minute, and every restart re-seeds the synthetic data, so demo changes are lost. For lasting data switch to `starter` with the disk shown in `render.yaml` (about US$7.25 a month).
 5. Open the `https://mihe-one-demo….onrender.com` address, enter the access code, and check `/login`.
 6. In Vercel, project `mihe-next`: **Settings > Environment Variables**, add `VITE_MIHE_ONE_URL` = that address, then redeploy. The website's Staff access section then shows **Sign in to MIHE ONE**.
 

@@ -4,15 +4,16 @@ services:
   - type: web
     name: mihe-one-demo
     runtime: docker
-    plan: starter          # a persistent disk needs a paid instance
+    plan: free             # chosen 21 Dec 2026: no cost; sleeps after 15 idle minutes, data resets on restart
+    # For lasting data: plan: starter and add
+    #   disk: { name: mihe-one-data, mountPath: /data, sizeGB: 1 }
+    # then remove the DATA_DIR override below.
     region: singapore      # nearest Render region to Melbourne
     branch: claude/project-thread-egqr8x
     healthCheckPath: /healthz
-    disk:
-      name: mihe-one-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
+      - key: DATA_DIR
+        value: /tmp/pglite   # free plan has no disk: re-seeded with synthetic data on each start
       - key: DEMO_SIGN_IN
         value: "true"
       - key: SESSION_SECRET
