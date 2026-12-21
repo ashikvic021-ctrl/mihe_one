@@ -13,7 +13,7 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: DATA_DIR
-        value: /tmp/pglite   # free plan has no disk: re-seeded with synthetic data on each start
+        value: /tmp/pglite   # free plan has no disk: starts from the seeded copy built into the image on each start
       - key: DEMO_SIGN_IN
         value: "true"
       - key: SESSION_SECRET
