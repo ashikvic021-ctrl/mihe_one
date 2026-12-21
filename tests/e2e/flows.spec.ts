@@ -147,3 +147,12 @@ test("My MIHE: dashboard widgets, search, forms and demo payment save to the rec
   await page.reload();
   await expect(page.getByText("Saved privately. Last check-in: good.")).toBeVisible();
 });
+
+test("staff arriving from the MIHE website can go back to it", async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto("/login?from=website");
+  const back = page.getByTestId("back-to-website");
+  await expect(back).toHaveText("Back to the MIHE website");
+  await expect(back).toHaveAttribute("href", /\/contact#staff-access$/);
+  await expect(page.getByRole("heading", { name: "Sign in to MIHE ONE" })).toBeVisible();
+});

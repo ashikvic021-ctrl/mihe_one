@@ -16,6 +16,7 @@
 - MIHE Automate: 6 workflows, idempotent events, executions with step logs, approval pause/resume, failure parking and retry, pause/resume switches, integration health simulation.
 - MIHE Intelligence (L1): 8 grounded question types with sources, permission-aware, audited.
 - Module catalogue with honest status for all 30 modules.
+- Website staff entry (Dec 2026): the MIHE website's Staff access section (`/contact#staff-access`, repo mihe-next) opens `/login?from=website` once the website's `VITE_MIHE_ONE_URL` is set; sign-in links back to the website (`MIHE_WEBSITE_URL`). A link only: no shared session or data yet (that comes with Entra ID SSO).
 - Interface redesign (Dec 2026): new design tokens and component library, institutional navigation with collapsible groups, compact header (breadcrumbs, quick-create, tasks, approvals, notifications, account menu, theme), contextual MIHE Intelligence side panel, operational DataTable (search, filters, sort, column visibility, density, selection, CSV export of visible rows), tabbed Student 360 with context panel, admissions board/table switch, Automation Studio workflow canvas, loading/error/not-found states, mobile navigation drawer. See [REDESIGN_STRATEGY.md](REDESIGN_STRATEGY.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Mocked or simulated (clearly labelled)
