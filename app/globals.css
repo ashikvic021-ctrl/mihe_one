@@ -2,76 +2,263 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* MIHE ONE design tokens — docs/DESIGN_SYSTEM.md */
+/*
+ * MIHE ONE design tokens — docs/DESIGN_SYSTEM.md
+ * Neutral first. Navy = identity and primary actions. Teal = interaction and focus.
+ * Semantic colours are for state only and always travel with a text label.
+ */
 :root {
-  --navy: #102740;
-  --navy-2: #173556;
-  --teal: #0d8b8b;
-  --teal-strong: #0a7272;
-  --bg: #f5f7fa;
+  --navy: #0e2140;
+  --navy-2: #17305a;
+  --primary: #1f5fd6;
+  --primary-hover: #174fb5;
+  --on-primary: #ffffff;
+  --chart-1: #1f5fd6;
+  --chart-2: #0e2140;
+  --chart-3: #bfd2f3;
+  --teal: #1f5fd6;
+  --teal-strong: #174fb5;
+  --teal-soft: #e8effc;
+
+  --bg: #f4f7fc;
   --surface: #ffffff;
-  --surface-2: #f0f3f7;
-  --line: #e2e7ee;
-  --line-strong: #cbd3de;
-  --ink: #0f1c2b;
-  --ink-2: #3d4b5c;
-  --ink-3: #5f6d7e;
-  --good: #137a4b;
-  --good-bg: #e6f4ec;
-  --warn: #9a5b00;
-  --warn-bg: #fdf1dc;
-  --bad: #b42318;
-  --bad-bg: #fdeceb;
-  --info-bg: #e3f3f3;
-  --focus: #0d8b8b;
+  --surface-2: #f2f4f7;
+  --surface-3: #eaedf1;
+  --line: #e2e8f2;
+  --line-strong: #cfd6de;
+
+  --ink: #17212e;
+  --ink-2: #3c4859;
+  --ink-3: #556579;
+  --ink-4: #627287;
+  --ink-5: #94a3b8;
+
+  --good: #16835d;
+  --good-bg: #e8f4ee;
+  --warn: #b7791f;
+  --warn-ink: #8a5a12;
+  --warn-bg: #fbf2e2;
+  --bad: #c53d4b;
+  --bad-bg: #fbecee;
+  --info: #3267b2;
+  --info-bg: #ebf1fa;
+
+  --focus: #1f5fd6;
+  --overlay: rgb(16 39 64 / 0.28);
+  --shadow-pop: 0 1px 2px rgb(16 39 64 / 0.06), 0 8px 24px -6px rgb(16 39 64 / 0.16);
+  --shadow-panel: -1px 0 0 var(--line), -16px 0 40px -24px rgb(16 39 64 / 0.25);
+  color-scheme: light;
 }
+
 .dark {
-  --bg: #0b192d;
-  --surface: #102238;
-  --surface-2: #142a44;
-  --line: #1f3654;
-  --line-strong: #2b4a70;
-  --ink: #e8eef6;
-  --ink-2: #b8c4d3;
-  --ink-3: #8b9bb0;
-  --teal: #2bb3b1;
-  --teal-strong: #4cc7c5;
-  --good: #4ac98a;
-  --good-bg: #123828;
-  --warn: #f0b44c;
-  --warn-bg: #3a2c10;
-  --bad: #f2877e;
-  --bad-bg: #3d1b1a;
-  --info-bg: #0f3436;
-  --focus: #4cc7c5;
+  --primary: #5b97f8;
+  --primary-hover: #7aabfa;
+  --on-primary: #06142c;
+  --chart-1: #6ea0f5;
+  --chart-2: #b8cff7;
+  --chart-3: #2a4366;
+  --teal: #6ea0f5;
+  --teal-strong: #8fb6f8;
+  --teal-soft: #14254a;
+
+  --bg: #0c1622;
+  --surface: #111d2b;
+  --surface-2: #172535;
+  --surface-3: #1d2d40;
+  --line: #22344a;
+  --line-strong: #30465f;
+
+  --ink: #e6ecf3;
+  --ink-2: #c2cdd9;
+  --ink-3: #8e9db0;
+  --ink-4: #7d8ca0;
+  --ink-5: #4d5e73;
+
+  --good: #4cbf8f;
+  --good-bg: #10291f;
+  --warn: #e0a84a;
+  --warn-ink: #e8b866;
+  --warn-bg: #2c2210;
+  --bad: #ef7d88;
+  --bad-bg: #331a1e;
+  --info: #7fa7e3;
+  --info-bg: #15243a;
+
+  --focus: #8fb6f8;
+  --overlay: rgb(3 8 14 / 0.6);
+  --shadow-pop: 0 0 0 1px var(--line), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --shadow-panel: -1px 0 0 var(--line), -20px 0 40px -20px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
   --color-teal: var(--teal);
   --color-teal-strong: var(--teal-strong);
+  --color-teal-soft: var(--teal-soft);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-ink-5: var(--ink-5);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
   --color-warn-bg: var(--warn-bg);
   --color-bad: var(--bad);
   --color-bad-bg: var(--bad-bg);
+  --color-info: var(--info);
   --color-info-bg: var(--info-bg);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  /* My MIHE (student portal) tokens, defined under .my-mihe below. */
+  --color-background: var(--p-background);
+  --color-foreground: var(--p-foreground);
+  --color-card: var(--p-card);
+  --color-muted: var(--p-muted);
+  --color-muted-foreground: var(--p-muted-foreground);
+  --color-border: var(--p-border);
+  --color-brand: var(--p-brand);
+  --color-brand-hover: var(--p-brand-hover);
+  --color-brand-tint: var(--p-brand-tint);
+  --color-good-soft: var(--p-good-soft);
+  --color-warn-soft: var(--p-warn-soft);
+  --color-danger: var(--p-danger);
+  --color-danger-soft: var(--p-danger-soft);
+  --color-info-soft: var(--p-info-soft);
+  --shadow-card: 0 1px 2px rgb(15 33 64 / 0.04), 0 10px 30px -18px rgb(15 33 64 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(15 33 64 / 0.06), 0 18px 40px -22px rgb(15 33 64 / 0.35);
+  --font-heading: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-pop: var(--shadow-pop);
+  --shadow-panel: var(--shadow-panel);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
 }
 
-html { background: var(--bg); color: var(--ink); }
-body { font-feature-settings: "cv11", "ss01"; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font-size: 15px; line-height: 1.5; letter-spacing: 0; }
 *:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .tabular { font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+::selection { background: color-mix(in srgb, var(--teal) 22%, transparent); }
+
+/* Navy sidebar: the shell's identity surface. Tokens are re-scoped so every component inside adapts. */
+.sidebar-navy {
+  background: #0e2140; border-color: #0e2140;
+  --surface: #0e2140; --surface-2: rgb(255 255 255 / 0.08); --surface-3: rgb(255 255 255 / 0.12);
+  --ink: #ffffff; --ink-2: rgb(255 255 255 / 0.8); --ink-3: rgb(255 255 255 / 0.62); --ink-4: rgb(255 255 255 / 0.55); --ink-5: rgb(255 255 255 / 0.4);
+  --line: rgb(255 255 255 / 0.09); --teal: #7fb0ff; --teal-strong: #a3c6ff;
+  color-scheme: dark;
+}
+.dark .sidebar-navy { background: #08111f; border-color: var(--line); }
+.sidebar-navy { background-image: radial-gradient(16rem 16rem at -4rem -6rem, rgb(31 95 214 / 0.35), transparent 70%), linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px); background-size: auto, 56px 56px, 56px 56px; }
+.sidebar-navy a[aria-current="page"] { background: rgb(255 255 255 / 0.09); color: #fff; }
+.sidebar-navy a[aria-current="page"] svg { color: #8fb0ef; }
+.sidebar-navy a[aria-current="page"] > span[aria-hidden].absolute { background: #5a8ae6; }
+
+/* Surfaces, type and texture (design pass with Base44). */
+.shadow-quiet { box-shadow: 0 1px 2px rgb(14 33 64 / 0.04), 0 12px 32px -18px rgb(14 33 64 / 0.18); }
+.dark .shadow-quiet { box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.6); }
+.dark .lift:hover { border-color: var(--line-strong); }
+.eyebrow { font-size: 11.5px; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+.display { letter-spacing: -0.035em; line-height: 1.02; font-weight: 400; }
+.engrave {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: -1px -1px;
+}
+@keyframes drift { 0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: .55; } 50% { transform: translate3d(2%,-3%,0) scale(1.08); opacity: .8; } }
+.drift { animation: drift 18s ease-in-out infinite; }
+
+/* Sign-in hero: deep navy with a soft blue glow and a fine dot grid. */
+.login-hero { background-color: #0e2140; isolation: isolate; }
+
+/* Native validation, shown only after the person has interacted with the field. */
+.field-input:user-invalid { border-color: var(--bad); }
+.field-input:user-invalid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 18%, transparent); }
+.field-input:user-invalid ~ .field-error { display: block; }
+
+select.field-input { appearance: none; padding-right: 1.75rem; background-repeat: no-repeat; background-position: right 6px center; background-size: 16px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m7 10 5 5 5-5'/></svg>"); }
+
+/* Hide native details markers in menus and disclosures. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in-right { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slide-in-left { from { transform: translateX(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop-in { from { transform: translateY(-4px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 200px 0; } }
+.animate-fade { animation: fade-in 150ms ease-out; }
+.animate-panel { animation: slide-in-right 180ms var(--ease-out-quint); }
+.animate-drawer { animation: slide-in-left 180ms var(--ease-out-quint); }
+.animate-pop { animation: pop-in 140ms var(--ease-out-quint); }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 4px;
+}
+
+/* ── Motion (look A). Everything below is switched off by prefers-reduced-motion. ── */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.animate-page { animation: rise 360ms var(--ease-out-quint) backwards; }
+.animate-rise { animation: rise 420ms var(--ease-out-quint) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+.stagger > * { animation: rise 420ms var(--ease-out-quint) backwards; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; } .stagger > *:nth-child(3) { animation-delay: 100ms; } .stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; } .stagger > *:nth-child(6) { animation-delay: 250ms; } .stagger > *:nth-child(7) { animation-delay: 300ms; } .stagger > *:nth-child(n+8) { animation-delay: 340ms; }
+.animate-grow-y { transform-origin: bottom; animation: grow-y 700ms var(--ease-out-quint) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+.animate-grow-x { transform-origin: left; animation: grow-x 800ms var(--ease-out-quint) both; animation-delay: calc(150ms + var(--i, 0) * 60ms); }
+.live-dot { animation: live-pulse 2s ease-out infinite; }
+.animate-bump { animation: bump 320ms var(--ease-out-quint); }
+@keyframes ring-draw { from { stroke-dashoffset: var(--ring-from); } }
+.ring-draw { animation: ring-draw 900ms var(--ease-out-quint) both; animation-delay: 150ms; }
+.lift { transition: transform 180ms var(--ease-out-quint), box-shadow 180ms var(--ease-out-quint), border-color 180ms; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(14 33 64 / 0.05), 0 28px 60px -32px rgb(14 33 64 / 0.35); border-color: #c9d6ec; }
+.dark .lift:hover { box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ── My MIHE student portal (ported from the Base44 design). Scoped so staff screens keep their tokens. ── */
+@layer base {
+:root { --p-background: hsl(218 57% 97%); --p-foreground: hsl(214 33% 14%); --p-card: #fff; --p-muted: hsl(218 44% 95%); --p-muted-foreground: hsl(212 17% 40%); --p-border: hsl(216 40% 91%); --p-brand: hsl(220 75% 48%); --p-brand-hover: hsl(220 76% 40%); --p-brand-tint: hsl(220 76% 95%); --p-navy: hsl(217 64% 15%); --p-good-soft: hsl(152 40% 93%); --p-warn-soft: hsl(40 78% 94%); --p-danger: hsl(353 54% 51%); --p-danger-soft: hsl(353 100% 95%); --p-info-soft: hsl(216 62% 95%); }
+.my-portal-layer { --good: hsl(158 71% 30%); --warn: hsl(38 77% 30%); --info: hsl(214 56% 45%); --focus: hsl(220 75% 48%); color: var(--p-foreground); }
+.my-mihe { --good: hsl(158 71% 30%); --warn: hsl(38 77% 30%); --info: hsl(214 56% 45%); --focus: hsl(220 75% 48%); background: var(--p-background); color: var(--p-foreground); }
+.dark { --p-background: hsl(217 57% 10%); --p-foreground: hsl(216 40% 94%); --p-card: hsl(216 48% 15%); --p-muted: hsl(216 38% 20%); --p-muted-foreground: hsl(214 24% 68%); --p-border: hsl(216 34% 24%); --p-brand: hsl(216 92% 67%); --p-brand-hover: hsl(216 92% 74%); --p-brand-tint: hsl(216 46% 22%); --p-navy: hsl(218 62% 8%); --p-good-soft: hsl(158 34% 20%); --p-warn-soft: hsl(36 40% 20%); --p-danger: hsl(353 74% 72%); --p-danger-soft: hsl(353 36% 22%); --p-info-soft: hsl(216 40% 22%); }
+.dark .my-mihe, .dark .my-portal-layer { --good: hsl(154 58% 62%); --warn: hsl(38 88% 70%); --info: hsl(214 84% 74%); --focus: hsl(216 92% 67%); }
+.my-mihe *, .my-mihe ::before, .my-mihe ::after, .my-portal-layer *, .my-portal-layer { border-color: var(--p-border); }
+.my-mihe .navy-band, .my-portal-layer .navy-band {
+  background-color: var(--p-navy);
+  background-image: radial-gradient(900px 220px at 88% -30%, color-mix(in srgb, var(--p-brand) 45%, transparent), transparent 70%),
+    radial-gradient(500px 200px at 8% 120%, color-mix(in srgb, var(--p-brand) 22%, transparent), transparent 70%);
+}
+.bg-navy-p { background-color: var(--p-navy); }
+.tnum { font-variant-numeric: tabular-nums; }
+@keyframes p-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: p-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--p-card); color: var(--p-foreground); padding: .75rem 1rem; border-radius: 0 0 .75rem 0; font-weight: 600; }
+.skip-link:focus { left: 0; }
+.scrollbar-slim { scrollbar-width: thin; }
+}

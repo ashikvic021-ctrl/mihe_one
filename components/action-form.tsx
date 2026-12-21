@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import type { ActionState } from "@/app/actions";
+import { CircleAlert, CircleCheck, X } from "lucide-react";
 import { cx, buttonClass } from "@/components/ui";
 
 type Props = {
@@ -37,6 +38,7 @@ export function Submit({ children, variant = "primary", size = "md", className, 
   return (
     <button type="submit" name={name} value={value} disabled={pending} className={cx(buttonClass(variant, size), className)}>
       {children}
+      {pending && <span className="ml-0.5 size-3 animate-spin rounded-full border-[1.5px] border-current border-r-transparent" aria-hidden />}
     </button>
   );
 }
@@ -55,13 +57,12 @@ export function Toaster() {
     return () => window.removeEventListener("mihe-toast", on);
   }, []);
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2" aria-live="polite">
+    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" aria-live="polite">
       {items.map((t) => (
-        <div key={t.id} role={t.ok ? "status" : "alert"} className={cx("pointer-events-auto rounded-xl border px-4 py-3 text-sm shadow-lg", t.ok ? "border-line bg-surface text-ink" : "border-bad/30 bg-bad-bg text-bad")}>
-          <div className="flex items-start gap-3">
-            <span className="flex-1">{t.message}</span>
-            <button onClick={() => setItems((xs) => xs.filter((x) => x.id !== t.id))} className="text-xs text-ink-3 hover:text-ink" aria-label="Dismiss">✕</button>
-          </div>
+        <div key={t.id} role={t.ok ? "status" : "alert"} className="animate-pop pointer-events-auto flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-3 text-[14px] text-ink shadow-pop">
+          {t.ok ? <CircleCheck className="mt-px size-4 shrink-0 text-good" aria-hidden /> : <CircleAlert className="mt-px size-4 shrink-0 text-bad" aria-hidden />}
+          <span className="flex-1">{t.message}</span>
+          <button onClick={() => setItems((xs) => xs.filter((x) => x.id !== t.id))} className="-mr-1 grid size-5 place-items-center rounded text-ink-3 hover:bg-surface-2 hover:text-ink" aria-label="Dismiss"><X className="size-3.5" /></button>
         </div>
       ))}
     </div>

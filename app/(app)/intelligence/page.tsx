@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { examples } from "@/lib/services/intelligence";
-import { Badge, Card, PageHeader } from "@/components/ui";
+import { Eyebrow, PageHeader } from "@/components/ui";
 import { Assistant } from "@/components/assistant";
 
 export const metadata = { title: "MIHE Intelligence" };
@@ -11,16 +11,20 @@ export default async function IntelligencePage() {
   if (user.role === "student") redirect("/me");
   return (
     <>
-      <PageHeader eyebrow="MIHE Intelligence" title="Ask MIHE ONE" description="Operational questions answered from governed records, limited to what your role may see. Every answer names its source."
-        actions={<Badge tone="info">Level L1 · read & explain</Badge>} />
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <PageHeader title="MIHE Intelligence" meta={<span>Also available on every page from the header, or with Ctrl + .</span>} />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <Assistant examples={examples(user)} />
-        <Card className="h-fit p-5 text-sm text-ink-2">
-          <h2 className="font-medium text-ink">How this works today</h2>
-          <p className="mt-2">Stage 1 matches your question to permission-checked queries. No language model is connected and nothing leaves MIHE ONE.</p>
-          <p className="mt-2">Release 5 adds a provider-independent AI gateway that uses these same queries as its only tools, so it can never see more than you can.</p>
-          <p className="mt-2 text-xs text-ink-3">AI will never make final academic decisions, cancel enrolments or CoEs, approve payments, decide complaints or make clinical decisions.</p>
-        </Card>
+        <aside className="space-y-5 text-[14px] text-ink-2 self-start rounded-2xl border border-line bg-surface shadow-quiet p-5">
+          <div>
+            <Eyebrow className="mb-2">Authority</Eyebrow>
+            <p><span className="font-medium text-ink">Level L1: read and explain.</span> Answers come from permission-checked queries over governed records. It cannot change anything.</p>
+          </div>
+          <div className="border-t border-line pt-5">
+            <Eyebrow className="mb-2">How it works today</Eyebrow>
+            <p>No language model is connected and nothing leaves MIHE ONE. Release 5 adds a provider-independent AI gateway that uses these same queries as its only tools, so it can never see more than you can.</p>
+          </div>
+          <p className="border-t border-line pt-5 text-xs text-ink-3">AI never makes final academic decisions, cancels enrolments or CoEs, approves payments, decides complaints or makes clinical decisions.</p>
+        </aside>
       </div>
     </>
   );

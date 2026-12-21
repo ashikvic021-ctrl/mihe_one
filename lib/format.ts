@@ -31,3 +31,6 @@ export function relative(value: string | Date | null | undefined, now = Date.now
 }
 
 export const humanize = (s: string) => s.replace(/[_.]/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+/** Request time for server components (rendered once per request, so this is stable within a render). */
+export const requestTime = () => Date.now();

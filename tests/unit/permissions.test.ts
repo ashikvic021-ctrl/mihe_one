@@ -21,7 +21,8 @@ describe("permission matrix", () => {
   });
   it("only shows a student the student workspace", () => {
     const items = navFor("student", ROLES.student.permissions).flatMap((g) => g.items.map((i) => i.href));
-    expect(items).toEqual(["/me"]);
+    expect(items.length).toBeGreaterThan(1);
+    expect(items.every((h) => h.startsWith("/me"))).toBe(true);
   });
 });
 

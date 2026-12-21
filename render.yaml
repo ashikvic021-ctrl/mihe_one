@@ -1,0 +1,23 @@
+# Render Blueprint for the private MIHE ONE demo (synthetic data only).
+# Render: New > Blueprint > pick this repo. It asks for DEMO_ACCESS_CODE; everything else is set here.
+services:
+  - type: web
+    name: mihe-one-demo
+    runtime: docker
+    plan: starter          # a persistent disk needs a paid instance
+    region: singapore      # nearest Render region to Melbourne
+    branch: claude/project-thread-egqr8x
+    healthCheckPath: /healthz
+    disk:
+      name: mihe-one-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DEMO_SIGN_IN
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_ACCESS_CODE
+        sync: false        # you type it in Render; share it only with people who should see the demo
+      - key: MIHE_WEBSITE_URL
+        value: https://mihe-next.vercel.app
