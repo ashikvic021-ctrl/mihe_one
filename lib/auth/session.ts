@@ -111,3 +111,8 @@ export async function assertPermission(permission: Permission): Promise<SessionU
   if (!can(u.role, permission)) throw new NotPermittedError(permission);
   return u;
 }
+
+/** The public MIHE website. Staff reach MIHE ONE from its Staff access section and can return to it from sign-in. */
+export function websiteUrl(): string {
+  return (process.env.MIHE_WEBSITE_URL || "https://mihe-next.vercel.app").replace(/\/+$/, "");
+}

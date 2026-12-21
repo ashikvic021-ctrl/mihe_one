@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { redirect } from "next/navigation";
-import { ArrowRight, Building2, GraduationCap, KeyRound, LifeBuoy, ScrollText, ShieldCheck, Sparkles, UserCheck, UserPlus, Wallet, Workflow } from "lucide-react";
-import { demoSignInEnabled, getUser } from "@/lib/auth/session";
+import { ArrowLeft, ArrowRight, Building2, GraduationCap, KeyRound, LifeBuoy, ScrollText, ShieldCheck, Sparkles, UserCheck, UserPlus, Wallet, Workflow } from "lucide-react";
+import { demoSignInEnabled, getUser, websiteUrl } from "@/lib/auth/session";
 import { rows } from "@/lib/db";
 import { ROLES, isRole } from "@/lib/auth/permissions";
 import { signIn } from "@/app/actions";
@@ -36,8 +36,10 @@ const AVATAR: Record<string, string> = {
   compliance_officer: "bg-warn-bg text-warn-ink",
 };
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ from?: string | string[] }> }) {
   if (await getUser()) redirect("/");
+  const fromWebsite = (await searchParams).from === "website";
+  const website = websiteUrl();
   const users = await rows<{ id: string; full_name: string; title: string; role: string }>(`select id, full_name, title, role from users where is_active order by role = 'student', full_name`);
   const demo = demoSignInEnabled();
   const staff = users.filter((u) => u.role !== "student");
@@ -94,6 +96,10 @@ export default async function LoginPage() {
             <Mark size={36} />
             <span className="leading-tight"><span className="block text-[17px] font-bold text-ink">MIHE ONE</span><span className="block text-[13px] text-ink-3">Melbourne Institute of Higher Education</span></span>
           </div>
+
+          <a href={`${website}/contact#staff-access`} className="mb-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-3 hover:text-ink" data-testid="back-to-website">
+            <ArrowLeft className="size-4" aria-hidden />{fromWebsite ? "Back to the MIHE website" : "MIHE website"}
+          </a>
 
           <p className="eyebrow flex items-center gap-2 text-teal-strong"><ShieldCheck className="size-3.5" aria-hidden />Secure access</p>
           <h1 className="display mt-5 text-[38px] text-ink">Sign in to MIHE ONE</h1>
